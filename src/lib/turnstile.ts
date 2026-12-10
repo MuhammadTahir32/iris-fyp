@@ -17,6 +17,8 @@ declare global {
 
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "";
 export const TURNSTILE_ON = Boolean(SITE_KEY);
+export const TURNSTILE_FAILED =
+  "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or reach us through the team’s LinkedIn profiles in the footer.";
 export const TURNSTILE_PENDING =
   "Please complete the “Verify you are human” check below, then send again.";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -42,10 +44,13 @@ export function useTurnstile() {
   const widgetId = useRef<string | null>(null);
   const token = useRef<string>("");
   const waiters = useRef<((t: string) => void)[]>([]);
+  /** Set when Turnstile reports an error (e.g. 110200: this domain isn't on the widget's hostname list). */
+  const failed = useRef<string | null>(null);
 
   const setToken = (t: string) => {
     token.current = t;
-    if (t) {
+    if (t) failed.current = null;
+    if (t || failed.current) {
       waiters.current.forEach((w) => w(t));
       waiters.current = [];
     }
@@ -63,10 +68,16 @@ export function useTurnstile() {
         theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
         callback: (t: string) => setToken(t),
         "expired-callback": () => setToken(""),
-        "error-callback": () => setToken(""),
+        "error-callback": (code: string) => {
+          console.warn(`[Turnstile] error ${code}. See https://developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes/`);
+          failed.current = code || "unknown";
+          setToken("");
+          return true; // handled: don't throw
+        },
       });
     } catch {
-      /* script blocked: submit will fail verification and show an error */
+      failed.current = "script-blocked";
+      setToken("");
     }
   }, []);
 
@@ -91,10 +102,11 @@ export function useTurnstile() {
     };
   }, [render]);
 
-  /** Resolves with a token (waits up to 10s for the check to finish). "" when Turnstile is off or timed out. */
+  /** Resolves with a token (waits up to 10s for the check). "" when Turnstile is off, failed or timed out; see hasFailed(). */
   const getToken = useCallback(async (): Promise<string> => {
     if (!SITE_KEY) return "";
     if (token.current) return token.current;
+    if (failed.current) return "";
     void render();
     return new Promise((resolve) => {
       const timer = setTimeout(() => resolve(""), 10_000);
@@ -108,8 +120,11 @@ export function useTurnstile() {
   /** Tokens are single-use: get a fresh one after each submission. */
   const reset = useCallback(() => {
     token.current = "";
+    failed.current = null;
     if (widgetId.current) window.turnstile?.reset(widgetId.current);
   }, []);
 
-  return { container, getToken, reset };
+  const hasFailed = useCallback(() => failed.current !== null, []);
+
+  return { container, getToken, reset, hasFailed };
 }

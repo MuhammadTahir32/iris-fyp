@@ -8,7 +8,7 @@ import { StatusBadge } from "../components/StatusBadge";
 import { APP_BAND } from "../content/app";
 import { SECTION_IDS } from "../content/site";
 import { failureMessage, submitForm } from "../lib/submit";
-import { TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
+import { TURNSTILE_FAILED, TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
 import { buttonPrimary } from "../lib/ui";
 import { validateEmail } from "../lib/validation";
 
@@ -41,7 +41,8 @@ function Waitlist() {
     const turnstileToken = await turnstile.getToken();
     if (TURNSTILE_ON && !turnstileToken) {
       setState("idle");
-      setFormError(TURNSTILE_PENDING);
+      setFormError(turnstile.hasFailed() ? TURNSTILE_FAILED : TURNSTILE_PENDING);
+      if (turnstile.hasFailed()) turnstile.reset(); // retry on the next attempt
       return;
     }
     const result = await submitForm({ type: "waitlist", email: email.trim() }, { website, turnstileToken });

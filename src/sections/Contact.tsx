@@ -7,7 +7,7 @@ import { Section } from "../components/Section";
 import { CONTACT } from "../content/contact";
 import { SECTION_IDS } from "../content/site";
 import { failureMessage, submitForm } from "../lib/submit";
-import { TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
+import { TURNSTILE_FAILED, TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
 import { buttonPrimary, buttonSecondary } from "../lib/ui";
 import { INQUIRY_KINDS, LIMITS, validateInquiry, type FieldErrors, type InquiryInput } from "../lib/validation";
 
@@ -54,7 +54,8 @@ function ContactForm() {
     const turnstileToken = await turnstile.getToken();
     if (TURNSTILE_ON && !turnstileToken) {
       setState("idle");
-      setFormError(TURNSTILE_PENDING);
+      setFormError(turnstile.hasFailed() ? TURNSTILE_FAILED : TURNSTILE_PENDING);
+      if (turnstile.hasFailed()) turnstile.reset(); // retry on the next attempt
       return;
     }
     const result = await submitForm(
