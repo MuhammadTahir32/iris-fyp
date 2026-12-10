@@ -9,7 +9,11 @@ const SRC = "Assets/team photos";
 const OUT = "src/assets/team";
 const SIZES = [320, 640];
 
-const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+const slug = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 
 await mkdir(OUT, { recursive: true });
 for (const file of await readdir(SRC)) {
@@ -17,8 +21,14 @@ for (const file of await readdir(SRC)) {
   const base = slug(path.parse(file).name);
   for (const size of SIZES) {
     const img = sharp(path.join(SRC, file)).rotate().resize(size, size, { fit: "cover", position: "attention" });
-    await img.clone().avif({ quality: 55 }).toFile(path.join(OUT, `${base}-${size}.avif`));
-    await img.clone().webp({ quality: 78 }).toFile(path.join(OUT, `${base}-${size}.webp`));
+    await img
+      .clone()
+      .avif({ quality: 55 })
+      .toFile(path.join(OUT, `${base}-${size}.avif`));
+    await img
+      .clone()
+      .webp({ quality: 78 })
+      .toFile(path.join(OUT, `${base}-${size}.webp`));
   }
   console.log("done", base);
 }

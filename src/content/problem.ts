@@ -3,10 +3,8 @@
 
 export const PROBLEM = {
   title: "Dementia changes a family's whole day",
-  lead:
-    "A person living with dementia can forget a grandchild's name, miss a dose of medicine, or lose the way back from the market. Family members fill the gaps with reminders, supervision, phone calls and searches of the neighbourhood.",
-  body:
-    "Most digital help expects the person to read a screen and work a phone, and that gets harder as dementia progresses. I.R.I.S. moves the help into a pair of glasses with one button and a voice, and gives the family a way to stay connected.",
+  lead: "A person living with dementia can forget a grandchild's name, miss a dose of medicine, or lose the way back from the market. Family members fill the gaps with reminders, supervision, phone calls and searches of the neighbourhood.",
+  body: "Most digital help expects the person to read a screen and work a phone, and that gets harder as dementia progresses. I.R.I.S. moves the help into a pair of glasses with one button and a voice, and gives the family a way to stay connected.",
 };
 
 export const SOURCE = {

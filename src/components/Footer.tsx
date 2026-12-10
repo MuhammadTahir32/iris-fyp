@@ -4,6 +4,9 @@ import { AnchorLink } from "./AnchorLink";
 import { Container } from "./Section";
 import { Logo } from "./Logo";
 
+// Read once when the module loads, not during render (keeps render pure and the prerender stable).
+const YEAR = new Date().getFullYear();
+
 export function Footer() {
   return (
     <footer className="border-t border-border py-48 md:py-64">
@@ -21,7 +24,10 @@ export function Footer() {
             <ul className="mt-12 flex flex-col gap-8">
               {NAV_LINKS.map((l) => (
                 <li key={l.id}>
-                  <AnchorLink to={l.id} className="body-sm text-ink underline-offset-4 hover:text-accent hover:underline">
+                  <AnchorLink
+                    to={l.id}
+                    className="body-sm text-ink underline-offset-4 hover:text-accent hover:underline"
+                  >
                     {l.label}
                   </AnchorLink>
                 </li>
@@ -52,7 +58,7 @@ export function Footer() {
         <div className="mt-48 flex flex-col gap-8 border-t border-border pt-24 md:flex-row md:justify-between">
           <p className="body-sm font-semibold">{SITE.disclaimer}</p>
           <p className="caption text-ink-muted">
-            © {new Date().getFullYear()} {SITE.copyright}
+            © {YEAR} {SITE.copyright}
           </p>
         </div>
       </Container>

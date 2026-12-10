@@ -1,0 +1,76 @@
+// Accessibility test: serves the built site (dist/), opens it in Chromium, and runs axe-core
+// (WCAG 2.0/2.1/2.2 A and AA rules) in light and dark themes at desktop and phone widths.
+// Also checks the page has one <h1> and no skipped heading levels (design file §7.1, §11).
+// Run after `npm run build`:  npm run test:a11y      (CI runs it too). Exits 1 on any violation.
+import { spawn } from "node:child_process";
+import { AxeBuilder } from "@axe-core/playwright";
+import { chromium } from "playwright";
+
+const PORT = 4179;
+const URL = `http://localhost:${PORT}/`;
+
+const server = spawn(
+  process.execPath,
+  ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"],
+  {
+    stdio: "pipe",
+  },
+);
+await new Promise((resolve, reject) => {
+  const timer = setTimeout(() => reject(new Error("vite preview did not start")), 20_000);
+  server.stdout.on("data", (d) => {
+    if (String(d).includes(String(PORT))) {
+      clearTimeout(timer);
+      resolve();
+    }
+  });
+  server.on("exit", (code) => reject(new Error(`vite preview exited (${code})`)));
+});
+
+const browser = await chromium.launch();
+let failures = 0;
+
+try {
+  for (const theme of ["light", "dark"]) {
+    for (const [label, viewport] of [
+      ["desktop", { width: 1280, height: 800 }],
+      ["phone", { width: 375, height: 812 }],
+    ]) {
+      // Reduced motion: content is in its final state, so contrast is measured on what readers actually see.
+      const context = await browser.newContext({ viewport, colorScheme: theme, reducedMotion: "reduce" });
+      await context.addInitScript((t) => localStorage.setItem("iris-theme", t), theme);
+      const page = await context.newPage();
+      await page.goto(URL, { waitUntil: "networkidle" });
+
+      const result = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        // Turnstile's iframe belongs to Cloudflare.
+        .exclude("iframe[src*='challenges.cloudflare.com']")
+        .analyze();
+
+      const headings = await page.$$eval("h1, h2, h3, h4, h5, h6", (els) => els.map((e) => Number(e.tagName[1])));
+      const h1s = headings.filter((h) => h === 1).length;
+      const skips = headings.filter((h, i) => i > 0 && h > headings[i - 1] + 1);
+
+      const name = `${theme}/${label}`;
+      if (result.violations.length || h1s !== 1 || skips.length) {
+        failures++;
+        console.error(`\n✗ ${name}`);
+        for (const v of result.violations) {
+          console.error(`  [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element(s))`);
+          for (const node of v.nodes.slice(0, 3)) console.error(`      ${node.target.join(" ")}`);
+        }
+        if (h1s !== 1) console.error(`  headings: expected one <h1>, found ${h1s}`);
+        if (skips.length) console.error(`  headings: skipped level(s) in order ${headings.join(",")}`);
+      } else {
+        console.log(`✓ ${name}: no axe violations, ${headings.length} headings in order`);
+      }
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+  server.kill();
+}
+
+process.exit(failures ? 1 : 0);

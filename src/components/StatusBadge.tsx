@@ -9,7 +9,15 @@ export const STATUS_LABELS: Record<Status, string> = {
 };
 
 /** Feature/progress status, styled from the design file's status table (§6.5). Always carries a text label. */
-export function StatusBadge({ status, label, onAccent = false }: { status: Status; label?: string; /** sits on a light-mode accent fill */ onAccent?: boolean }) {
+export function StatusBadge({
+  status,
+  label,
+  onAccent = false,
+}: {
+  status: Status;
+  label?: string;
+  /** sits on a light-mode accent fill */ onAccent?: boolean;
+}) {
   const text = label ?? STATUS_LABELS[status];
   const base = "label inline-flex items-center gap-8 rounded-4 px-8 py-2 whitespace-nowrap";
 
@@ -30,7 +38,9 @@ export function StatusBadge({ status, label, onAccent = false }: { status: Statu
       );
     case "planned":
       return onAccent ? (
-        <span className={`${base} border border-on-accent text-on-accent dark:border-border dark:text-ink-muted`}>{text}</span>
+        <span className={`${base} border border-on-accent text-on-accent dark:border-border dark:text-ink-muted`}>
+          {text}
+        </span>
       ) : (
         <span className={`${base} border border-border text-ink-muted`}>{text}</span>
       );

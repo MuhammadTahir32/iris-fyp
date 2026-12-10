@@ -14,7 +14,10 @@ export function Roadmap() {
         {ROADMAP.phases.map((p) => {
           const active = p.status === "in-progress" || p.status === "works";
           return (
-            <li key={p.name} className="relative grid gap-12 pl-40 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-48">
+            <li
+              key={p.name}
+              className="relative grid gap-12 pl-40 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-48"
+            >
               <span
                 aria-hidden="true"
                 className={`absolute top-8 left-0 block size-12 rounded-full border ${

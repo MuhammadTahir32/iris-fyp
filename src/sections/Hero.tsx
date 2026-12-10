@@ -18,7 +18,9 @@ export function Hero() {
       className="scroll-mt-64 py-64 outline-none md:py-128"
     >
       <Container>
-        <h1 id="hero-heading" data-hero-item className="display-xl max-w-4xl">
+        {/* The headline is visible from the first paint (it's the page's largest content, so it sets LCP);
+            only the subline and buttons take part in the GSAP entrance. */}
+        <h1 id="hero-heading" className="display-xl max-w-4xl">
           Smart glasses built to help people living with dementia recognise family and get through the day.
         </h1>
         <p data-hero-item className="body-lg mt-24 max-w-2xl">

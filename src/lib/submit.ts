@@ -4,14 +4,18 @@ import type { InquiryInput } from "./validation";
 // Until it is set: in development the call is mocked; on the live site the forms say they aren't open yet,
 // so no visitor is told a message was sent when it wasn't.
 
-export type SubmitResult = { ok: true } | { ok: false; reason: "not-configured" | "invalid" | "refused" | "network" | "server"; message?: string };
+export type SubmitResult =
+  | { ok: true }
+  | { ok: false; reason: "not-configured" | "invalid" | "refused" | "network" | "server"; message?: string };
 
 type Payload =
-  | ({ type: "inquiry" } & Omit<InquiryInput, "kind"> & { kind: string })
-  | { type: "waitlist"; email: string };
+  ({ type: "inquiry" } & Omit<InquiryInput, "kind"> & { kind: string }) | { type: "waitlist"; email: string };
 
 /** `website` is the honeypot: real people never see or fill it. */
-export async function submitForm(payload: Payload, extra: { website: string; turnstileToken?: string }): Promise<SubmitResult> {
+export async function submitForm(
+  payload: Payload,
+  extra: { website: string; turnstileToken?: string },
+): Promise<SubmitResult> {
   const url = import.meta.env.VITE_SUBMIT_URL as string | undefined;
 
   if (!url) {

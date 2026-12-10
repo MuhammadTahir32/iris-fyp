@@ -1,0 +1,62 @@
+# Quality checks for every push and pull request.
+# Cloudflare deploys main on its own (Workers Builds), so this reports problems but does not block deploys:
+# run `npm run check` locally before pushing.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Design rules (docs/finalized_iris_design.md)
+        run: npm run lint:design
+
+      - name: Build (with prerender)
+        run: npm run build
+
+      - name: Install Chromium for tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility (axe, light + dark, desktop + phone)
+        run: npm run test:a11y
+
+      - name: Lighthouse
+        run: npm run test:lighthouse
+
+      - name: Keep Lighthouse report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report
+          if-no-files-found: ignore

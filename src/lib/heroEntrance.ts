@@ -5,9 +5,9 @@ import { prefersReducedMotion } from "./scroll";
 const gsapModule = typeof window !== "undefined" && !prefersReducedMotion() ? import("gsap") : null;
 
 /**
- * Hero entrance (the only GSAP use on the site): headline, subline and buttons rise 16px and fade in,
- * in sequence, ~600ms in total, ease-out. Runs once on load. With reduced motion it does nothing and
- * the content is simply shown (design file §9).
+ * Hero entrance (the only GSAP use on the site): the subline and buttons rise 16px and fade in, in sequence,
+ * ~525ms in total, ease-out, under a headline that is already visible (so the largest text paints at once).
+ * Runs once on load. With reduced motion it does nothing and the content is simply shown (design file §9).
  *
  * The items start hidden via the `.js-hero` class set in index.html, so there's no flash before this runs.
  * A CSS fallback in index.css reveals them after 2s if GSAP never loads.

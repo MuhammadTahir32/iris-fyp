@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "motion/react";
 import { Menu, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CTA, NAV_LINKS } from "../content/site";
 import { lockScroll } from "../lib/scroll";
 import { buttonPrimary, navLink } from "../lib/ui";
@@ -25,6 +25,11 @@ export function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const close = useCallback((returnFocus: boolean) => {
+    setOpen(false);
+    if (returnFocus) menuButton.current?.focus();
+  }, []);
+
   // Mobile menu: lock page scroll, focus the first link, close on Escape or when the screen grows to desktop.
   useEffect(() => {
     if (!open) return;
@@ -42,12 +47,7 @@ export function Nav() {
       window.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onResize);
     };
-  }, [open]);
-
-  function close(returnFocus: boolean) {
-    setOpen(false);
-    if (returnFocus) menuButton.current?.focus();
-  }
+  }, [open, close]);
 
   return (
     <header
@@ -89,7 +89,11 @@ export function Nav() {
             onClick={() => setOpen((o) => !o)}
             className="inline-flex size-40 cursor-pointer items-center justify-center rounded-6 border border-border bg-surface-100 text-ink transition-colors duration-150 ease-out hover:bg-surface-200"
           >
-            {open ? <X size={20} strokeWidth={1.75} aria-hidden="true" /> : <Menu size={20} strokeWidth={1.75} aria-hidden="true" />}
+            {open ? (
+              <X size={20} strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu size={20} strokeWidth={1.75} aria-hidden="true" />
+            )}
           </button>
         </div>
       </nav>

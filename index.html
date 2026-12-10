@@ -25,7 +25,10 @@
     <meta property="og:image" content="%VITE_SITE_URL%/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="I.R.I.S. logo with the line: Smart glasses built to help people living with dementia recognise family." />
+    <meta
+      property="og:image:alt"
+      content="I.R.I.S. logo with the line: Smart glasses built to help people living with dementia recognise family."
+    />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -49,7 +52,11 @@
             "description": "Assistive smart glasses for people living with dementia. A final year project at UMT Iqbal Campus, Sialkot.",
             "founder": [
               { "@type": "Person", "name": "Muizz Usman", "sameAs": "https://www.linkedin.com/in/muizzusman/" },
-              { "@type": "Person", "name": "Reyan Shehzad", "sameAs": "https://www.linkedin.com/in/reyan-shehzad-556237383/" },
+              {
+                "@type": "Person",
+                "name": "Reyan Shehzad",
+                "sameAs": "https://www.linkedin.com/in/reyan-shehzad-556237383/"
+              },
               { "@type": "Person", "name": "Daniyal Shams", "sameAs": "https://www.linkedin.com/in/mdaniyalshamas/" },
               { "@type": "Person", "name": "Tahir Tayyab", "sameAs": "https://www.linkedin.com/in/tahir-tayyab/" }
             ],
@@ -72,7 +79,9 @@
       // The security headers allow this script by its hash (scripts/prerender.mjs computes it), so edit with care.
       (function () {
         var t;
-        try { t = localStorage.getItem("iris-theme"); } catch (e) {}
+        try {
+          t = localStorage.getItem("iris-theme");
+        } catch (e) {}
         if (t !== "light" && t !== "dark") {
           t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }

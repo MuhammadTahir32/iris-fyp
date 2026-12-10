@@ -42,6 +42,7 @@ export function validateInquiry(input: InquiryInput): FieldErrors<InquiryInput> 
   const email = validateEmail(input.email);
   if (email) errors.email = email;
   if (input.message.trim().length < 10) errors.message = "Write a short message (at least 10 characters).";
-  else if (input.message.length > LIMITS.message) errors.message = `Keep your message under ${LIMITS.message} characters.`;
+  else if (input.message.length > LIMITS.message)
+    errors.message = `Keep your message under ${LIMITS.message} characters.`;
   return errors;
 }

@@ -19,8 +19,7 @@ const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "";
 export const TURNSTILE_ON = Boolean(SITE_KEY);
 export const TURNSTILE_FAILED =
   "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or reach us through the team’s LinkedIn profiles in the footer.";
-export const TURNSTILE_PENDING =
-  "Please complete the “Verify you are human” check below, then send again.";
+export const TURNSTILE_PENDING = "Please complete the “Verify you are human” check below, then send again.";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 let scriptPromise: Promise<TurnstileApi> | null = null;
 
@@ -47,14 +46,15 @@ export function useTurnstile() {
   /** Set when Turnstile reports an error (e.g. 110200: this domain isn't on the widget's hostname list). */
   const failed = useRef<string | null>(null);
 
-  const setToken = (t: string) => {
+  // Only touches refs, so it is stable across renders.
+  const setToken = useCallback((t: string) => {
     token.current = t;
     if (t) failed.current = null;
     if (t || failed.current) {
       waiters.current.forEach((w) => w(t));
       waiters.current = [];
     }
-  };
+  }, []);
 
   const render = useCallback(async () => {
     if (!SITE_KEY || widgetId.current || !container.current) return;
@@ -69,7 +69,9 @@ export function useTurnstile() {
         callback: (t: string) => setToken(t),
         "expired-callback": () => setToken(""),
         "error-callback": (code: string) => {
-          console.warn(`[Turnstile] error ${code}. See https://developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes/`);
+          console.warn(
+            `[Turnstile] error ${code}. See https://developers.cloudflare.com/turnstile/troubleshooting/client-side-errors/error-codes/`,
+          );
           failed.current = code || "unknown";
           setToken("");
           return true; // handled: don't throw
@@ -79,7 +81,7 @@ export function useTurnstile() {
       failed.current = "script-blocked";
       setToken("");
     }
-  }, []);
+  }, [setToken]);
 
   // Render when the form is within ~600px of the viewport.
   useEffect(() => {

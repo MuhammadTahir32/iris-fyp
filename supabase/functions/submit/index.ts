@@ -18,7 +18,10 @@ const TURNSTILE_SECRET = env("TURNSTILE_SECRET_KEY");
 const RESEND_API_KEY = env("RESEND_API_KEY");
 const NOTIFY_EMAIL = env("NOTIFY_EMAIL");
 const IP_SALT = env("IP_SALT");
-const ALLOWED_ORIGINS = env("ALLOWED_ORIGINS").split(",").map((s) => s.trim()).filter(Boolean);
+const ALLOWED_ORIGINS = env("ALLOWED_ORIGINS")
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
 const KINDS = ["investor", "incubator", "university", "press", "caregiver", "other"] as const;
 const KIND_LABELS: Record<string, string> = {
@@ -151,7 +154,8 @@ Deno.serve(async (req) => {
     const message = str(body.message);
     if (!KINDS.includes(kind as (typeof KINDS)[number])) return reply(400, { error: "Choose who you are." }, origin);
     if (!name || name.length > LIMITS.name) return reply(400, { error: "Enter your name." }, origin);
-    if (organisation.length > LIMITS.organisation) return reply(400, { error: "The organisation name is too long." }, origin);
+    if (organisation.length > LIMITS.organisation)
+      return reply(400, { error: "The organisation name is too long." }, origin);
     if (message.length < 10 || message.length > LIMITS.message) {
       return reply(400, { error: "Write a message between 10 and 4,000 characters." }, origin);
     }

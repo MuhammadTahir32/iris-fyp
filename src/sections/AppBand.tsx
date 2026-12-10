@@ -60,7 +60,14 @@ function Waitlist() {
       <h3 className="heading-sm">{w.heading}</h3>
       <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
-          <m.p key="done" {...fade} ref={focusOnMount} tabIndex={-1} role="status" className="body-md mt-16 flex items-start gap-12 outline-none">
+          <m.p
+            key="done"
+            {...fade}
+            ref={focusOnMount}
+            tabIndex={-1}
+            role="status"
+            className="body-md mt-16 flex items-start gap-12 outline-none"
+          >
             <CircleCheck size={24} strokeWidth={1.75} className="shrink-0 text-accent" aria-hidden="true" />
             <span>{w.success}</span>
           </m.p>

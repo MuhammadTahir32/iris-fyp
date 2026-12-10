@@ -38,9 +38,9 @@ if (ANALYTICS_TOKEN) {
 await writeFile("dist/index.html", html);
 
 // 3. Headers. Hash every executable inline script (JSON-LD is data, not executed, so CSP ignores it).
-const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].map(
-  (m) => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`,
-);
+const hashes = [
+  ...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g),
+].map((m) => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`);
 
 const csp = [
   "default-src 'self'",
@@ -90,4 +90,6 @@ await writeFile(
 await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 await rm("dist-server", { recursive: true, force: true });
-console.log(`Prerendered ${(app.length / 1024).toFixed(1)} KB of HTML; wrote _headers (${hashes.length} script hash), sitemap.xml, robots.txt${ANALYTICS_TOKEN ? ", analytics tag" : ""}`);
+console.log(
+  `Prerendered ${(app.length / 1024).toFixed(1)} KB of HTML; wrote _headers (${hashes.length} script hash), sitemap.xml, robots.txt${ANALYTICS_TOKEN ? ", analytics tag" : ""}`,
+);

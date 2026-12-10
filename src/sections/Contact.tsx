@@ -84,7 +84,14 @@ function ContactForm() {
     <div className="rounded-12 bg-surface-200 p-24 md:p-32">
       <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
-          <m.div key="done" {...fade} ref={focusOnMount} tabIndex={-1} role="status" className="flex flex-col items-start gap-16 outline-none">
+          <m.div
+            key="done"
+            {...fade}
+            ref={focusOnMount}
+            tabIndex={-1}
+            role="status"
+            className="flex flex-col items-start gap-16 outline-none"
+          >
             <CircleCheck size={24} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
             <h3 className="heading-sm">{f.successTitle}</h3>
             <p className="body-md">{f.success(sentName)}</p>
@@ -93,7 +100,14 @@ function ContactForm() {
             </button>
           </m.div>
         ) : (
-          <m.form key="form" {...fade} ref={formRef} noValidate onSubmit={onSubmit} className="relative flex flex-col gap-24">
+          <m.form
+            key="form"
+            {...fade}
+            ref={formRef}
+            noValidate
+            onSubmit={onSubmit}
+            className="relative flex flex-col gap-24"
+          >
             <Field id="contact-kind" label={f.kind} error={errors.kind}>
               {(p) => (
                 <select

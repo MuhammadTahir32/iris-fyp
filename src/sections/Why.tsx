@@ -21,7 +21,7 @@ export function Why() {
         <ul className="mt-24 flex flex-col gap-16">
           {WHY.targets.map((t) => (
             <li key={t.value} className="flex flex-col gap-4 md:flex-row md:items-baseline md:gap-16">
-              <span className="overline shrink-0 text-accent md:w-80">Target</span>
+              <span className="label shrink-0 font-semibold text-accent md:w-80">Target</span>
               <span className="body-md">
                 <strong className="font-semibold">{t.value}</strong> {t.text}
               </span>
@@ -49,15 +49,23 @@ export function Why() {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-border">
-                <th scope="col" className="label py-12 pr-24 align-bottom">Work</th>
-                <th scope="col" className="label py-12 pr-24 align-bottom">What it does</th>
-                <th scope="col" className="label py-12 align-bottom">How I.R.I.S. differs</th>
+                <th scope="col" className="label py-12 pr-24 align-bottom">
+                  Work
+                </th>
+                <th scope="col" className="label py-12 pr-24 align-bottom">
+                  What it does
+                </th>
+                <th scope="col" className="label py-12 align-bottom">
+                  How I.R.I.S. differs
+                </th>
               </tr>
             </thead>
             <tbody>
               {WHY.prior.map((p) => (
                 <tr key={p.name} className="border-b border-border align-top">
-                  <th scope="row" className="body-sm py-16 pr-24 font-semibold md:w-1/4">{p.name}</th>
+                  <th scope="row" className="body-sm py-16 pr-24 font-semibold md:w-1/4">
+                    {p.name}
+                  </th>
                   <td className="body-sm py-16 pr-24">{p.what}</td>
                   <td className="body-sm py-16">{p.diff}</td>
                 </tr>

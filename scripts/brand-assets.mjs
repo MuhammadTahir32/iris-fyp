@@ -8,7 +8,7 @@
 // Text in the share image is converted to vector outlines with opentype.js from the Fontsource files,
 // so it renders in Inter Tight / Inter (design file §7) whatever fonts this machine has.
 import { readFile, writeFile } from "node:fs/promises";
-import opentype from "opentype.js";
+import opentype from "opentype.js"; // CommonJS: only a default export works in Node
 import sharp from "sharp";
 import wawoff2 from "wawoff2";
 
@@ -28,7 +28,7 @@ const C = {
 const logoLight = await readFile("Assets/iris-logo-light.svg", "utf8");
 const logoNoMeta = logoLight.replace(/<metadata>[\s\S]*?<\/metadata>/, "");
 const symbol = logoNoMeta.match(/<g id="symbol">[\s\S]*?<\/g>/)?.[0];
-if (!symbol) throw new Error("Could not find <g id=\"symbol\"> in the logo");
+if (!symbol) throw new Error('Could not find <g id="symbol"> in the logo');
 
 // Square crop around the eye symbol (it spans about x 65–279, y 66–190 in the 742x256 logo).
 const SYMBOL_BOX = "52 8 240 240";
@@ -43,7 +43,11 @@ await writeFile(`${OUT}/favicon.svg`, faviconSvg);
 /** The symbol on a solid background, with `pad` as a fraction of the size on each side. */
 async function symbolPng(size, { pad = 0.12, background = C.surface100 } = {}) {
   const inner = Math.round(size * (1 - pad * 2));
-  const art = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SYMBOL_BOX}" width="${inner}" height="${inner}">${symbol}</svg>`))
+  const art = await sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${SYMBOL_BOX}" width="${inner}" height="${inner}">${symbol}</svg>`,
+    ),
+  )
     .png()
     .toBuffer();
   return sharp({ create: { width: size, height: size, channels: 4, background } })
@@ -135,11 +139,15 @@ const M = 96; // space-96 margin
 const LOGO_W = 296;
 const LOGO_H = Math.round((LOGO_W * 256) / 742);
 
-const headline = textBlock(
-  interTight700,
-  "Smart glasses built to help people living with dementia recognise family.",
-  { x: M, y: M + LOGO_H + 48 + 56, size: 56, lineHeight: 1.1, maxWidth: W - M * 2, fill: C.ink, letterSpacing: -0.03 },
-);
+const headline = textBlock(interTight700, "Smart glasses built to help people living with dementia recognise family.", {
+  x: M,
+  y: M + LOGO_H + 48 + 56,
+  size: 56,
+  lineHeight: 1.1,
+  maxWidth: W - M * 2,
+  fill: C.ink,
+  letterSpacing: -0.03,
+});
 const sub = textBlock(inter400, "A final year project at UMT Iqbal Campus, Sialkot.", {
   x: M,
   y: M + LOGO_H + 48 + 56 + headline.height + 16,
@@ -168,4 +176,6 @@ ${footer.svg}
 </svg>`;
 await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toFile(`${OUT}/og-image.png`);
 
-console.log("Wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192/512, maskable icon, site.webmanifest, og-image.png");
+console.log(
+  "Wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192/512, maskable icon, site.webmanifest, og-image.png",
+);
