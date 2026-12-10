@@ -5,6 +5,8 @@ import { Nav } from "./components/Nav";
 import { initSmoothScroll } from "./lib/scroll";
 import { Hero } from "./sections/Hero";
 import { Placeholders } from "./sections/Placeholders";
+import { Features } from "./sections/Features";
+import { HowItWorks } from "./sections/HowItWorks";
 import { Problem } from "./sections/Problem";
 
 const loadMotionFeatures = () => import("./lib/motion-features").then((mod) => mod.default);
@@ -25,6 +27,8 @@ export default function App() {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <Problem />
+          <HowItWorks />
+          <Features />
           <Placeholders />
         </main>
         <Footer />

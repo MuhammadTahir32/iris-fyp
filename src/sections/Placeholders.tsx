@@ -4,8 +4,6 @@ import { SECTION_IDS } from "../content/site";
 // Section shells so navigation works end to end. Each is replaced by its real content in tasks 3–7.
 
 const SHELLS = [
-  { id: SECTION_IDS.how, title: "How it works" },
-  { id: SECTION_IDS.features, title: "Six features" },
   { id: SECTION_IDS.privacy, title: "Privacy and safety" },
   { id: SECTION_IDS.why, title: "Why I.R.I.S." },
   { id: SECTION_IDS.roadmap, title: "Roadmap" },
