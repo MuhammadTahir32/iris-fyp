@@ -7,7 +7,10 @@ import { Hero } from "./sections/Hero";
 import { Placeholders } from "./sections/Placeholders";
 import { Features } from "./sections/Features";
 import { HowItWorks } from "./sections/HowItWorks";
+import { Privacy } from "./sections/Privacy";
 import { Problem } from "./sections/Problem";
+import { Roadmap } from "./sections/Roadmap";
+import { Why } from "./sections/Why";
 
 const loadMotionFeatures = () => import("./lib/motion-features").then((mod) => mod.default);
 
@@ -29,6 +32,9 @@ export default function App() {
           <Problem />
           <HowItWorks />
           <Features />
+          <Privacy />
+          <Why />
+          <Roadmap />
           <Placeholders />
         </main>
         <Footer />
