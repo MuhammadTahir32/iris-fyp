@@ -5,7 +5,7 @@
 //  3. writes dist/_headers (security + cache headers; the CSP allows the inline theme script by its exact hash);
 //  4. writes dist/sitemap.xml and dist/robots.txt for VITE_SITE_URL.
 import { createHash } from "node:crypto";
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadEnv } from "vite";
@@ -17,7 +17,14 @@ const SUBMIT_ORIGIN = env.VITE_SUBMIT_URL ? new URL(env.VITE_SUBMIT_URL).origin 
 const ANALYTICS_TOKEN = env.VITE_CF_ANALYTICS_TOKEN ?? "";
 
 // 1. Prerender
-const { render } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
+// Normally dist-server/entry-server.js; search for entry-server*.js in case a plugin renames or moves it.
+const serverEntry = (await readdir("dist-server", { recursive: true }))
+  .map((f) => f.replaceAll("\\", "/"))
+  .filter((f) => /(^|\/)entry-server[^/]*\.js$/.test(f))
+  .sort((a, b) => a.length - b.length)[0];
+if (!serverEntry) throw new Error("No entry-server*.js in dist-server: did `vite build --ssr` run?");
+const { render } = await import(pathToFileURL(path.resolve("dist-server", serverEntry)).href);
+if (typeof render !== "function") throw new Error(`${serverEntry} does not export render()`);
 let html = await readFile("dist/index.html", "utf8");
 const app = render();
 if (!html.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty <div id="root">');

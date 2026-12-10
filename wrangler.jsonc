@@ -1,0 +1,13 @@
+// Cloudflare Workers config for the I.R.I.S. site: a static site served from dist/ (no Worker script).
+// Having this file stops `wrangler deploy` from running its auto-setup, which re-ran the build with
+// Cloudflare's Vite plugin and broke the prerender step.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "iris-fyp",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist",
+    // One-page site: unknown paths get a real 404 instead of the home page.
+    "not_found_handling": "none"
+  }
+}
