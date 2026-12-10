@@ -4,7 +4,8 @@ import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
 import { initSmoothScroll } from "./lib/scroll";
 import { Hero } from "./sections/Hero";
-import { Placeholders } from "./sections/Placeholders";
+import { AppBand } from "./sections/AppBand";
+import { Contact } from "./sections/Contact";
 import { Features } from "./sections/Features";
 import { HowItWorks } from "./sections/HowItWorks";
 import { Privacy } from "./sections/Privacy";
@@ -37,7 +38,8 @@ export default function App() {
           <Why />
           <Roadmap />
           <Team />
-          <Placeholders />
+          <AppBand />
+          <Contact />
         </main>
         <Footer />
       </MotionConfig>
