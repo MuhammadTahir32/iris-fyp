@@ -10,6 +10,7 @@ import { HowItWorks } from "./sections/HowItWorks";
 import { Privacy } from "./sections/Privacy";
 import { Problem } from "./sections/Problem";
 import { Roadmap } from "./sections/Roadmap";
+import { Team } from "./sections/Team";
 import { Why } from "./sections/Why";
 
 const loadMotionFeatures = () => import("./lib/motion-features").then((mod) => mod.default);
@@ -35,6 +36,7 @@ export default function App() {
           <Privacy />
           <Why />
           <Roadmap />
+          <Team />
           <Placeholders />
         </main>
         <Footer />

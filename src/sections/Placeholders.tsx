@@ -4,7 +4,6 @@ import { SECTION_IDS } from "../content/site";
 // Section shells so navigation works end to end. Each is replaced by its real content in tasks 3–7.
 
 const SHELLS = [
-  { id: SECTION_IDS.team, title: "Team" },
   { id: SECTION_IDS.app, title: "The Android app" },
   { id: SECTION_IDS.contact, title: "Get in touch" },
 ];
