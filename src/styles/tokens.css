@@ -1,0 +1,220 @@
+/* Verbatim from docs/finalized_iris_design.md §12.1. The two @font-face rules are replaced by fonts.css (Fontsource files, same family names). Do not edit values here. */
+/* I.R.I.S. — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface-100: #ffffff; /* Page background. Light: white. Dark: teal-black from the brand hue (169°), never pure black. Night scenes on the pitch site use the dark value. */
+  --surface-200: #e2f3f0; /* Raised surfaces: cards, panels, selected rows, full-bleed calm sections in dark mode. In dark mode it replaces most shadows. */
+  --ink: #0c1d1a; /* Main text and icons on surface-100 and surface-200 (light 17.4:1 and 15.2:1; dark 17.4:1 and 15.3:1). */
+  --ink-muted: #4a6f68; /* Secondary text: captions, timestamps, helper text, metadata on surface-100 and surface-200 (light 5.6:1 and 4.9:1; dark 9.4:1 and 8.2:1). Never for body paragraphs. */
+  --accent: #0f7663; /* The brand teal. Links, headline highlights, primary button fill, active states, waveforms. Text on surface-100 and surface-200 (light 5.5:1 and 4.8:1; dark 7.4:1 and 6.5:1). Dark mode lightens it on the same hue so it stays readable. Never paint large dark-mode areas in it. */
+  --on-accent: #ffffff; /* Text and icons on an accent fill (5.5:1 light, 7.4:1 dark). Flips to dark in dark mode: white on the dark-mode accent is only 2.4:1, so never use white there. */
+  --border: #638880; /* Outlines of inputs, checkboxes and other controls, and outline-style status badges (3:1 or more on surface-100 and surface-200 in both themes). Use a 1px line. */
+  --focus-ring: var(--accent); /* Keyboard focus: a solid 2px ring with a 2px offset. Follows accent in each theme (3:1 or more on every surface). */
+  --alert: #c2410c; /* Functional only, not a brand colour: geofence exit, help pressed, the round One Button, errors. Always with a word or icon. Orange, not red, so it stays distinct from the teal for colour-blind viewers. Text on surface-100 (5.2:1 light, 7.0:1 dark). */
+  --on-alert: #ffffff; /* Text and icons on an alert fill (5.2:1 light, 7.0:1 dark). */
+  --white: #ffffff; /* Literal white that never changes with the theme: logo on photos, the full-bleed accent section in light mode (in dark mode that section uses surface-200 with ink text). For backgrounds use surface-100; for text on accent use on-accent. */
+  --shadow-sm: 0 0 0 1px #0000000f, 0 2px 4px 1px #0000000a; /* Pressed or raised controls, sticky headers. In dark mode shadows barely show: the dark value adds a faint light ring, and a raised surface should also use surface-200. */
+  --shadow-md: 0 0 0 1px #0000000f, 0 4px 12px #00000014; /* Dropdowns, popovers, tooltips, hover state on cards. In dark mode shadows barely show: the dark value adds a faint light ring, and a raised surface should also use surface-200. */
+  --shadow-lg: 0 0 0 1px #0000000f, 0 2px 6px #0000000f, 0 12px 32px #0000001f; /* Modals, sheets, dialogs only. In dark mode shadows barely show: the dark value adds a faint light ring, and a raised surface should also use surface-200. */
+}
+[data-theme="dark"] {
+  --surface-100: #0c1d1a;
+  --surface-200: #142925;
+  --ink: #ffffff;
+  --ink-muted: #a7c4be;
+  --accent: #28bda2;
+  --on-accent: #0c1d1a;
+  --border: #527a72;
+  --focus-ring: var(--accent);
+  --alert: #f6865a;
+  --on-alert: #0c1d1a;
+  --white: #3e3e3e;
+  --shadow-sm: 0 0 0 1px #ffffff1a, 0 2px 4px 1px #00000066;
+  --shadow-md: 0 0 0 1px #ffffff1a, 0 4px 12px #00000080;
+  --shadow-lg: 0 0 0 1px #ffffff1f, 0 2px 6px #00000066, 0 12px 32px #00000099;
+}
+:root {
+  --space-2: 2px; /* Hairline nudges only: icon to badge, optical alignment fixes. */
+  --space-4: 4px; /* Tightest gap: icon and text inside chips/tags, caption to its image. */
+  --space-8: 8px; /* Icon to text in buttons, gap between closely related inline items. */
+  --space-12: 12px; /* Label to input, vertical padding in buttons, compact list item gaps. */
+  --space-16: 16px; /* Default inner padding for inputs and small cards; Android screen side margin; gap between form fields. */
+  --space-24: 24px; /* Card padding, gap between cards, heading to its paragraph. */
+  --space-32: 32px; /* Padding in large cards and modals, gap between groups inside a section. */
+  --space-40: 40px; /* Gap between subsections; content to its button group. */
+  --space-48: 48px; /* Gap between major blocks in a section; slide content gaps; mobile section padding. */
+  --space-64: 64px; /* Section padding on tablet; gap between columns on slides and posters. */
+  --space-80: 80px; /* Section padding on small desktop; title to content on slides */
+  --space-96: 96px; /* Desktop section padding; outer safe margin on 1920×1080 slides. */
+  --space-128: 128px; /* Hero padding, large breaks between page sections on desktop. */
+  --space-160: 160px; /* Poster margins, dramatic whitespace around a single headline. */
+  --space-192: 192px; /* Largest gap: poster and large-canvas margins, full-bleed hero breathing room. */
+  --radius-0: 0px; /* Default for layout: sections, slides, posters, full-bleed images, tables, dividers. */
+  --radius-2: 2px; /* Checkboxes, inline code, tiny badges, focus rings on small elements. */
+  --radius-4: 4px; /* Tags, chips, small buttons, tooltips. */
+  --radius-6: 6px; /* Buttons and inputs (default control radius). */
+  --radius-8: 8px; /* Dropdowns, menus, popovers, small cards, thumbnails. */
+  --radius-12: 12px; /* Large cards, modals, image containers. Maximum radius for any rectangle. */
+  --radius-full: 999px; /* Avatars, toggles and status dots. One exception for buttons: the circular One Button (the site's "Put on the glasses" gate and the button demo), because it stands for the round button on the glasses. No other button is round. */
+  --font-inter-tight: 'Inter Tight', system-ui, sans-serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --text-display-xl: 700 72px/1 var(--font-inter-tight); /* Hero headline only, once per page. Under 768px use display-xl-mobile. */
+  --text-display-lg: 600 56px/1.0714 var(--font-inter-tight); /* Big section openers and secondary hero text. Under 768px use display-lg-mobile. */
+  --text-heading-xl: 600 44px/1.0909 var(--font-inter-tight); /* Page titles (H1). Under 768px use heading-xl-mobile. */
+  --text-heading-lg: 600 36px/1.1111 var(--font-inter-tight); /* Main section headings (H2). Under 768px use heading-lg-mobile. */
+  --text-heading-md: 600 28px/1.1429 var(--font-inter-tight); /* Subsection headings (H3). Under 768px use heading-md-mobile. */
+  --text-heading-sm: 600 22px/1.2727 var(--font-inter-tight); /* Card titles, modal titles (H4). Under 768px use heading-sm-mobile. */
+  --text-heading-xs: 600 18px/1.3333 var(--font-inter-tight); /* Small headings, list group titles (H5). */
+  --text-body-lg: 400 18px/1.5556 var(--font-inter); /* Intro paragraphs and lead text under headings. */
+  --text-body-md: 400 16px/1.5 var(--font-inter); /* Default body text for all paragraphs. */
+  --text-body-sm: 400 14px/1.4286 var(--font-inter); /* Secondary text, descriptions in cards and tables. */
+  --text-caption: 400 12px/1.3333 var(--font-inter); /* Captions, timestamps, helper text under inputs, on the web only. In the caregiver app keep readable text at 14px or more (use body-sm). */
+  --text-label: 500 14px/1.4286 var(--font-inter); /* Form labels, tabs, nav links. */
+  --text-button: 600 16px/1 var(--font-inter); /* Button text only. */
+  --text-overline: 600 12px/1.3333 var(--font-inter); /* Small uppercase eyebrow above headings; always uppercase. */
+  --text-display-xl-mobile: 700 40px/1.1 var(--font-inter-tight); /* Hero headline on phones (390px wide), once per page. */
+  --text-display-lg-mobile: 600 36px/1.1111 var(--font-inter-tight); /* Big section openers on phones. */
+  --text-heading-xl-mobile: 600 32px/1.125 var(--font-inter-tight); /* Page titles (H1) on phones. */
+  --text-heading-lg-mobile: 600 28px/1.1429 var(--font-inter-tight); /* Main section headings (H2) on phones. */
+  --text-heading-md-mobile: 600 24px/1.1667 var(--font-inter-tight); /* Subsection headings (H3) on phones. */
+  --text-heading-sm-mobile: 600 20px/1.3 var(--font-inter-tight); /* Card titles, modal titles (H4) on phones. heading-xs and all text styles keep their size on phones. */
+}
+.display-xl {
+  font-family: var(--font-inter-tight);
+  font-size: 72px;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.display-lg {
+  font-family: var(--font-inter-tight);
+  font-size: 56px;
+  line-height: 1.0714;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.heading-xl {
+  font-family: var(--font-inter-tight);
+  font-size: 44px;
+  line-height: 1.0909;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-lg {
+  font-family: var(--font-inter-tight);
+  font-size: 36px;
+  line-height: 1.1111;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-md {
+  font-family: var(--font-inter-tight);
+  font-size: 28px;
+  line-height: 1.1429;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.heading-sm {
+  font-family: var(--font-inter-tight);
+  font-size: 22px;
+  line-height: 1.2727;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-xs {
+  font-family: var(--font-inter-tight);
+  font-size: 18px;
+  line-height: 1.3333;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.body-lg {
+  font-family: var(--font-inter);
+  font-size: 18px;
+  line-height: 1.5556;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.body-md {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.body-sm {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  line-height: 1.4286;
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+.caption {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: 1.3333;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.label {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  line-height: 1.4286;
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+.button {
+  font-family: var(--font-inter);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+.overline {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  line-height: 1.3333;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.display-xl-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.display-lg-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 36px;
+  line-height: 1.1111;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-xl-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 32px;
+  line-height: 1.125;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.heading-lg-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 28px;
+  line-height: 1.1429;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.heading-md-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 24px;
+  line-height: 1.1667;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.heading-sm-mobile {
+  font-family: var(--font-inter-tight);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

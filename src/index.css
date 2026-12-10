@@ -1,14 +1,125 @@
 @import "tailwindcss";
+@import "./styles/fonts.css";
+@import "./styles/tokens.css";
+@import "./styles/typography.css";
 
-:root {
-  --surface-100: #ffffff;
-  --ink: #0c1d1a;
-  --accent: #0f7663;
+/* Dark mode follows the data-theme attribute on <html> (design file §6.4). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tailwind theme mapped ONLY to the I.R.I.S. tokens (design file §13).
+   Every default palette, spacing, radius, shadow and font is removed so off-system values
+   can't be used by accident. Spacing utilities use the token number: p-24 = 24px. */
+@theme {
+  --color-*: initial;
+  --color-surface-100: var(--surface-100);
+  --color-surface-200: var(--surface-200);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-focus-ring: var(--focus-ring);
+  --color-alert: var(--alert);
+  --color-on-alert: var(--on-alert);
+  --color-white: var(--white);
+
+  --spacing: initial;
+  --spacing-0: 0px;
+  --spacing-2: var(--space-2);
+  --spacing-4: var(--space-4);
+  --spacing-8: var(--space-8);
+  --spacing-12: var(--space-12);
+  --spacing-16: var(--space-16);
+  --spacing-24: var(--space-24);
+  --spacing-32: var(--space-32);
+  --spacing-40: var(--space-40);
+  --spacing-48: var(--space-48);
+  --spacing-64: var(--space-64);
+  --spacing-80: var(--space-80);
+  --spacing-96: var(--space-96);
+  --spacing-128: var(--space-128);
+  --spacing-160: var(--space-160);
+  --spacing-192: var(--space-192);
+
+  --radius-*: initial;
+  --radius-0: var(--radius-0);
+  --radius-2: var(--radius-2);
+  --radius-4: var(--radius-4);
+  --radius-6: var(--radius-6);
+  --radius-8: var(--radius-8);
+  --radius-12: var(--radius-12);
+  --radius-full: var(--radius-full);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-*: initial;
+  --font-display: var(--font-inter-tight);
+  --font-body: var(--font-inter);
+
+  /* Type sizes come from the .display-xl … .overline classes in tokens.css, not text-* utilities. */
+  --text-*: initial;
+
+  /* Breakpoint 768px swaps the mobile type twins (design file §7.1). */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Motion timings (design file §9). */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
-body {
-  margin: 0;
-  background: var(--surface-100);
-  color: var(--ink);
-  font-family: system-ui, sans-serif;
+@layer base {
+  html {
+    background: var(--surface-100);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--surface-100);
+    color: var(--ink);
+    font-family: var(--font-inter);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  /* Theme switch fades colours (~150ms). Only added while toggling, so first paint never animates. */
+  html.theme-transition,
+  html.theme-transition * {
+    transition:
+      background-color 150ms var(--ease-out),
+      color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out) !important;
+  }
+  a {
+    color: var(--accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

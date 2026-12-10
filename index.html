@@ -1,11 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/iris-logo-light.svg" />
     <meta name="description" content="I.R.I.S. — assistive smart glasses for people living with dementia, built at UMT Iqbal Campus, Sialkot." />
     <title>I.R.I.S. — Identity Recognition &amp; Interactive System</title>
+    <script>
+      // Set the theme before first paint: saved choice, else the OS setting. Keep in sync with src/lib/theme.ts.
+      (function () {
+        var t;
+        try { t = localStorage.getItem("iris-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", t === "dark" ? "#0c1d1a" : "#ffffff");
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
