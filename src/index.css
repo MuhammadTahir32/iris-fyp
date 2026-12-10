@@ -126,3 +126,15 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Hero entrance: items start hidden only when JS will animate them (class set in index.html).
+   If the script never runs, this fallback shows them after 2s. */
+.js-hero [data-hero-item] {
+  opacity: 0;
+  animation: hero-fallback 0s 2s forwards;
+}
+@keyframes hero-fallback {
+  to {
+    opacity: 1;
+  }
+}
