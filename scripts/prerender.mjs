@@ -1,0 +1,86 @@
+// Runs after `vite build` (client) and `vite build --ssr` (server entry). It:
+//  1. renders the page to HTML and puts it inside <div id="root"> (search engines and link previews see content,
+//     and the page shows before JavaScript runs);
+//  2. adds the Cloudflare Web Analytics tag if VITE_CF_ANALYTICS_TOKEN is set;
+//  3. writes dist/_headers (security + cache headers; the CSP allows the inline theme script by its exact hash);
+//  4. writes dist/sitemap.xml and dist/robots.txt for VITE_SITE_URL.
+import { createHash } from "node:crypto";
+import { readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { loadEnv } from "vite";
+
+const env = loadEnv("production", process.cwd(), "VITE_");
+const SITE = (env.VITE_SITE_URL ?? "").replace(/\/$/, "");
+if (!SITE) throw new Error("VITE_SITE_URL is not set (.env.production)");
+const SUBMIT_ORIGIN = env.VITE_SUBMIT_URL ? new URL(env.VITE_SUBMIT_URL).origin : "";
+const ANALYTICS_TOKEN = env.VITE_CF_ANALYTICS_TOKEN ?? "";
+
+// 1. Prerender
+const { render } = await import(pathToFileURL(path.resolve("dist-server/entry-server.js")).href);
+let html = await readFile("dist/index.html", "utf8");
+const app = render();
+if (!html.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty <div id="root">');
+html = html.replace('<div id="root"></div>', `<div id="root">${app}</div>`);
+
+// 2. Analytics (cookieless; no consent banner needed)
+if (ANALYTICS_TOKEN) {
+  const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: ANALYTICS_TOKEN })}'></script>`;
+  html = html.replace("</body>", `${beacon}\n</body>`);
+}
+await writeFile("dist/index.html", html);
+
+// 3. Headers. Hash every executable inline script (JSON-LD is data, not executed, so CSP ignores it).
+const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)].map(
+  (m) => `'sha256-${createHash("sha256").update(m[1], "utf8").digest("base64")}'`,
+);
+
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' ${hashes.join(" ")} https://challenges.cloudflare.com${ANALYTICS_TOKEN ? " https://static.cloudflareinsights.com" : ""}`,
+  "style-src 'self' 'unsafe-inline'", // React and Motion set inline style attributes
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${SUBMIT_ORIGIN ? ` ${SUBMIT_ORIGIN}` : ""}${ANALYTICS_TOKEN ? " https://cloudflareinsights.com" : ""}`,
+  "frame-src https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const headers = `/*
+  Content-Security-Policy: ${csp}
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+`;
+await writeFile("dist/_headers", headers);
+
+// 4. Sitemap and robots
+const today = new Date().toISOString().slice(0, 10);
+await writeFile(
+  "dist/sitemap.xml",
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod></url>
+</urlset>
+`,
+);
+await writeFile("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+await rm("dist-server", { recursive: true, force: true });
+console.log(`Prerendered ${(app.length / 1024).toFixed(1)} KB of HTML; wrote _headers (${hashes.length} script hash), sitemap.xml, robots.txt${ANALYTICS_TOKEN ? ", analytics tag" : ""}`);
