@@ -33,8 +33,8 @@ It is **not** a demo. No interactive One Button demo, no sound, no scene or stor
 | Forms | One "Get in touch" form with an "I am a…" choice + a one-field caregiver waitlist |
 | Spam | Cloudflare Turnstile, verified server-side + honeypot field |
 | Analytics | Cloudflare Web Analytics (cookieless, no consent banner needed) |
-| Hosting | Cloudflare Pages, **Git integration**: every push to `main` builds and goes live; branches get preview URLs |
-| Domain | Free `*.pages.dev` subdomain for now; custom domain later with no code changes |
+| Hosting | Cloudflare Workers (static assets), **Git integration**: every push to `main` builds and goes live at https://iris-fyp.manageprojectiris.workers.dev |
+| Domain | Free `*.workers.dev` subdomain for now; custom domain later with no code changes |
 | Repo | Private GitHub repo `iris-fyp` (website only) |
 | CI | GitHub Actions: typecheck, lint, build, design-rule lint, accessibility check. It reports but does **not** block deploys (Cloudflare deploys on push), so every check also runs locally before each push |
 

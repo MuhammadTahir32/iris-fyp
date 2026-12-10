@@ -8,6 +8,7 @@ import { StatusBadge } from "../components/StatusBadge";
 import { APP_BAND } from "../content/app";
 import { SECTION_IDS } from "../content/site";
 import { failureMessage, submitForm } from "../lib/submit";
+import { TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
 import { buttonPrimary } from "../lib/ui";
 import { validateEmail } from "../lib/validation";
 
@@ -25,6 +26,7 @@ function Waitlist() {
   const [formError, setFormError] = useState<string>();
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const input = useRef<HTMLInputElement>(null);
+  const turnstile = useTurnstile();
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -36,7 +38,14 @@ function Waitlist() {
       return;
     }
     setState("sending");
-    const result = await submitForm({ type: "waitlist", email: email.trim() }, { website });
+    const turnstileToken = await turnstile.getToken();
+    if (TURNSTILE_ON && !turnstileToken) {
+      setState("idle");
+      setFormError(TURNSTILE_PENDING);
+      return;
+    }
+    const result = await submitForm({ type: "waitlist", email: email.trim() }, { website, turnstileToken });
+    turnstile.reset();
     if (result.ok) {
       setState("done");
     } else {
@@ -82,6 +91,8 @@ function Waitlist() {
           </m.form>
         )}
       </AnimatePresence>
+      {/* Outside the animated form so the Turnstile widget survives "send another". */}
+      <div ref={turnstile.container} className="mt-16 empty:hidden" />
     </div>
   );
 }

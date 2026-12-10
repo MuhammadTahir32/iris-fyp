@@ -7,6 +7,7 @@ import { Section } from "../components/Section";
 import { CONTACT } from "../content/contact";
 import { SECTION_IDS } from "../content/site";
 import { failureMessage, submitForm } from "../lib/submit";
+import { TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../lib/turnstile";
 import { buttonPrimary, buttonSecondary } from "../lib/ui";
 import { INQUIRY_KINDS, LIMITS, validateInquiry, type FieldErrors, type InquiryInput } from "../lib/validation";
 
@@ -28,6 +29,7 @@ function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [sentName, setSentName] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
+  const turnstile = useTurnstile();
 
   const set = (key: keyof InquiryInput) => (value: string) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -49,6 +51,12 @@ function ContactForm() {
       return;
     }
     setState("sending");
+    const turnstileToken = await turnstile.getToken();
+    if (TURNSTILE_ON && !turnstileToken) {
+      setState("idle");
+      setFormError(TURNSTILE_PENDING);
+      return;
+    }
     const result = await submitForm(
       {
         type: "inquiry",
@@ -58,8 +66,9 @@ function ContactForm() {
         email: values.email.trim(),
         message: values.message.trim(),
       },
-      { website },
+      { website, turnstileToken },
     );
+    turnstile.reset();
     if (result.ok) {
       setSentName(values.name.trim().split(/\s+/)[0]);
       setValues(EMPTY);
@@ -179,6 +188,8 @@ function ContactForm() {
           </m.form>
         )}
       </AnimatePresence>
+      {/* Outside the animated form so the Turnstile widget survives "send another". */}
+      <div ref={turnstile.container} className="mt-16 empty:hidden" />
     </div>
   );
 }

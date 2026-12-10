@@ -4,7 +4,7 @@ import type { InquiryInput } from "./validation";
 // Until it is set: in development the call is mocked; on the live site the forms say they aren't open yet,
 // so no visitor is told a message was sent when it wasn't.
 
-export type SubmitResult = { ok: true } | { ok: false; reason: "not-configured" | "invalid" | "network" | "server"; message?: string };
+export type SubmitResult = { ok: true } | { ok: false; reason: "not-configured" | "invalid" | "refused" | "network" | "server"; message?: string };
 
 type Payload =
   | ({ type: "inquiry" } & Omit<InquiryInput, "kind"> & { kind: string })
@@ -31,7 +31,10 @@ export async function submitForm(payload: Payload, extra: { website: string; tur
     });
     if (res.ok) return { ok: true };
     const body = (await res.json().catch(() => ({}))) as { error?: string };
-    return { ok: false, reason: res.status === 400 ? "invalid" : "server", message: body.error };
+    if (res.status === 400) return { ok: false, reason: "invalid", message: body.error };
+    // 403: spam check failed; 429: rate limited. The server explains which.
+    if (res.status === 403 || res.status === 429) return { ok: false, reason: "refused", message: body.error };
+    return { ok: false, reason: "server" };
   } catch {
     return { ok: false, reason: "network" };
   }
@@ -43,6 +46,8 @@ export function failureMessage(result: Extract<SubmitResult, { ok: false }>): st
       return "This form opens very soon. Until then, please reach us through the team's LinkedIn profiles in the footer.";
     case "invalid":
       return result.message ?? "Something in the form needs fixing. Check the fields and try again.";
+    case "refused":
+      return result.message ?? "We couldn't send this. Reload the page and try again.";
     case "network":
       return "We couldn't reach the server. Check your connection and try again.";
     case "server":
