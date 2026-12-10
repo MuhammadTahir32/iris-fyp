@@ -1,5 +1,8 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 @import "./styles/fonts.css";
+/* tokens.css must stay UNLAYERED: Tailwind re-declares some token names (e.g. --shadow-sm) inside its
+   theme layer, and unlayered declarations win, so the real token values always apply. */
 @import "./styles/tokens.css";
 @import "./styles/typography.css";
 
@@ -9,7 +12,7 @@
 /* Tailwind theme mapped ONLY to the I.R.I.S. tokens (design file §13).
    Every default palette, spacing, radius, shadow and font is removed so off-system values
    can't be used by accident. Spacing utilities use the token number: p-24 = 24px. */
-@theme {
+@theme inline {
   --color-*: initial;
   --color-surface-100: var(--surface-100);
   --color-surface-200: var(--surface-200);
