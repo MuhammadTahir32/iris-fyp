@@ -79,6 +79,7 @@
 /* Fluid page gutter (docs/REDESIGN_PLAN.md §2): 16px (space-16) on a 375px phone, ~48px on a laptop,
    up to 96px (space-96) on large monitors. Content itself is never capped, so it uses the whole window. */
 :root {
+  --font-system-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
   --gutter: clamp(16px, 3.66vw + 2.3px, 96px);
 }
 /* Every section is at least one screen tall below the sticky nav (64px). svh = small viewport height,
@@ -144,14 +145,53 @@
   }
 }
 
-/* Hero entrance: items start hidden only when JS will animate them (class set in index.html).
-   If the script never runs, this fallback shows them after 2s. */
-.js-hero [data-hero-item] {
-  opacity: 0;
-  animation: hero-fallback 0s 2s forwards;
+/* Hero gate (docs/REDESIGN_PLAN.md §5). index.html adds html.js-gate when JavaScript runs, so the prerendered
+   page shows a plain dark cover (and hides the hero text) until React opens the real gate (html.gate-live), and
+   both are lifted once the gate is opened (html.gate-done). If the app never starts, the fallback animations
+   lift them after 8s so the page is never stuck behind the cover. */
+.gate-cover {
+  display: none;
 }
-@keyframes hero-fallback {
+html.js-gate:not(.gate-done) .gate-cover {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--surface-100);
+}
+html.js-gate:not(.gate-done) #top [data-hero-item] {
+  opacity: 0;
+}
+html.js-gate:not(.gate-live) .gate-cover {
+  animation: gate-fallback-hide 0s 8s forwards;
+}
+html.js-gate:not(.gate-live):not(.gate-done) #top [data-hero-item] {
+  animation: gate-fallback-show 0s 8s forwards;
+}
+@keyframes gate-fallback-hide {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes gate-fallback-show {
   to {
     opacity: 1;
+  }
+}
+
+/* Gate label in system monospace. A plain class (not the font-mono utility) so it wins over the font family
+   that the .heading-sm type style sets. */
+.gate-label {
+  font-family: var(--font-system-mono);
+  letter-spacing: 0;
+}
+
+/* Typed-label cursor in the gate: a steady 1s blink (static under reduced motion). */
+.gate-caret {
+  animation: gate-caret 1s steps(1) infinite;
+}
+@keyframes gate-caret {
+  50% {
+    opacity: 0;
   }
 }

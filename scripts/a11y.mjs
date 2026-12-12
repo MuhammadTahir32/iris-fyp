@@ -42,6 +42,22 @@ try {
       const page = await context.newPage();
       await page.goto(URL, { waitUntil: "networkidle" });
 
+      // The "Hey IRIS!" gate opens on every visit: check it on its own first, then skip it and check the page.
+      const gateDialog = page.locator("dialog[open]");
+      if (await gateDialog.count()) {
+        const gate = await new AxeBuilder({ page })
+          .include("dialog[open]")
+          .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+          .analyze();
+        if (gate.violations.length) {
+          failures++;
+          console.error(`\n✗ ${theme}/${label} gate`);
+          for (const v of gate.violations) console.error(`  [${v.impact}] ${v.id}: ${v.help}`);
+        } else console.log(`✓ ${theme}/${label} gate: no axe violations`);
+        await page.getByRole("button", { name: "Skip intro" }).click();
+        await page.waitForFunction(() => !document.querySelector("dialog[open]"));
+      }
+
       const result = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         // Turnstile's iframe belongs to Cloudflare.

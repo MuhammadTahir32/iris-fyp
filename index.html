@@ -86,10 +86,8 @@
           t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.setAttribute("data-theme", t);
-        // Hide hero items until the GSAP entrance runs (skipped with reduced motion). See src/lib/heroEntrance.ts.
-        if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-          document.documentElement.classList.add("js-hero");
-        }
+        // JavaScript runs: keep the page behind a dark cover until the "Hey IRIS!" gate opens. See src/sections/Hero.tsx.
+        document.documentElement.classList.add("js-gate");
         var m = document.querySelector('meta[name="theme-color"]');
         if (m) m.setAttribute("content", t === "dark" ? "#0c1d1a" : "#ffffff");
       })();
