@@ -108,6 +108,12 @@ try {
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         .analyze();
       const name = `${theme}/${label} orbit`;
+      // Nothing may push the page wider than the screen (no sideways scrolling).
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (wide > 0) {
+        failures++;
+        console.error(`\n✗ ${name}: page is ${wide}px wider than the screen`);
+      }
       if (result.violations.length) {
         failures++;
         console.error(`\n✗ ${name}`);

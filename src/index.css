@@ -195,3 +195,19 @@ html.js-gate:not(.gate-live):not(.gate-done) #top [data-hero-item] {
     opacity: 0;
   }
 }
+
+/* Roadmap: the dashed path between the pinned notes drifts along (docs/REDESIGN_PLAN.md §5, "Roadmap").
+   Runs only while the section is on screen ([data-run]) and never under reduced motion. 14 = dash + gap. */
+.roadmap-path {
+  stroke-dasharray: 8 6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-run] > .roadmap-path {
+    animation: roadmap-dash 3s linear infinite;
+  }
+}
+@keyframes roadmap-dash {
+  to {
+    stroke-dashoffset: -140;
+  }
+}

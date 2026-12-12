@@ -47,12 +47,14 @@ export default function FeatureOrbit({ features }: { features: Feature[] }) {
   const cardHeading = useRef<HTMLHeadingElement>(null);
 
   const [selected, setSelected] = useState<FeatureId | null>(null);
-  const [geo, setGeo] = useState<Geometry>(() => geometryFor(560));
+  const [geo, setGeo] = useState<Geometry>(() => geometryFor(320)); // smallest phone until measured, so it never overflows
 
   // Live values read by the animation loop (no React re-render per frame).
   const live = useRef({ base: -90, target: null as number | null, hover: false, focus: false, look: -1 });
   const sel = useRef<number>(-1);
   const geoRef = useRef(geo);
+  /** Places the nodes for the current angle and size; set by the loop effect, also called on resize. */
+  const placeRef = useRef<() => void>(() => {});
   const scene = useRef<EyeScene | null>(null);
 
   const step = 360 / features.length;
@@ -75,6 +77,7 @@ export default function FeatureOrbit({ features }: { features: Feature[] }) {
     const ro = new ResizeObserver(() => {
       const g = geometryFor(el.clientWidth);
       geoRef.current = g;
+      placeRef.current(); // also while off screen, so the ring never overflows at its placeholder size
       setGeo(g);
     });
     ro.observe(el);
@@ -142,6 +145,7 @@ export default function FeatureOrbit({ features }: { features: Feature[] }) {
       }
     };
 
+    placeRef.current = place;
     place();
     const io = new IntersectionObserver(([e]) => {
       onScreen = !!e?.isIntersecting;
