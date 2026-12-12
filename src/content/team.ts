@@ -14,6 +14,20 @@ export const TEAM_INTRO = {
   supervisorsHeading: "Supervised by",
 };
 
+/** Printing on the lanyard badges and the hints under the rail (docs/REDESIGN_PLAN.md §5, "Team"). */
+export const LANYARD = {
+  org: "UMT Iqbal Campus, Sialkot",
+  studentBack: ["BS Software Engineering", "UMT Iqbal Campus, Sialkot"],
+  supervisorBack: ["Final year project supervision", "UMT Iqbal Campus, Sialkot"],
+  labels: {
+    group: "The team, as badges on a lanyard rail",
+    caption: "Point at a badge to meet someone. Click or press Enter to flip it, or pull it down by its cord.",
+    flip: "Click or press Enter to flip the badge",
+    back: "Click again or press Esc to turn it back",
+    show: "Show",
+  },
+};
+
 export const TEAM: Member[] = [
   { name: "Muizz Usman", title: "Founder", linkedin: "https://www.linkedin.com/in/muizzusman/" },
   { name: "Reyan Shehzad", title: "Co-founder", linkedin: "https://www.linkedin.com/in/reyan-shehzad-556237383/" },

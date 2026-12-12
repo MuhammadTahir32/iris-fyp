@@ -122,6 +122,32 @@ try {
           for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(" ")}`);
         }
       } else console.log(`✓ ${name}: no axe violations`);
+
+      // The team lanyard rail loads as the section comes near: scroll to it, flip the first badge, check it.
+      await page.locator("#team").evaluate((el) => el.scrollIntoView());
+      const badge = page.locator("#team [data-badge]").first();
+      await badge.waitFor({ timeout: 10_000 });
+      await badge.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(1200); // flip settled, link layer shown
+      const team = await new AxeBuilder({ page })
+        .include("#team")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      const teamName = `${theme}/${label} lanyards`;
+      const teamWide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (teamWide > 0) {
+        failures++;
+        console.error(`\n✗ ${teamName}: page is ${teamWide}px wider than the screen`);
+      }
+      if (team.violations.length) {
+        failures++;
+        console.error(`\n✗ ${teamName}`);
+        for (const v of team.violations) {
+          console.error(`  [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element(s))`);
+          for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(" ")}`);
+        }
+      } else console.log(`✓ ${teamName}: no axe violations`);
       await context.close();
     }
   }

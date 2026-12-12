@@ -1,6 +1,32 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Section } from "../components/Section";
+import type { LanyardMember } from "../components/ui/team-lanyard";
 import { SECTION_IDS } from "../content/site";
-import { SUPERVISORS, TEAM, TEAM_INTRO, slugify } from "../content/team";
+import { LANYARD, SUPERVISORS, TEAM, TEAM_INTRO, slugify } from "../content/team";
+
+// The lanyard rail (spring physics) is its own chunk; the prerendered HTML and no-JS visitors get the grid.
+const TeamLanyard = lazy(() => import("../components/ui/team-lanyard"));
+
+/** True once the team section is within about a screen of the viewport, so the rail never competes with page load. */
+function useNear<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e?.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, near] as const;
+}
 
 // All optimised photos, keyed by file name (e.g. "muizz-usman-320.avif") -> hashed URL.
 const PHOTOS = Object.fromEntries(
@@ -8,6 +34,40 @@ const PHOTOS = Object.fromEntries(
     import.meta.glob<string>("../assets/team/*.{avif,webp}", { eager: true, query: "?url", import: "default" }),
   ).map(([path, url]) => [path.split("/").pop()!, url]),
 );
+
+function photoOf(name: string): LanyardMember["photo"] {
+  const s = slugify(name);
+  const at = (size: number, ext: string) => PHOTOS[`${s}-${size}.${ext}`];
+  const webp320 = at(320, "webp");
+  if (!webp320) return undefined;
+  return {
+    webp320,
+    avif320: at(320, "avif") ?? webp320,
+    webp640: at(640, "webp") ?? webp320,
+    avif640: at(640, "avif") ?? webp320,
+  };
+}
+
+/** All six badges hang equally: the four students, then the two supervisors (silhouettes until photos arrive). */
+const BADGES: LanyardMember[] = [
+  ...TEAM.map((m) => ({
+    id: slugify(m.name),
+    name: m.name,
+    role: m.title,
+    org: LANYARD.org,
+    back: LANYARD.studentBack,
+    photo: photoOf(m.name),
+    linkedin: m.linkedin,
+  })),
+  ...SUPERVISORS.map((m) => ({
+    id: slugify(m.name),
+    name: m.name,
+    role: m.role,
+    org: LANYARD.org,
+    back: LANYARD.supervisorBack,
+    photo: photoOf(m.name),
+  })),
+];
 
 function Portrait({ name }: { name: string }) {
   const s = slugify(name);
@@ -32,11 +92,10 @@ function Portrait({ name }: { name: string }) {
   );
 }
 
-export function Team() {
+/** The plain grid: prerendered HTML, no JavaScript, and the moment before the rail arrives. */
+function TeamGrid() {
   return (
-    <Section id={SECTION_IDS.team} title={TEAM_INTRO.title} className="bg-surface-200">
-      <p className="body-lg mt-24 max-w-3xl">{TEAM_INTRO.lead}</p>
-
+    <>
       <ul className="mt-48 grid grid-cols-2 gap-x-16 gap-y-32 md:mt-64 md:gap-x-24 lg:grid-cols-4">
         {TEAM.map((m) => (
           <li key={m.name} className="flex flex-col">
@@ -58,18 +117,34 @@ export function Team() {
 
       <div className="mt-48 grid gap-24 border-t border-border pt-32 md:mt-64 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-48">
         <h3 className="heading-xs">{TEAM_INTRO.supervisorsHeading}</h3>
-        <div>
-          <ul className="flex flex-col gap-16 md:flex-row md:gap-48">
-            {SUPERVISORS.map((s) => (
-              <li key={s.name}>
-                <p className="heading-xs">{s.name}</p>
-                <p className="body-sm mt-4 text-ink-muted">{s.role}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="body-sm mt-24">{TEAM_INTRO.programme}</p>
-        </div>
+        <ul className="flex flex-col gap-16 md:flex-row md:gap-48">
+          {SUPERVISORS.map((s) => (
+            <li key={s.name}>
+              <p className="heading-xs">{s.name}</p>
+              <p className="body-sm mt-4 text-ink-muted">{s.role}</p>
+            </li>
+          ))}
+        </ul>
       </div>
+    </>
+  );
+}
+
+export function Team() {
+  const [ref, near] = useNear<HTMLParagraphElement>();
+  return (
+    <Section id={SECTION_IDS.team} title={TEAM_INTRO.title} className="bg-surface-200">
+      <p ref={ref} className="body-lg mt-24 max-w-3xl">
+        {TEAM_INTRO.lead}
+      </p>
+      {near ? (
+        <Suspense fallback={<TeamGrid />}>
+          <TeamLanyard items={BADGES} labels={LANYARD.labels} />
+        </Suspense>
+      ) : (
+        <TeamGrid />
+      )}
+      <p className="body-sm mt-32 text-ink-muted">{TEAM_INTRO.programme}</p>
     </Section>
   );
 }
