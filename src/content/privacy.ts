@@ -6,18 +6,22 @@ export const PRIVACY = {
   privacyHeading: "How it treats data",
   privacy: [
     {
+      key: "phone",
       title: "Face matching stays on the wearer's phone",
       text: "The face data used for recognition is created and stored only on the wearer's phone. Enrolment photos pass through the cloud only to reach it.",
     },
     {
+      key: "consent",
       title: "Consent before anyone is added",
       text: "Each person agrees before they are enrolled. Caregivers can remove a person, and their data is deleted from every device.",
     },
     {
+      key: "cloud",
       title: "Cloud descriptions are opt-in",
       text: "A single photo is sent only on a button press, only when online, and only if a caregiver has turned the feature on.",
     },
     {
+      key: "location",
       title: "Location stays in the family",
       text: "Location is visible only to the caregivers linked to that household. If the phone is lost, they can unlink and wipe it remotely.",
     },
