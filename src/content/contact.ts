@@ -4,6 +4,8 @@
 
 export const CONTACT = {
   title: "Get in touch",
+  noScript:
+    "These questions need JavaScript. You can also reach the founders on LinkedIn, linked at the bottom of the page.",
   lead: "We're looking for incubation, pilot partners and advice from people who care for someone living with dementia. Answer a few short questions and we'll reply by email.",
   app: {
     title: "The Android app",

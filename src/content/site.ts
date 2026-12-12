@@ -6,6 +6,8 @@ export const SITE = {
   place: "UMT Iqbal Campus, Sialkot",
   disclaimer: "Assistive prototype, not a medical device.",
   copyright: "Team I.R.I.S.",
+  repo: "https://github.com/MuhammadTahir32/iris-fyp",
+  university: "https://skt.umt.edu.pk/",
 } as const;
 
 /** Section ids, in page order. Components and nav both use these. */
@@ -21,14 +23,6 @@ export const SECTION_IDS = {
   app: "android-app",
   contact: "contact",
 } as const;
-
-export const NAV_LINKS = [
-  { label: "How it works", id: SECTION_IDS.how },
-  { label: "Features", id: SECTION_IDS.features },
-  { label: "Privacy", id: SECTION_IDS.privacy },
-  { label: "Roadmap", id: SECTION_IDS.roadmap },
-  { label: "Team", id: SECTION_IDS.team },
-] as const;
 
 /** Icon names map to lucide icons in src/components/ui/mega-menu.tsx. */
 export type NavIcon = "steps" | "orbit" | "shield" | "people" | "video" | "map" | "team" | "phone";

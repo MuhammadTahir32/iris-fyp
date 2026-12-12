@@ -72,7 +72,7 @@ function TextQuestion({
   );
 }
 
-export function QuestionFlow() {
+export default function QuestionFlow() {
   const [answers, setAnswers] = useState<Answers>(EMPTY);
   const [index, setIndex] = useState(0);
   const [error, setError] = useState<string>();
