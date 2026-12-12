@@ -9,9 +9,10 @@ import { chromium } from "playwright";
 const PORT = 4179;
 const URL = `http://localhost:${PORT}/`;
 
+// --bypass-lock: run alongside any preview server already open for this project (e.g. one being viewed).
 const server = spawn(
   process.execPath,
-  ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"],
+  ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort", "--bypass-lock"],
   {
     stdio: "pipe",
   },
