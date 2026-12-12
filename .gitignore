@@ -13,3 +13,8 @@ supabase/.temp/
 dist-server/
 lighthouse-report/
 .lighthouseci/
+
+# ffmpeg two-pass logs (npm run video)
+src/assets/video/vp9*.log
+# The original drop of the video; the tracked source is Assets/video/why_iris.mp4
+/why_iris.mp4
