@@ -8,9 +8,11 @@ Builds on [`PLAN.md`](PLAN.md); where they differ, this file wins. Visual rules 
 
 ## 1. How it ships
 
-- All work happens on the branch **`redesign`**. One area per push (§6 order); each push gets a Cloudflare
-  preview URL. Every push passes `npm run check` (types, lint, format, design rules, accessibility) first.
-- **`main` (the live site) is untouched until the team approves the whole redesign**, then `redesign` is merged.
+- All work happens on the branch **`redesign`**. One area per push (§6 order). Every push passes
+  `npm run check` (types, lint, format, design rules, accessibility) first.
+- **Changed 2026-12-12:** Cloudflare rejected builds of non-production branches, so the team made `redesign`
+  the production branch. **Each push now goes straight to the live site.** `main` keeps the pre-redesign
+  version and is merged up to date with `redesign` when the redesign is approved.
 - The repo will be made public by the team (needed for the footer's GitHub link). Note: it contains the team's
   original photos and the public build settings in `.env.production` (no secrets).
 
