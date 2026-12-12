@@ -15,7 +15,7 @@ import { buttonPrimary, buttonSecondary } from "../lib/ui";
 function eyeLayout(w: number, h: number): EyeLayout {
   if (w >= 1024) return { cx: 0.7, cy: 0.52, r: 0.36, dim: 1 };
   if (w >= 768) return { cx: 0.62, cy: 0.46, r: 0.3, dim: 0.75 };
-  return { cx: 0.5, cy: 0.3, r: Math.min((0.42 * w) / h, 0.24), dim: 0.7 };
+  return { cx: 0.5, cy: 0.165, r: Math.min((0.42 * w) / h, 0.2), dim: 0.7 };
 }
 
 /** false in the prerendered HTML and during hydration, true once running in the browser. */
@@ -206,16 +206,17 @@ export function Hero() {
         className="absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 ease-out data-ready:opacity-100"
       />
 
-      <Container className="py-64 md:py-96">
-        <div className="max-md:pt-[34svh] lg:max-w-[52%]">
+      <Container className="py-32 md:py-96">
+        {/* Phones: the eye sits in the top sixth, so the headline, line and both buttons fit the first screen. */}
+        <div className="max-md:pt-[15svh] lg:max-w-[52%]">
           <h1 id="hero-heading" data-hero-item className="display-xl max-w-[20ch]">
             Smart glasses built to help people living with dementia recognise family and get through the day.
           </h1>
-          <p data-hero-item className="body-lg mt-24 max-w-[56ch]">
+          <p data-hero-item className="body-lg mt-16 max-w-[56ch] md:mt-24">
             A camera, one button and a bone-conduction speaker on the glasses. The wearer's phone does the thinking and
             speaks back. Built at {SITE.place}.
           </p>
-          <div data-hero-item className="mt-40 flex flex-col gap-12 md:flex-row">
+          <div data-hero-item className="mt-32 flex flex-col gap-12 md:mt-40 md:flex-row">
             <AnchorLink to={CTA.contact.id} className={buttonPrimary}>
               {CTA.contact.label}
             </AnchorLink>

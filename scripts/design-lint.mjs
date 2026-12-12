@@ -8,6 +8,9 @@
 //  - No emoji (§3), no decorative arrows (§1A #1), no dot separators (§1A #2)
 //  - The standard footer line is present (§3.1)
 //  - display-xl used once (§7.1)
+//  - The redesign's approved exceptions stay where they were approved (docs/REDESIGN_PLAN.md §3): alert orange
+//    only in errors, the status badge and the "What it will not claim" panel; tilted notes only in the roadmap;
+//    the system mono font only in the hero gate. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -64,6 +67,31 @@ const EMOJI = /(?![©®™])\p{Extended_Pictographic}/u; // © ® ™ are pictog
 const ARROWS = /[→↗↘⇢➜➔›»]/;
 const DOT_SEP = /\s[·•]\s/;
 
+// Approved exceptions, each limited to the files it was approved for (docs/REDESIGN_PLAN.md §3).
+const ONLY_IN = [
+  [
+    /\b(?:bg|text|border|ring|fill|stroke|outline)-alert\b/,
+    ["src/components/form.tsx", "src/components/StatusBadge.tsx", "src/sections/Privacy.tsx"],
+    "alert orange outside errors, status and the “will not claim” panel",
+  ],
+  [
+    /(?:^|[\s"'`])-?rotate-(?:[1-9]|1[0-9])\b/,
+    ["src/sections/Roadmap.tsx"],
+    "tilted element outside the roadmap notes",
+  ],
+  [
+    /--font-system-mono|\bgate-label\b/,
+    ["src/components/HeroGate.tsx", "src/components/ui/code-rain.tsx", "src/index.css"],
+    "system mono font outside the hero gate",
+  ],
+];
+// Never allowed (design file §1A): gradients, blur, attention-seeking loops.
+const NEVER = [
+  [/linear-gradient|radial-gradient|conic-gradient|\bbg-gradient-|\bfrom-[a-z]/, "gradient"],
+  [/\bblur\(|\b(?:backdrop-)?blur(?:-[a-z0-9]+)?\b(?=["'`\s])/, "blur"],
+  [/\banimate-(?:ping|pulse|bounce)\b/, "ping/pulse/bounce animation"],
+];
+
 let displayXl = 0;
 
 for (const file of files) {
@@ -86,6 +114,11 @@ for (const file of files) {
         if (!TOKENS.includes(name)) fail(file, n, `colour class “${m[0]}” is not a design token`);
       }
       displayXl += (line.match(/\bdisplay-xl\b/g) ?? []).length;
+    }
+
+    if (/\.(tsx|css)$/.test(file)) {
+      for (const [re, allowed, why] of ONLY_IN) if (re.test(line) && !allowed.includes(file)) fail(file, n, why);
+      for (const [re, why] of NEVER) if (re.test(line)) fail(file, n, `${why} (banned by the design file)`);
     }
 
     if (isCopy) {
