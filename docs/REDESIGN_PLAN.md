@@ -1,0 +1,157 @@
+# I.R.I.S. website — redesign plan
+
+Status: **agreed with the team on 2026-12-12** after a seven-round question session on `prompt_to_use.md`.
+Builds on [`PLAN.md`](PLAN.md); where they differ, this file wins. Visual rules still come from
+[`finalized_iris_design.md`](finalized_iris_design.md), except the approved exceptions in §3.
+
+---
+
+## 1. How it ships
+
+- All work happens on the branch **`redesign`**. One area per push (§6 order); each push gets a Cloudflare
+  preview URL. Every push passes `npm run check` (types, lint, format, design rules, accessibility) first.
+- **`main` (the live site) is untouched until the team approves the whole redesign**, then `redesign` is merged.
+- The repo will be made public by the team (needed for the footer's GitHub link). Note: it contains the team's
+  original photos and the public build settings in `.env.production` (no secrets).
+
+## 2. The layout bug, and the new layout system
+
+**Cause.** Every section, the nav and the footer sit in a fixed `max-w-6xl` column (1152 px) with fixed 48 px
+gutters, and headings use fixed px sizes. Windows display scaling changes the browser width in CSS px:
+at 125 % a 1920 px screen is 1536 CSS px wide (the column nearly fills it, so it looks right); at 100 % it is
+1920 CSS px wide, so the same column leaves ~384 px empty on each side and the type looks small.
+
+**Fix (decided).**
+- **Fully fluid width, no cap**: content spans the window minus gutters on every screen. Gutters scale
+  smoothly with the viewport: 16 px on phones → 48 px on laptops → 96 px on large monitors
+  (`clamp()` between `space-16` and `space-96`). One `Container` used by every section, the nav and the footer.
+- Long text blocks keep a readable measure (~70 characters) inside the fluid container; only grids, media,
+  the crowd, the orbit and the lanyard rail use the full width.
+- **Fluid type**: display and heading styles scale smoothly from the design file's mobile size → desktop size,
+  then slightly beyond on very large screens (≥ 1920 px). Body text stays 16–18 px.
+- **Every section is at least one screen tall** (`min-height: 100svh`, so phone address bars never cut it off),
+  growing when its content needs more room.
+
+## 3. Approved design-system exceptions
+
+Tokens, fonts (Inter Tight / Inter), colours, radii and the copy rules stay as in the design file. Only these
+effects, each asked for by name in the brief, are allowed as documented exceptions:
+
+| Exception | Where | Banned pattern it relaxes |
+| --- | --- | --- |
+| Soft mist / glow around the 3D eye, faint code-rain glyphs | Hero only | #11 blurry glows |
+| System monospace font for the typed "hey IRIS!" label and code rain | Hero gate only | #12 third family |
+| Scroll-driven figure changes (pinned section) | Problem page only | #19 scroll reveals |
+| Step numbers 1-2-3 | How it works (real order) | #9 (allowed: order matters) |
+| Phase numbers, pins, slight tilt, animated dashed path | Roadmap only | #9, motion rules |
+| Physics-driven lanyard swing | Team only | motion "nothing bounces" (springs are damped, reduced-motion = still) |
+| Alert orange as a panel accent | "What it will not claim" only | `alert` is functional-only |
+
+Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
+"energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version.
+
+## 4. Engineering decisions
+
+- **Component folder:** reference components are adapted (not copied) into `src/components/ui/`, the shadcn
+  convention, with a `cn()` helper (`clsx` + `tailwind-merge`). No shadcn CLI: its theme would bring a second
+  colour system; our Tailwind theme already maps to the I.R.I.S. tokens only.
+- **Libraries:** `three` (3D eye, loaded only after the gate / when the orbit is near, so it isn't in the first
+  download), `clsx`, `tailwind-merge`. `framer-motion` → the `motion` package we already use (same API).
+  `react-icons` → `lucide-react` plus an inline LinkedIn mark. GSAP keeps one job: the eye-open timeline.
+- **Assets:** Open Peeps (CC0) figures self-hosted from our own site, optimised SVGs (download needs the team's OK).
+  `why_iris.mp4`: audio removed, re-encoded to WebM (VP9) + MP4 (H.264), ~1 MB, with a poster frame.
+- **Performance budget:** first download stays ≤ 120 KB JS gzipped; Three.js (~150 KB gz) loads after the gate.
+  Lighthouse targets unchanged (a11y / best practices / SEO ≥ 95, performance ≥ 90 as a warning).
+
+## 5. Page, section by section (in page order)
+
+### Navbar (mega-menu)
+- Transparent with light text over the dark hero; solid surface in the visitor's theme once past it.
+- **Product ▾**: How it works, Six features, Privacy and safety. **Project ▾**: The problem, Why I.R.I.S.,
+  Roadmap, Team. Plain links: Android app. Button: Get in touch. Dropdown items: icon + one-line description,
+  pill hover highlight (Motion `layoutId`). Phones: the existing slide-down menu, restyled. Keyboard and
+  screen-reader accessible (button + `aria-expanded`, Escape closes).
+
+### Hero: "hey IRIS!"
+- **Every visit:** darkness, very faint teal code rain, and a button whose label types itself out
+  ("hey IRIS!") with a blinking cursor. A "Skip intro" link opens it instantly; Enter/Space work.
+- Click → the eye opens (lids part, GSAP timeline ~1.2 s) and reveals the hero text (current headline,
+  subline and buttons) over it. The **Three.js eye is the background of the whole hero**: a stylised glossy
+  eyeball with a teal fibrous iris, dark pupil, rim light and soft mist.
+- Pupil follows the cursor; on touch devices it follows the finger while touching, otherwise drifts slowly.
+- Always dark (dark tokens) regardless of the site theme. Reduced motion: no rain, eye shown open and still.
+- SEO/no-JS: the prerendered hero text stays in the HTML; the gate is a layer on top.
+
+### The problem: "Dementia changes a family's whole day"
+- Lower half: the crowd animation from the reference (Open Peeps walking both ways, depth fade, bobbing),
+  minus the email beams. **Recognition moments**: every few seconds one person gets a teal ring and a caption
+  bubble in the product voice (e.g. "This is Sara, your daughter.").
+- Upper half: the three WHO figures, **pinned for ~3 screens of scrolling, one figure per step**
+  (count-up + fade, 1/3 progress indicator), with the WHO source link. Copy and figures unchanged.
+
+### How it works
+- Three cards joined by a line with numbered circles 1-2-3 (real order): the glasses → the wearer's phone →
+  caregivers' phones. Each card: icon, title, description, three benefits (current points). Gentle lift on hover.
+
+### Six things it helps with (orbit)
+- The same Three.js eye, smaller, at the centre, turning to look at the selected feature. Six features orbit it
+  (auto-rotate, pauses on interaction). Click/Enter on a feature centres it and opens a detail card with:
+  status label, description, "What the wearer hears", offline note, and connected features (jump links).
+  No energy bars. Keyboard: Tab/arrow through features; a plain list fallback for reduced motion and screen readers.
+
+### Privacy and safety
+- The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:
+  light surface, 1 px alert-orange border, orange shield icon and bullets, ink text.
+
+### Why I.R.I.S. (video)
+- The whole section is replaced by `why_iris`: muted, looping, autoplaying only while on screen, no text,
+  filling the section (cropped on portrait phones, laptop kept centred). Reduced motion: poster + play button.
+- The old "What we will measure" and "Related work" blocks are removed (their copy stays in git history).
+
+### Roadmap (pinned notes)
+- Four phase notes with pins, slight alternating tilt, joined by an animated dashed path; phase numbers in
+  Inter Tight. In-progress notes on a teal tint, planned notes on a plain surface, each with its status label.
+  Stacks vertically on phones.
+
+### Team (lanyards)
+- The lanyard rail from the reference: six badges hang equally. Muizz Usman (Founder), Reyan Shehzad, Daniyal
+  Shams, Tahir Tayyab (Co-founders), Muhammad Junaid (Supervisor), Maryum Faqir Hussain (Co-supervisor).
+- Front: photo (silhouette for the supervisors until photos arrive), name, role, "UMT Iqbal Campus, Sialkot".
+  Back: role, "BS Software Engineering, UMT Sialkot", LinkedIn link (where available). No invented bios.
+- Drag, pull, flip, keyboard support and reduced motion as in the reference; carousel on phones.
+
+### Android app + Get in touch (merged)
+- Left: heading, "The Android app arrives with the Phase 1 release", Planned label, disabled download button.
+- Right: a step-by-step question card (one question at a time, A/B/C options, Previous/Next):
+  **Q1 "What brings you here?"**: Join the app waitlist / Investor or incubator / University or research /
+  Press / Family or caregiver / Other. Waitlist path → email only. Other paths → name → organisation (optional)
+  → email → message → summary → Send. Same Supabase function, Turnstile and spam checks as today.
+
+### Footer
+- Logo, one-line description, the four founders' LinkedIn icons, links to UMT and the GitHub repo, the
+  standard line "Assistive prototype, not a medical device." and the copyright. No section link columns.
+
+## 6. Order of work (one push each, on `redesign`)
+
+| # | Area |
+| --- | --- |
+| R0 | Branch, this plan, layout system (fluid container + gutters, fluid type, 100svh sections), `components/ui` + `cn` |
+| R1 | Navbar mega-menu |
+| R2 | Hero gate + Three.js eye |
+| R3 | Problem: crowd + pinned scroll figures (Open Peeps self-hosted) |
+| R4 | How it works |
+| R5 | Six features orbit |
+| R6 | Privacy cards + orange panel |
+| R7 | Why I.R.I.S. video |
+| R8 | Roadmap pinned notes |
+| R9 | Team lanyards |
+| R10 | Android app + question-flow contact |
+| R11 | Footer |
+| R12 | Full audit: design-lint rules updated for the exceptions, axe, Lighthouse, check at 100 / 125 / 150 % scaling; team review; merge to `main` |
+
+## 7. Open items
+
+- Supervisor photos (and LinkedIn URLs) when available.
+- Make the GitHub repo public before the footer link goes live.
+- OK to download the Open Peeps figures (CC0) for self-hosting.
+- WHO figures and feature statuses still to be verified by the team (from the first launch).
