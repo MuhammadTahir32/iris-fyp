@@ -1,6 +1,7 @@
 # I.R.I.S. website — redesign plan
 
 Status: **agreed with the team on 2026-12-12** after a seven-round question session on `prompt_to_use.md`.
+**R0–R12 done on 2026-12-13**; the audit is in [`REDESIGN_AUDIT.md`](REDESIGN_AUDIT.md).
 Builds on [`PLAN.md`](PLAN.md); where they differ, this file wins. Visual rules still come from
 [`finalized_iris_design.md`](finalized_iris_design.md), except the approved exceptions in §3.
 
