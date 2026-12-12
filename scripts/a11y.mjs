@@ -148,6 +148,38 @@ try {
           for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(" ")}`);
         }
       } else console.log(`✓ ${teamName}: no axe violations`);
+
+      // The contact question flow: answer through to the summary (nothing is sent), then check it.
+      await page.locator("#contact").evaluate((el) => el.scrollIntoView());
+      await page.locator('#contact input[value="waitlist"]').focus();
+      await page.keyboard.press("c");
+      await page.keyboard.press("Enter");
+      await page.locator("#q-name").waitFor();
+      await page.keyboard.type("Test Person");
+      await page.keyboard.press("Enter");
+      await page.getByRole("button", { name: "Skip" }).click();
+      await page.locator("#q-email").waitFor();
+      await page.keyboard.type("test@example.com");
+      await page.keyboard.press("Enter");
+      await page.locator("#q-message").waitFor();
+      await page.keyboard.type("A test message, not sent.");
+      await page.getByRole("button", { name: "Next" }).click();
+      await page.getByRole("button", { name: "Send message" }).waitFor();
+      await page.waitForTimeout(400);
+      const flow = await new AxeBuilder({ page })
+        .include("#contact")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .exclude("iframe[src*='challenges.cloudflare.com']")
+        .analyze();
+      const flowName = `${theme}/${label} contact summary`;
+      if (flow.violations.length) {
+        failures++;
+        console.error(`\n✗ ${flowName}`);
+        for (const v of flow.violations) {
+          console.error(`  [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element(s))`);
+          for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(" ")}`);
+        }
+      } else console.log(`✓ ${flowName}: no axe violations`);
       await context.close();
     }
   }
