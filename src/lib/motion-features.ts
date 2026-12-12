@@ -1,3 +1,4 @@
 // Loaded on demand by LazyMotion so Motion's animation code isn't in the first download.
-import { domAnimation } from "motion/react";
-export default domAnimation;
+// domMax (not domAnimation) because the mega-menu uses shared-layout animations (layoutId).
+import { domMax } from "motion/react";
+export default domMax;

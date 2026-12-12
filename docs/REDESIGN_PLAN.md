@@ -55,10 +55,10 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 ## 4. Engineering decisions
 
 - **Component folder:** reference components are adapted (not copied) into `src/components/ui/`, the shadcn
-  convention, with a `cn()` helper (`clsx` + `tailwind-merge`). No shadcn CLI: its theme would bring a second
+  convention, with a `cn()` helper (`clsx`; tailwind-merge left out to protect the JS budget). No shadcn CLI: its theme would bring a second
   colour system; our Tailwind theme already maps to the I.R.I.S. tokens only.
 - **Libraries:** `three` (3D eye, loaded only after the gate / when the orbit is near, so it isn't in the first
-  download), `clsx`, `tailwind-merge`. `framer-motion` → the `motion` package we already use (same API).
+  download), `clsx`. `framer-motion` → the `motion` package we already use (same API).
   `react-icons` → `lucide-react` plus an inline LinkedIn mark. GSAP keeps one job: the eye-open timeline.
 - **Assets:** Open Peeps (CC0) figures self-hosted from our own site, optimised SVGs (download needs the team's OK).
   `why_iris.mp4`: audio removed, re-encoded to WebM (VP9) + MP4 (H.264), ~1 MB, with a poster frame.
