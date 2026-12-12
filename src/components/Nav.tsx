@@ -55,7 +55,7 @@ export function Nav() {
         scrolled || open ? "border-transparent shadow-sm dark:border-border dark:shadow-none" : "border-transparent"
       }`}
     >
-      <nav aria-label="Main" className="mx-auto flex h-64 max-w-6xl items-center justify-between gap-16 px-16 md:px-48">
+      <nav aria-label="Main" className="page-x flex h-64 w-full items-center justify-between gap-16">
         <AnchorLink to="top" aria-label="I.R.I.S., back to top" className="rounded-4" onNavigate={() => setOpen(false)}>
           <Logo width={104} />
         </AnchorLink>
@@ -108,7 +108,7 @@ export function Nav() {
             exit={{ opacity: 0, y: -8, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
             className="absolute inset-x-0 top-64 h-[calc(100dvh-64px)] overflow-y-auto border-t border-border bg-surface-100 lg:hidden"
           >
-            <ul className="mx-auto flex max-w-6xl flex-col px-16 py-24 md:px-48">
+            <ul className="page-x flex flex-col py-24">
               {NAV_LINKS.map((l, i) => (
                 <li key={l.id} className="border-b border-border">
                   <AnchorLink
@@ -122,7 +122,7 @@ export function Nav() {
                 </li>
               ))}
             </ul>
-            <div className="mx-auto max-w-6xl px-16 md:px-48">
+            <div className="page-x">
               <AnchorLink to={CTA.contact.id} onNavigate={() => close(false)} className={`${buttonPrimary} w-full`}>
                 {CTA.contact.label}
               </AnchorLink>

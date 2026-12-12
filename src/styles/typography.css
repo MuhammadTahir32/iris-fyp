@@ -1,36 +1,50 @@
-/* Under 768px the display and heading styles swap to their -mobile twins (design file §7.3).
-   heading-xs and the text styles keep one size. Values copied from tokens.css. */
+/* Fluid type (docs/REDESIGN_PLAN.md §2). Each display/heading style grows linearly from its -mobile size
+   at a 375px viewport to its desktop size at 1440px (design file §7.2-7.3), then keeps growing to at most
+   1.2x the desktop size on very large monitors. heading-xs and all text styles keep one size.
+   Line height and letter spacing use the mobile values under 768px and the desktop values above. */
 .overline {
   text-transform: uppercase; /* design file §12.1 note: overline is always uppercase */
 }
+.display-xl {
+  font-size: clamp(40px, 3.005vw + 28.732px, 86.4px);
+}
+.display-lg {
+  font-size: clamp(36px, 1.878vw + 28.958px, 67.2px);
+}
+.heading-xl {
+  font-size: clamp(32px, 1.127vw + 27.775px, 52.8px);
+}
+.heading-lg {
+  font-size: clamp(28px, 0.751vw + 25.183px, 43.2px);
+}
+.heading-md {
+  font-size: clamp(24px, 0.376vw + 22.592px, 33.6px);
+}
+.heading-sm {
+  font-size: clamp(20px, 0.188vw + 19.296px, 26.4px);
+}
 @media (max-width: 767.98px) {
   .display-xl {
-    font-size: 40px;
     line-height: 1.1;
     letter-spacing: -0.025em;
   }
   .display-lg {
-    font-size: 36px;
     line-height: 1.1111;
     letter-spacing: -0.02em;
   }
   .heading-xl {
-    font-size: 32px;
     line-height: 1.125;
     letter-spacing: -0.02em;
   }
   .heading-lg {
-    font-size: 28px;
     line-height: 1.1429;
     letter-spacing: -0.015em;
   }
   .heading-md {
-    font-size: 24px;
     line-height: 1.1667;
     letter-spacing: -0.01em;
   }
   .heading-sm {
-    font-size: 20px;
     line-height: 1.3;
     letter-spacing: -0.01em;
   }

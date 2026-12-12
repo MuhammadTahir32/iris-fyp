@@ -76,6 +76,23 @@
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }
 
+/* Fluid page gutter (docs/REDESIGN_PLAN.md §2): 16px (space-16) on a 375px phone, ~48px on a laptop,
+   up to 96px (space-96) on large monitors. Content itself is never capped, so it uses the whole window. */
+:root {
+  --gutter: clamp(16px, 3.66vw + 2.3px, 96px);
+}
+/* Every section is at least one screen tall below the sticky nav (64px). svh = small viewport height,
+   so phone address bars never cut a section off. */
+@utility screen-section {
+  min-height: calc(100svh - var(--space-64));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@utility page-x {
+  padding-inline: var(--gutter);
+}
+
 @layer base {
   html {
     background: var(--surface-100);
