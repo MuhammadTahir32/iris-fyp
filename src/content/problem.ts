@@ -12,17 +12,27 @@ export const SOURCE = {
   url: "https://www.who.int/news-room/fact-sheets/detail/dementia",
 };
 
+// value is the full figure as written; prefix/count/suffix split it so the number can count up on screen.
 export const STATS = [
   {
     value: "57 million",
+    prefix: "",
+    count: 57,
+    suffix: " million",
     text: "people were living with dementia worldwide in 2021.",
   },
   {
     value: "Over 60%",
+    prefix: "Over ",
+    count: 60,
+    suffix: "%",
     text: "of them live in low- and middle-income countries, including Pakistan.",
   },
   {
     value: "5 hours a day",
+    prefix: "",
+    count: 5,
+    suffix: " hours a day",
     text: "of care and supervision, on average, from family members and close friends.",
   },
 ] as const;

@@ -1,11 +1,11 @@
 # Quality checks for every push and pull request.
-# Cloudflare deploys main on its own (Workers Builds), so this reports problems but does not block deploys:
+# Cloudflare deploys the production branch (redesign) on its own (Workers Builds), so this reports problems but does not block deploys:
 # run `npm run check` locally before pushing.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, redesign]
   pull_request:
 
 permissions:

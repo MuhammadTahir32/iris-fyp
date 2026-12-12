@@ -1,0 +1,5 @@
+Open Peeps by Pablo Stanley (https://www.openpeeps.com), released under CC0 1.0 (public domain).
+These 14 figures come from the set used by the crowd reference component in the redesign brief. Six variants
+(three "Monster" faces with fangs, three eyepatches) were removed: on a page about families living with dementia
+they read as jokes, and the design file says people are never the joke.
+`npm run images:peeps` turns them into themed, optimised copies in src/assets/peeps/.
