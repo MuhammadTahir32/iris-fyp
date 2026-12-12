@@ -85,6 +85,40 @@ try {
       await context.close();
     }
   }
+
+  // The six-features orbit only appears with motion allowed (reduced motion gets the list checked above):
+  // check it with a feature open, in both themes and at both widths.
+  for (const theme of ["light", "dark"]) {
+    for (const [label, viewport] of [
+      ["desktop", { width: 1280, height: 800 }],
+      ["phone", { width: 375, height: 812 }],
+    ]) {
+      const context = await browser.newContext({ viewport, colorScheme: theme });
+      await context.addInitScript((t) => localStorage.setItem("iris-theme", t), theme);
+      const page = await context.newPage();
+      await page.goto(URL, { waitUntil: "networkidle" });
+      await page.getByRole("button", { name: "Skip intro" }).click();
+      const node = page.locator("#features button[aria-pressed]").first();
+      await page.locator("#features").evaluate((el) => el.scrollIntoView());
+      await page.waitForTimeout(400);
+      await node.click({ force: true }); // it is moving on the ring
+      await page.waitForTimeout(900); // card fade-in finished
+      const result = await new AxeBuilder({ page })
+        .include("#features")
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      const name = `${theme}/${label} orbit`;
+      if (result.violations.length) {
+        failures++;
+        console.error(`\n✗ ${name}`);
+        for (const v of result.violations) {
+          console.error(`  [${v.impact}] ${v.id}: ${v.help} (${v.nodes.length} element(s))`);
+          for (const n of v.nodes.slice(0, 3)) console.error(`      ${n.target.join(" ")}`);
+        }
+      } else console.log(`✓ ${name}: no axe violations`);
+      await context.close();
+    }
+  }
 } finally {
   await browser.close();
   server.kill();
