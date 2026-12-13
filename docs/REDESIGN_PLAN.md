@@ -137,6 +137,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 ### How it works
 - Three cards joined by a line with numbered circles 1-2-3 (real order): the glasses → the wearer's phone →
   caregivers' phones. Each card: icon, title, description, three benefits (current points). Gentle lift on hover.
+- **Copy revised 2026-12-13:** titled "From one press to the family's phones", with no intro (the hero and the
+  cards already say it); shorter card text and offline note.
 
 ### Six things it helps with (orbit)
 - The same Three.js eye, smaller, at the centre, turning to look at the selected feature. Six features orbit it

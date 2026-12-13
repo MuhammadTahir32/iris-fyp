@@ -25,8 +25,6 @@ export function HowItWorks() {
   const steps = HOW.nodes;
   return (
     <Section id={SECTION_IDS.how} title={HOW.title}>
-      <p className="body-lg mt-24 max-w-3xl">{HOW.lead}</p>
-
       <figure className="mt-48 md:mt-64">
         {/* Row of numbers on one line, aligned with the card columns below (768px and up). */}
         <div aria-hidden="true" className="relative mb-24 hidden md:block">
