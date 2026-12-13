@@ -15,7 +15,7 @@ of `main`. Checks the finished redesign against `prompt_to_use.md`, [`REDESIGN_P
 | How it works | Three numbered step cards on a connecting line, hover lift. | R4 |
 | Six features: 3D iris at the centre, features circling, click reveals details | Same eye at the centre of a tilted ring; selection turns the ring and the eye, detail card with status, description, what the wearer hears, offline note, linked features. No energy bars. | R5 |
 | Privacy: contained cards, "will not claim" in alert orange | 2×2 cards; panel with orange outline, shield and bullets, ink text. | R6 |
-| Why I.R.I.S.: the `why_iris` video, no sound, optimised, looping; remove "What we will measure" and "Related work" | Muted loop, WebM 308 KB + MP4 599 KB + poster, plays only on screen, pause button, transcript for screen readers, byte-range serving for Safari. Blocks removed. | R7 |
+| Why I.R.I.S.: the `why_iris` video, no sound, optimised, looping; remove "What we will measure" and "Related work" | **Replaced on 2026-12-13 by the team's `iris_mac.html` scene**: the desk photo with a chat playing on the laptop screen, looping every 10 s, filling the same frame (laptop centred, whole chat visible on phones). Photo 16–60 KB (AVIF/WebP, three sizes) instead of a 600 KB video. Pause button, plays only on screen, reduced motion shows the finished chat. Blocks removed. | R7, `why-scene` |
 | Roadmap pinned notes | Tilted pinned notes, drifting dashed path through the pins, in-progress on the teal tint. | R8 |
 | Team lanyards; supervisors hang like the others | Six equal badges with spring physics, drag/pull/flip, keyboard, phone carousel; supervisors use a silhouette until photos arrive. | R9 |
 | Merge Android app and Get in touch around the question tool | One section: app block + branching question flow (waitlist: email only; others: name, organisation, email, message, summary). | R10 |
@@ -77,13 +77,13 @@ text, a LinkedIn link below the 24 px touch-target size, and an invalid definiti
 
 \* Locally the analytics beacon is refused by CORS on `localhost`; on the live domain it works (100).
 
-- First download: 115.5 KB gzip (budget 120 KB). Loaded separately when needed: the 3D eye (three.js), the orbit,
-  the lanyard rail, the question flow and the video.
+- First download: 116 KB gzip (budget 120 KB). Loaded separately when needed: the 3D eye (three.js), the orbit,
+  the lanyard rail and the question flow; the Why photo loads lazily (16–60 KB).
 - Layout shift ≤ 0.01. Live LCP 1.5 s on throttled mobile, 0.5–0.7 s on desktop.
 - Live smoke test: security headers (CSP with hashed inline script, HSTS, nosniff, frame DENY, referrer and
   permissions policies), `robots.txt`, `sitemap.xml`, OG image, favicon and manifest serve correctly, unknown
-  paths return 404, the submit function accepts the live origin (CORS preflight 204), and the video answers range
-  requests with 206 (fixed in this audit; Safari needs it).
+  paths return 404, and the submit function accepts the live origin (CORS preflight 204). (The video's Safari
+  range fix from this audit was retired with the video on 2026-12-13.)
 - GitHub CI passes on every push to `redesign`.
 
 ## 6. For the team to check or provide

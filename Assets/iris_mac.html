@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why I.R.I.S.</title>
+<style>
+body{margin:0;background:#1c2825}
+
+/* --- Component: copy everything from here to </script> into your site --- */
+.iris{
+  /* crop of the 2048 x 1365 photo: x, y, width, height */
+  --x:324; --y:310; --w:1400; --h:787.5;
+  position:relative;overflow:hidden;isolation:isolate;max-width:1280px;margin:auto;
+  aspect-ratio:var(--w)/var(--h);background:#1c2825;
+  font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;
+}
+@media (max-width:640px){ .iris{--x:634;--y:410;--w:780;--h:585} }
+.iris-cam{
+  position:absolute;aspect-ratio:2048/1365;
+  width:calc(2048 / var(--w) * 100%);
+  left:calc(var(--x) / var(--w) * -100%);
+  top:calc(var(--y) / var(--h) * -100%);
+  transform-origin:50% 50%;animation:iris-push 10s ease-in-out infinite;
+}
+.iris-cam>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* depth of field: a blurred copy, hidden around the laptop */
+.iris-cam>.iris-blur{
+  filter:blur(5px);
+  -webkit-mask-image:radial-gradient(ellipse 28% 34% at 50% 54%,transparent 75%,#000 100%);
+          mask-image:radial-gradient(ellipse 28% 34% at 50% 54%,transparent 75%,#000 100%);
+}
+.iris-screen{
+  position:absolute;left:32.42%;top:34.29%;width:35.01%;height:32.09%;
+  container-type:size;overflow:hidden;
+  background:linear-gradient(#eef1f1 45%,#a9cbd1 75%,#14809a);
+  box-shadow:0 0 45px 6px rgba(205,235,240,.35);
+}
+.iris-win{
+  position:absolute;inset:2.5cqh 3cqw;display:flex;flex-direction:column;
+  background:#fff;border-radius:2.5cqh;overflow:hidden;box-shadow:0 2cqh 6cqh rgba(0,0,0,.22);
+}
+.iris-bar{
+  position:relative;height:10cqh;flex:none;display:grid;place-items:center;
+  background:#f4f4f5;border-bottom:1px solid #ddd;font-size:4.2cqh;font-weight:600;color:#222;
+}
+.iris-bar i{
+  position:absolute;left:3cqh;width:2.6cqh;height:2.6cqh;border-radius:50%;background:#ff5f57;
+  box-shadow:4cqh 0 #febc2e,8cqh 0 #28c840;
+}
+.iris-list{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1.3cqh;padding:2cqh 3cqw}
+.iris-msg{
+  margin:0;align-self:flex-start;font-size:5cqh;line-height:1.2;padding:1.9cqh 3.6cqh;
+  border-radius:6cqh;background:#e9e9eb;color:#111;transform-origin:left bottom;
+  animation:iris-pop .35s cubic-bezier(.3,1.5,.6,1);
+}
+.iris-msg.us{align-self:flex-end;background:#0a84ff;color:#fff;transform-origin:right bottom}
+.iris-msg[hidden]{display:none}
+.iris-dots{letter-spacing:.15em;color:#888;font-weight:700}
+.iris-input{
+  height:6.5cqh;flex:none;margin:0 3cqw 2cqh;border:1px solid #d5d5d8;border-radius:5cqh;
+  display:flex;align-items:center;padding:0 3cqh;font-size:3.4cqh;color:#aaa;
+}
+.iris-list,.iris-win{min-height:0}
+/* glass reflection, haze, colour grade */
+.iris-screen::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 38%);
+}
+.iris-fx,.iris-mist{position:absolute;inset:0;pointer-events:none}
+.iris-fx{
+  background:radial-gradient(ellipse 75% 80% at 50% 48%,transparent 40%,rgba(14,24,22,.82) 100%);
+}
+.iris-mist{
+  inset:-15%;mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse 30% 25% at 22% 40%,rgba(255,190,120,.16),transparent),
+    radial-gradient(ellipse 35% 22% at 78% 30%,rgba(190,220,225,.14),transparent);
+  animation:iris-drift 10s ease-in-out infinite;
+}
+.iris.paused *{animation-play-state:paused}
+@keyframes iris-push{50%{transform:scale(1.05)}}
+@keyframes iris-drift{50%{transform:translate(4%,-2%)}}
+@keyframes iris-pop{from{opacity:0;transform:translateY(40%) scale(.85)}}
+@media (prefers-reduced-motion:reduce){ .iris *{animation:none!important} }
+</style>
+</head>
+<body>
+
+<div class="iris" role="img" aria-label="Why I.R.I.S.? Low cost, works without internet, English and Urdu, and a full caregiver workflow.">
+  <div class="iris-cam" aria-hidden="true">
+    <img src="iris-plate.jpg" alt="">
+    <img class="iris-blur" src="iris-plate.jpg" alt="">
+    <div class="iris-screen">
+      <div class="iris-win">
+        <div class="iris-bar"><i></i>Client</div>
+        <div class="iris-list">
+          <p class="iris-msg"    data-at="0.6" hidden>Why I.R.I.S.?</p>
+          <p class="iris-msg us" data-at="2.1" hidden>Low cost</p>
+          <p class="iris-msg us" data-at="2.9" hidden>Works without internet</p>
+          <p class="iris-msg us" data-at="3.7" hidden>English and Urdu</p>
+          <p class="iris-msg us" data-at="4.5" hidden>A full caregiver workflow</p>
+          <p class="iris-msg iris-dots" data-at="5.4" data-until="6.5" hidden>•••</p>
+          <p class="iris-msg"    data-at="6.5" hidden>Wow. I’m impressed.</p>
+        </div>
+        <div class="iris-input">iMessage</div>
+      </div>
+    </div>
+  </div>
+  <div class="iris-mist" aria-hidden="true"></div>
+  <div class="iris-fx" aria-hidden="true"></div>
+</div>
+
+<script>
+(() => {
+  const root = document.querySelector('.iris');
+  const msgs = root.querySelectorAll('.iris-msg');
+  const LOOP = 10, END = 9.4;
+  const show = t => msgs.forEach(m =>
+    m.hidden = !(t >= +m.dataset.at && t < +(m.dataset.until || END)));
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return show(7);
+
+  let t = 0, last = 0, visible = false;
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    root.classList.toggle('paused', !visible);
+  }, { threshold: .3 }).observe(root);
+
+  requestAnimationFrame(function tick(now) {
+    if (visible && last) t = (t + Math.min(now - last, 100) / 1000) % LOOP;
+    last = now;
+    show(t);
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+</body>
+</html>

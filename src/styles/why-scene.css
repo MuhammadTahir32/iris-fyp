@@ -1,0 +1,188 @@
+/* "Why I.R.I.S." laptop scene (src/components/ui/why-scene.tsx), adapted from the team's iris_mac.html.
+   An imitation of a filmed shot, so it keeps its own look: approved exception, Why section only
+   (docs/REDESIGN_PLAN.md §3). The photo-real colours, macOS window, iMessage bubbles, glow, depth-of-field
+   mask, mist and vignette live in this file alone; design-lint allows them here and nowhere else.
+
+   Fit: the scene fills its section like a cover-fitted video, cropped around the laptop screen.
+   --cw is the photo's width: large enough to cover the section (cover fit), then the photo is shifted so the
+   screen (centre at 49.93 % / 50.33 % of the 2048 x 1365 photo) sits in the middle, without uncovering an edge. */
+
+.why-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #1c2825;
+  font-family: var(--font-body);
+}
+
+.why-cam {
+  --cw: max(100cqw, 150.037cqh);
+  position: absolute;
+  aspect-ratio: 2048 / 1365;
+  width: var(--cw);
+  left: clamp(calc(100cqw - var(--cw)), calc(50cqw - var(--cw) * 0.49927), 0px);
+  top: clamp(calc(100cqh - var(--cw) * 0.6665), calc(50cqh - var(--cw) * 0.33546), 0px);
+  transform-origin: 50% 50%;
+  animation: why-push 10s ease-in-out infinite;
+}
+.why-cam > picture > img,
+.why-cam > .why-blur {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Depth of field: a copy blurred at build time, shown everywhere except around the laptop. */
+.why-cam > .why-blur {
+  -webkit-mask-image: radial-gradient(ellipse 28% 34% at 50% 54%, transparent 75%, #000 100%);
+  mask-image: radial-gradient(ellipse 28% 34% at 50% 54%, transparent 75%, #000 100%);
+}
+
+.why-screen {
+  position: absolute;
+  left: 32.42%;
+  top: 34.29%;
+  width: 35.01%;
+  height: 32.09%;
+  container-type: size;
+  overflow: hidden;
+  background: linear-gradient(#eef1f1 45%, #a9cbd1 75%, #14809a);
+  box-shadow: 0 0 45px 6px rgba(205, 235, 240, 0.35);
+}
+.why-win {
+  position: absolute;
+  inset: 2.5cqh 3cqw;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+  border-radius: 2.5cqh;
+  overflow: hidden;
+  box-shadow: 0 2cqh 6cqh rgba(0, 0, 0, 0.22);
+}
+.why-bar {
+  position: relative;
+  height: 10cqh;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #f4f4f5;
+  border-bottom: 1px solid #ddd;
+  font-size: 4.2cqh;
+  font-weight: 600;
+  color: #222;
+}
+.why-bar i {
+  position: absolute;
+  left: 3cqh;
+  width: 2.6cqh;
+  height: 2.6cqh;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    4cqh 0 #febc2e,
+    8cqh 0 #28c840;
+}
+.why-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.3cqh;
+  padding: 2cqh 3cqw;
+}
+.why-msg {
+  margin: 0;
+  align-self: flex-start;
+  font-size: 5cqh;
+  line-height: 1.2;
+  padding: 1.9cqh 3.6cqh;
+  border-radius: 6cqh;
+  background: #e9e9eb;
+  color: #111;
+  transform-origin: left bottom;
+  animation: why-pop 0.35s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+.why-msg.us {
+  align-self: flex-end;
+  background: #0a84ff;
+  color: #fff;
+  transform-origin: right bottom;
+}
+.why-msg[hidden] {
+  display: none;
+}
+.why-dots {
+  letter-spacing: 0.15em;
+  color: #888;
+  font-weight: 700;
+}
+.why-input {
+  height: 6.5cqh;
+  flex: none;
+  margin: 0 3cqw 2cqh;
+  border: 1px solid #d5d5d8;
+  border-radius: 5cqh;
+  display: flex;
+  align-items: center;
+  padding: 0 3cqh;
+  font-size: 3.4cqh;
+  color: #aaa;
+}
+
+/* Glass reflection, haze and colour grade. */
+.why-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.14), transparent 38%);
+}
+.why-fx,
+.why-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.why-fx {
+  background: radial-gradient(ellipse 75% 80% at 50% 48%, transparent 40%, rgba(14, 24, 22, 0.82) 100%);
+}
+.why-mist {
+  inset: -15%;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse 30% 25% at 22% 40%, rgba(255, 190, 120, 0.16), transparent),
+    radial-gradient(ellipse 35% 22% at 78% 30%, rgba(190, 220, 225, 0.14), transparent);
+  animation: why-drift 10s ease-in-out infinite;
+}
+
+/* Paused (off screen, tab hidden, or the visitor pressed pause): freeze the camera push and the mist. */
+.why-scene[data-paused] * {
+  animation-play-state: paused;
+}
+
+@keyframes why-push {
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes why-drift {
+  50% {
+    transform: translate(4%, -2%);
+  }
+}
+@keyframes why-pop {
+  from {
+    opacity: 0;
+    transform: translateY(40%) scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .why-scene * {
+    animation: none !important;
+  }
+}

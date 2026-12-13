@@ -49,6 +49,7 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Phase numbers, pins, slight tilt, animated dashed path | Roadmap only | #9, motion rules |
 | Physics-driven lanyard swing | Team only | motion "nothing bounces" (springs are damped, reduced-motion = still) |
 | Alert orange as a panel accent | "What it will not claim" only | `alert` is functional-only |
+| Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
 "energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version.
@@ -106,9 +107,12 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 - The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:
   light surface, 1 px alert-orange border, orange shield icon and bullets, ink text.
 
-### Why I.R.I.S. (video)
+### Why I.R.I.S. (video, then laptop scene)
 - The whole section is replaced by `why_iris`: muted, looping, autoplaying only while on screen, no text,
   filling the section (cropped on portrait phones, laptop kept centred). Reduced motion: poster + play button.
+- **Changed 2026-12-13:** the video is replaced by the team's `iris_mac.html` scene (a photo with a live chat on
+  the laptop screen, looping every 10 s), filling the same frame. Pause button kept; reduced motion starts it
+  paused on the finished chat. The video files, encode script, ffmpeg-static and the range Worker are removed.
 - The old "What we will measure" and "Related work" blocks are removed (their copy stays in git history).
 
 ### Roadmap (pinned notes)
