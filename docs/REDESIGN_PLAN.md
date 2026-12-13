@@ -51,7 +51,7 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Alert orange as a panel fill (`alert` background, `on-alert` text, icon and bullets), revised from an outline by Muizz 2026-12-13 | "Where we draw the line" (what it will not claim) only | `alert` is functional-only |
 | Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
-| Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
+| Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks, cassette cut corners (2026-12-13) | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
 "energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version, except the
@@ -157,6 +157,11 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - **Copy revised 2026-12-13:** each description is about 90 characters, so it shows whole on the cards (two
   lines from 1024 px, three on phones and tablets),
   keeping its caveat (acknowledgement only, not for medicine doses, supports supervision).
+- **Title and shape, 2026-12-13 (Muizz):** a visible title, "Six jobs, one button" (every feature runs off the
+  One Button; the safe zone needs no press), no lead. The cards are shaped like tape cassettes: every corner cut
+  at 45°, the icon chip and the quote cut to match. The cut is drawn as layers (focus ring, 1 px edge, face with
+  the colour strip clipped inside), so the strip no longer pokes past the rounded corners, and the glow is a
+  drop-shadow that follows the cut outline.
 
 ### Privacy and safety
 - **Copy revised 2026-12-13:** titled "How I.R.I.S. treats your data", with no intro and no second heading; the

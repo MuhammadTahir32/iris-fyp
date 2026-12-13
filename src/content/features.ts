@@ -16,9 +16,9 @@ export type Feature = {
   status: Status;
 };
 
+// Every feature runs off the glasses' One Button (press, long press, double press); the safe zone needs none.
 export const FEATURES_INTRO = {
-  title: "Six things it helps with",
-  lead: "All six are being built for the Phase 1 demo, each to a defined working version. Status labels show where each one stands.",
+  title: "Six jobs, one button",
 };
 
 export const FEATURES: Feature[] = [
