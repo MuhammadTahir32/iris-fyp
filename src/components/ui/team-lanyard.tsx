@@ -18,6 +18,15 @@ export type LanyardMember = {
   back: string[];
   photo?: { avif320: string; webp320: string; avif640: string; webp640: string };
   linkedin?: string;
+  /** Badge colour: the brand teal (default) or, for the supervisors, alert orange (docs/REDESIGN_PLAN.md §3). */
+  tone?: Tone;
+};
+
+type Tone = "accent" | "alert";
+/** Full class names per tone (Tailwind only sees whole names): fill, text, and the strap's stitching. */
+const TONE: Record<Tone, { bg: string; text: string; stitch: string }> = {
+  accent: { bg: "bg-accent", text: "text-accent", stitch: "border-on-accent" },
+  alert: { bg: "bg-alert", text: "text-alert", stitch: "border-on-alert" },
 };
 
 export type LanyardLabels = {
@@ -253,12 +262,12 @@ const LINK_ROW =
   "inline-flex items-center gap-[0.35em] rounded-[0.4em] px-[0.35em] py-[0.2em] text-[0.74em] font-semibold";
 
 /** Top band in the strap colour, with the punched slot for the clip. */
-function Band({ tall }: { tall?: boolean }) {
+function Band({ tall, tone }: { tall?: boolean; tone: Tone }) {
   return (
     <>
       <span
         aria-hidden="true"
-        className={`absolute inset-x-0 top-0 block bg-accent ${tall ? "h-[4.3em]" : "h-[2.15em]"}`}
+        className={`absolute inset-x-0 top-0 block ${TONE[tone].bg} ${tall ? "h-[4.3em]" : "h-[2.15em]"}`}
       />
       <span
         aria-hidden="true"
@@ -279,6 +288,7 @@ function Silhouette() {
 
 function BadgeFaces({ item, flipped }: { item: LanyardMember; flipped: boolean }) {
   const p = item.photo;
+  const tone = TONE[item.tone ?? "accent"];
   return (
     <>
       <span
@@ -287,7 +297,7 @@ function BadgeFaces({ item, flipped }: { item: LanyardMember; flipped: boolean }
         className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-border bg-surface-100 px-[0.8em] pb-[0.8em] text-ink shadow-md [backface-visibility:hidden]"
         style={{ transform: "translateZ(1px)" }}
       >
-        <Band tall />
+        <Band tall tone={item.tone ?? "accent"} />
         <span className="relative mt-[2.05em] block size-[5.3em] shrink-0 rounded-full border border-border bg-surface-100 p-[0.2em]">
           <span className="relative block size-full overflow-hidden rounded-full bg-surface-200">
             <Silhouette />
@@ -313,7 +323,7 @@ function BadgeFaces({ item, flipped }: { item: LanyardMember; flipped: boolean }
         <span className="mt-[0.6em] line-clamp-2 block w-full text-center font-display text-[1.08em] leading-tight font-semibold text-balance">
           {item.name}
         </span>
-        <span className="mt-[0.2em] block w-full truncate text-center text-[0.8em] leading-snug text-accent">
+        <span className={`mt-[0.2em] block w-full truncate text-center text-[0.8em] leading-snug ${tone.text}`}>
           {item.role}
         </span>
         <span className="mt-auto block w-full border-t border-dashed border-border pt-[0.55em] text-center text-[0.66em] leading-snug text-ink-muted">
@@ -326,10 +336,10 @@ function BadgeFaces({ item, flipped }: { item: LanyardMember; flipped: boolean }
         className="absolute inset-0 overflow-hidden rounded-[0.85em] border border-border bg-surface-100 text-ink shadow-md [backface-visibility:hidden]"
         style={{ transform: "rotateY(180deg) translateZ(1px)" }}
       >
-        <Band />
+        <Band tone={item.tone ?? "accent"} />
         <span className="absolute inset-x-[0.85em] top-[2.8em] block">
           <span className="line-clamp-2 block font-display text-[0.95em] leading-tight font-semibold">{item.name}</span>
-          <span className="mt-[0.2em] block text-[0.76em] leading-snug text-accent">{item.role}</span>
+          <span className={`mt-[0.2em] block text-[0.76em] leading-snug ${tone.text}`}>{item.role}</span>
           {item.back.map((line) => (
             <span key={line} className="mt-[0.5em] block text-[0.7em] leading-snug text-ink-muted">
               {line}
@@ -343,7 +353,7 @@ function BadgeFaces({ item, flipped }: { item: LanyardMember; flipped: boolean }
             className="absolute bottom-[0.8em] left-[0.6em] transition-opacity duration-150 motion-reduce:transition-none"
             style={{ opacity: "var(--drawn, 1)" }}
           >
-            <span className={`${LINK_ROW} text-accent`}>
+            <span className={`${LINK_ROW} ${tone.text}`}>
               <LinkedInIcon />
               LinkedIn
             </span>
@@ -1120,7 +1130,7 @@ export default function TeamLanyard({ items, labels }: { items: LanyardMember[];
               ref={(node) => {
                 slots.current[i] = node;
               }}
-              className="pointer-events-none absolute top-0 left-0 text-accent"
+              className={`pointer-events-none absolute top-0 left-0 ${TONE[item.tone ?? "accent"].text}`}
               style={{
                 width: W,
                 height: g.height,
@@ -1149,12 +1159,14 @@ export default function TeamLanyard({ items, labels }: { items: LanyardMember[];
                 style={{ transformOrigin: `${W / 2}px ${g.pivotY}px` }}
               >
                 <span aria-hidden="true" className="absolute inset-0 block">
-                  {/* Strap: flat teal webbing with stitching. */}
+                  {/* Strap: flat webbing in the badge's colour, with stitching. */}
                   <span
                     className="absolute block bg-current"
                     style={{ left: W / 2 - g.strapW / 2, top: g.pivotY - 2, width: g.strapW, height: strap + 2 }}
                   >
-                    <span className="absolute inset-y-0 right-[1.5px] left-[1.5px] block border-x border-dashed border-on-accent opacity-50" />
+                    <span
+                      className={`absolute inset-y-0 right-[1.5px] left-[1.5px] block border-x border-dashed opacity-50 ${TONE[item.tone ?? "accent"].stitch}`}
+                    />
                   </span>
                   {/* Crimp, reel and cord. */}
                   <span
@@ -1270,7 +1282,7 @@ export default function TeamLanyard({ items, labels }: { items: LanyardMember[];
                           target="_blank"
                           rel="noopener noreferrer"
                           onPointerDown={(event) => event.stopPropagation()}
-                          className={`${LINK_ROW} pointer-events-auto min-h-24 text-accent underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring`}
+                          className={`${LINK_ROW} pointer-events-auto min-h-24 ${TONE[item.tone ?? "accent"].text} underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-focus-ring`}
                         >
                           <LinkedInIcon />
                           LinkedIn

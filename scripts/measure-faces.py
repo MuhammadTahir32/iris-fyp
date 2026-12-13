@@ -15,6 +15,7 @@
 #          both measured on the 3D mesh, so turning or tilting the head doesn't change it
 #   scale  optical correction, kept from the previous file (1 = none); edit by hand if a head still looks off
 #   edge   optional, kept from the previous file: "mirror" to reflect a busy edge when the crop runs past it
+#   framing  optional, kept from the previous file: "original" keeps sharp's automatic crop for that photo
 import json
 import math
 import os
@@ -54,8 +55,9 @@ for f in sorted(os.listdir(SRC)):
         "face": round(math.sqrt(height * corners * 1.75)),
         "scale": old.get(name, {}).get("scale", 1),
     }
-    if "edge" in old.get(name, {}):
-        faces[name]["edge"] = old[name]["edge"]
+    for key in ("edge", "framing"):
+        if key in old.get(name, {}):
+            faces[name][key] = old[name][key]
     print(name, faces[name])
 
 with open(OUT, "w") as fh:

@@ -49,6 +49,7 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Phase numbers, pins, slight tilt, animated dashed path | Roadmap only | #9, motion rules |
 | Physics-driven lanyard swing | Team only | motion "nothing bounces" (springs are damped, reduced-motion = still) |
 | Alert orange as a panel accent | "What it will not claim" only | `alert` is functional-only |
+| Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
 
@@ -144,7 +145,9 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 - The lanyard rail from the reference: six badges hang equally. Muizz Usman (Founder), Reyan Shehzad, Daniyal
   Shams, Tahir Tayyab (Co-founders), Muhammad Junaid (Supervisor), Maryum Faqir Hussain (Co-supervisor).
 - Front: photo, name, role, "UMT Iqbal Campus, Sialkot". All six photos share one framing (same eye line and face
-  size, from `Assets/team photos/faces.json`); the silhouette shows only if a photo is missing.
+  size, from `Assets/team photos/faces.json`; Muizz keeps his earlier automatic crop by choice); the silhouette
+  shows only if a photo is missing. The supervisors' badges are alert orange (strap, band, role, LinkedIn; §3),
+  the founders' teal. Both supervisors' backs carry their LinkedIn link, like the founders'.
   Back: role, "BS Software Engineering, UMT Sialkot", LinkedIn link (where available). No invented bios.
 - Drag, pull, flip, keyboard support and reduced motion as in the reference; carousel on phones.
 
@@ -156,8 +159,8 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
   → email → message → summary → Send. Same Supabase function, Turnstile and spam checks as today.
 
 ### Footer
-- Logo, one-line description, the four founders' LinkedIn icons, links to UMT and the GitHub repo, the
-  standard line "Assistive prototype, not a medical device." and the copyright. No section link columns.
+- Logo, one-line description, the four founders' and (since 2026-12-13) the two supervisors' LinkedIn links,
+  links to UMT and the GitHub repo, the standard line "Assistive prototype, not a medical device." and the copyright. No section link columns.
 
 ## 6. Order of work (one push each, on `redesign`)
 
@@ -179,7 +182,6 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 
 ## 7. Open items
 
-- Supervisor LinkedIn URLs when available (photos added 2026-12-13).
 - Make the GitHub repo public before the footer link goes live.
 - OK to download the Open Peeps figures (CC0) for self-hosting.
 - WHO figures and feature statuses still to be verified by the team (from the first launch).

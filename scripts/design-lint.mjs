@@ -9,7 +9,8 @@
 //  - The standard footer line is present (§3.1)
 //  - display-xl used once (§7.1)
 //  - The redesign's approved exceptions stay where they were approved (docs/REDESIGN_PLAN.md §3): alert orange
-//    only in errors, the status badge and the "What it will not claim" panel; tilted notes only in the roadmap;
+//    only in errors, the status badge, the "What it will not claim" panel and the supervisors' lanyard badges;
+//    tilted notes only in the roadmap;
 //    the system mono font only in the hero gate. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
@@ -79,8 +80,13 @@ const DOT_SEP = /\s[·•]\s/;
 const ONLY_IN = [
   [
     /\b(?:bg|text|border|ring|fill|stroke|outline)-alert\b/,
-    ["src/components/form.tsx", "src/components/StatusBadge.tsx", "src/sections/Privacy.tsx"],
-    "alert orange outside errors, status and the “will not claim” panel",
+    [
+      "src/components/form.tsx",
+      "src/components/StatusBadge.tsx",
+      "src/sections/Privacy.tsx",
+      "src/components/ui/team-lanyard.tsx",
+    ],
+    "alert orange outside errors, status, the “will not claim” panel and the supervisors' badges",
   ],
   [
     /(?:^|[\s"'`])-?rotate-(?:[1-9]|1[0-9])\b/,

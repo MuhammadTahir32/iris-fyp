@@ -36,8 +36,12 @@ export const TEAM: Member[] = [
 ];
 
 export const SUPERVISORS = [
-  { name: "Muhammad Junaid", role: "Supervisor" },
-  { name: "Maryum Faqir Hussain", role: "Co-supervisor" },
+  { name: "Muhammad Junaid", role: "Supervisor", linkedin: "https://www.linkedin.com/in/muhammad-junaid-a75a849a/" },
+  {
+    name: "Maryum Faqir Hussain",
+    role: "Co-supervisor",
+    linkedin: "https://www.linkedin.com/in/maryum-faqir-hussain/",
+  },
 ] as const;
 
 export const slugify = (name: string) =>

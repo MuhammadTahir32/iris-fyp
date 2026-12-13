@@ -1,13 +1,13 @@
 import { GraduationCap } from "lucide-react";
 import { SITE } from "../content/site";
-import { TEAM } from "../content/team";
+import { SUPERVISORS, TEAM } from "../content/team";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Container } from "./Section";
 import { Logo } from "./Logo";
 
 // docs/REDESIGN_PLAN.md §5, "Footer" (adapted from the brief's footer block, with real content only): the logo
-// and one line on what I.R.I.S. is, the four founders on LinkedIn, the project's GitHub repository and the
-// UMT Sialkot campus, then the standard line and the copyright. No section link columns (the nav has them).
+// and one line on what I.R.I.S. is, the four founders and the two supervisors on LinkedIn, the project's GitHub
+// repository and the UMT Sialkot campus, then the standard line and the copyright. No section link columns (the nav has them).
 
 // Read once when the module loads, not during render (keeps render pure and the prerender stable).
 const YEAR = new Date().getFullYear();
@@ -41,6 +41,18 @@ export function Footer() {
                         {" "}
                         {m.name.split(" ").slice(1).join(" ")} on LinkedIn (opens in a new tab)
                       </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h2 className="label mt-24 text-ink-muted">The supervisors on LinkedIn</h2>
+              <ul className="mt-12 flex flex-wrap gap-8">
+                {SUPERVISORS.map((m) => (
+                  <li key={m.name}>
+                    <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className={`label ${outLink}`}>
+                      <LinkedInIcon className="size-16 text-accent" />
+                      {m.name}
+                      <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}

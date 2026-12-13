@@ -10,7 +10,8 @@
 // When a photo is too tight for the framing, the crop first slides into it (sideways freely, up or down by at most
 // SLIDE_Y, so eye lines stay within ~2 px on the badge); only what still doesn't fit is filled by repeating the
 // photo's edge, which is invisible on a plain background and, at the corners, is hidden by the circle. A photo with
-// a busy edge can set "edge": "mirror" in faces.json to reflect it instead of stretching it.
+// a busy edge can set "edge": "mirror" in faces.json to reflect it instead of stretching it, and a photo that
+// should keep sharp's automatic crop instead of the shared framing can set "framing": "original".
 import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -53,12 +54,34 @@ function frame(face, width, height) {
   return { side, left: left + pad.left, top: top + pad.top, pad };
 }
 
+async function write(img, base, size) {
+  await img
+    .clone()
+    .avif({ quality: 55 })
+    .toFile(path.join(OUT, `${base}-${size}.avif`));
+  await img
+    .clone()
+    .webp({ quality: 78 })
+    .toFile(path.join(OUT, `${base}-${size}.webp`));
+}
+
 await mkdir(OUT, { recursive: true });
 for (const file of await readdir(SRC)) {
   if (!/\.(png|jpe?g|webp)$/i.test(file)) continue;
   const name = path.parse(file).name;
   const face = faces[name];
   if (!face) throw new Error(`No face measurements for "${name}" in ${SRC}/faces.json: run scripts/measure-faces.py`);
+  const base = slug(name);
+
+  // "framing": "original" keeps sharp's automatic crop for this photo, the way it was before the shared framing.
+  if (face.framing === "original") {
+    for (const size of SIZES) {
+      const img = sharp(path.join(SRC, file)).rotate().resize(size, size, { fit: "cover", position: "attention" });
+      await write(img, base, size);
+    }
+    console.log("done", base, "(original framing)");
+    continue;
+  }
 
   const original = sharp(path.join(SRC, file)).rotate();
   const { width, height } = await original
@@ -73,17 +96,8 @@ for (const file of await readdir(SRC)) {
     .png()
     .toBuffer();
 
-  const base = slug(name);
   for (const size of SIZES) {
-    const img = sharp(padded).extract({ left, top, width: side, height: side }).resize(size, size);
-    await img
-      .clone()
-      .avif({ quality: 55 })
-      .toFile(path.join(OUT, `${base}-${size}.avif`));
-    await img
-      .clone()
-      .webp({ quality: 78 })
-      .toFile(path.join(OUT, `${base}-${size}.webp`));
+    await write(sharp(padded).extract({ left, top, width: side, height: side }).resize(size, size), base, size);
   }
   const repeated = Object.entries(pad).filter(([, v]) => v > 0);
   console.log(

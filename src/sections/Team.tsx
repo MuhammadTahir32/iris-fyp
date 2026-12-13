@@ -66,6 +66,8 @@ const BADGES: LanyardMember[] = [
     org: LANYARD.org,
     back: LANYARD.supervisorBack,
     photo: photoOf(m.name),
+    linkedin: m.linkedin,
+    tone: "alert" as const,
   })),
 ];
 
@@ -122,6 +124,15 @@ function TeamGrid() {
             <li key={s.name}>
               <p className="heading-xs">{s.name}</p>
               <p className="body-sm mt-4 text-ink-muted">{s.role}</p>
+              <a
+                href={s.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label mt-8 inline-block underline underline-offset-4 transition-colors duration-150 ease-out hover:text-ink"
+              >
+                LinkedIn
+                <span className="sr-only"> profile of {s.name} (opens in a new tab)</span>
+              </a>
             </li>
           ))}
         </ul>
