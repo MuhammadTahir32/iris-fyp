@@ -176,6 +176,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - Four phase notes with pins, slight alternating tilt, joined by an animated dashed path; phase numbers in
   Inter Tight. In-progress notes on a teal tint, planned notes on a plain surface, each with its status label.
   Stacks vertically on phones.
+- **Copy revised 2026-12-13:** titled "Where we're headed", a one-line lead that ends on the ask, and shorter
+  phase notes.
 
 ### Team (lanyards)
 - The lanyard rail from the reference: six badges hang equally. Muizz Usman (Founder), Reyan Shehzad, Daniyal
