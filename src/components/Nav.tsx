@@ -20,8 +20,7 @@ import { ThemeToggle } from "./ThemeToggle";
 // away. Icons for each section; the one you're reading is highlighted and, from 768px, widens to show its name
 // (a CSS grid-column transition, no animation library). "Get in touch" is the teal call to action and keeps its
 // name from 1024px. Phones show six sections, icons only. The theme toggle sits at the end after a divider.
-// Hidden behind the "Hey IRIS!" gate, it fades in as the eye opens (index.css), and uses the dark tokens while it
-// floats over the always-dark hero.
+// It uses the dark tokens while it floats over the always-dark hero.
 
 const ICONS: Record<NavIcon, typeof House> = {
   home: House,
@@ -100,7 +99,7 @@ export function Nav() {
     >
       <nav
         aria-label="Main"
-        className="nav-pill pointer-events-auto flex h-48 max-w-full items-center rounded-full border border-border bg-surface-100 p-4 text-ink shadow-md"
+        className="pointer-events-auto flex h-48 max-w-full items-center rounded-full border border-border bg-surface-100 p-4 text-ink shadow-md"
       >
         <ul className="flex items-center gap-2 md:gap-4">
           {NAV_ITEMS.map((n) => {

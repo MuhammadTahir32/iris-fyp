@@ -14,7 +14,7 @@ The pitch site for **I.R.I.S. (Identity Recognition & Interactive System)**, ass
 | --- | --- |
 | Page | React 19 + TypeScript, Vite, prerendered to static HTML at build time |
 | Styling | Tailwind CSS v4, mapped only to the design tokens (`src/styles/tokens.css`) |
-| Motion | CSS (hover, press), Motion (menu, form states), GSAP (hero entrance only), Lenis (smooth scroll); all off under reduced motion |
+| Motion | CSS (hover, press, hero text entrance), Motion (menu, form states), Lenis (smooth scroll); all off under reduced motion except the hero video |
 | Forms | Supabase Edge Function `submit` → Postgres tables `inquiries` and `waitlist`, email alerts via Resend, Cloudflare Turnstile against spam |
 | Hosting | Cloudflare Workers static assets (`wrangler.jsonc`), deployed on every push to `redesign` (the production branch) |
 | Analytics | Cloudflare Web Analytics (no cookies) |
@@ -36,6 +36,7 @@ All copy lives in `src/content/`: one file per section (`problem.ts`, `features.
 
 - **Feature or roadmap status:** set `status` to `"works"`, `"in-progress"`, `"partly"` or `"planned"` in `features.ts` / `roadmap.ts`.
 - **Team photos:** put the original in `Assets/team photos/<Full Name>.jpg`, measure the face with `scripts/measure-faces.py` (setup in its header; writes `faces.json`), then `npm run images:team`. Every photo is cropped to the same framing, so heads match in size and eye line; `"framing": "original"` in `faces.json` keeps the automatic crop for one photo (Muizz's, by choice).
+- **Hero video:** replace `Assets/videos/iris-hero-eye-v2-loop.webm` and run `npm run video:hero` (needs ffmpeg). It writes the laptop cut and the phone band to `src/assets/hero/`, with their edges faded into the page colour.
 - **Icons and the link-preview image:** `npm run images:brand` (built from the logo and the brand fonts).
 - **Statistics:** every figure needs a source the team has checked (design file §3.1).
 

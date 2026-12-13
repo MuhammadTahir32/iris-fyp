@@ -10,7 +10,7 @@ of `main`. Checks the finished redesign against `prompt_to_use.md`, [`REDESIGN_P
 | --- | --- | --- |
 | Use the whole window at every scale; no centred 4:3 column; nav and footer too | Fluid container, no max width; gutter 16 px (phone) → 96 px (large monitor); fluid type. Measured below (§2). | R0, `index.css` `page-x` |
 | Sections one screen tall | Every section fills the screen under the nav (100svh − 64 px) and grows with its content. The Why video is capped on portrait phones so its chat isn't cropped. | `screen-section` |
-| Hero: darkness, minimal matrix-style "hey IRIS!" button, eye opens, eye is the whole hero background, follows the cursor, misty Blade Runner feel | Gate on every visit (typed label, faint code rain, Skip intro), GSAP eye-open, Three.js eye with mist, follows mouse/finger, blinks, always dark. Reduced motion: still eye, no rain. | R2 |
+| Hero: darkness, minimal matrix-style "hey IRIS!" button, eye opens, eye is the whole hero background, follows the cursor, misty Blade Runner feel | Gate on every visit (typed label, faint code rain, Skip intro), GSAP eye-open, Three.js eye with mist, follows mouse/finger, blinks, always dark. Reduced motion: still eye, no rain. **Replaced 2026-12-13** by the team's looping eye video behind the hero text (a band above it on phones and tablets); no gate. | R2, `Hero.tsx` |
 | Problem page: crowd in the lower half, the three figures above changing on scroll | Pinned section, figure per scroll third with count-up, Open Peeps crowd (14 self-hosted figures, joke variants removed) with recognition moments. | R3 |
 | How it works | Three numbered step cards on a connecting line, hover lift. | R4 |
 | Six features: 3D iris at the centre, features circling, click reveals details | Same eye at the centre of a tilted ring; selection turns the ring and the eye, detail card with status, description, what the wearer hears, offline note, linked features. No energy bars. | R5  **Replaced 2026-12-13** by stacked display cards in six hues: one rises, straightens and lights up in turn; hover, focus or tap takes over. |
@@ -46,19 +46,20 @@ a 360 × 740 phone needs a short scroll.
 ## 3. Design system
 
 - `npm run lint:design` now also enforces the approved exceptions (§3 of the plan): alert orange only in errors,
-  the status badge and the "will not claim" panel; tilted elements only in the roadmap; the system mono font only
-  in the hero gate. Gradients, blur and ping/pulse/bounce animations are rejected everywhere. Each rule was tested
+  the status badge, the "will not claim" panel and the supervisors' badges; tilted elements only in the roadmap.
+  Gradients, blur and ping/pulse/bounce animations are rejected everywhere. Each rule was tested
   with a deliberately bad file.
 - Tokens only (no raw hex outside the token file), Inter Tight + Inter, banned wording, one `display-xl`, the
   standard footer line: all pass (52 files).
-- Every motion effect has a reduced-motion version (gate, eye, rain, crowd, feature cards (no self-running turns), video → poster and
-  play button, roadmap path, lanyards snap, step transitions).
+- Every motion effect has a reduced-motion version (crowd, feature cards (no self-running turns), video → poster and
+  play button, roadmap path, lanyards snap, step transitions). The one approved exception is the hero video,
+  which keeps playing (plan §3).
 
 ## 4. Accessibility
 
 `npm run test:a11y` (axe, WCAG 2.0/2.1/2.2 A and AA + best practice), light and dark, desktop and phone:
 
-- the gate dialog, then the whole page (one `h1`, no skipped heading levels);
+- the whole page (one `h1`, no skipped heading levels);
 - the six feature cards with one raised by keyboard (the orbit until 2026-12-13);
 - the lanyard rail with a badge flipped;
 - the contact flow walked to its summary (nothing is sent);
@@ -77,8 +78,12 @@ text, a LinkedIn link below the 24 px touch-target size, and an invalid definiti
 
 \* Locally the analytics beacon is refused by CORS on `localhost`; on the live domain it works (100).
 
-- First download: 116 KB gzip (budget 120 KB). Loaded separately when needed: the 3D eye (three.js),
-  the lanyard rail and the question flow; the Why photo loads lazily (16–60 KB).
+After the hero video replaced the gate (2026-12-13), the local build on mobile scores 94, 95 and 98 for
+performance (the rest unchanged). The largest paint is now the video's first frame, 2.5–2.7 s on Lighthouse's
+throttled phone; the 3D eye had been loaded only after the gate, so it never counted.
+
+- First download: 114 KB gzip (budget 120 KB). Loaded separately when needed: the lanyard rail and the
+  question flow; the hero video streams in alongside the page (1.4 MB on laptops, 0.7 MB on phones); the Why photo loads lazily (16–60 KB).
 - Layout shift ≤ 0.01. Live LCP 1.5 s on throttled mobile, 0.5–0.7 s on desktop.
 - Live smoke test: security headers (CSP with hashed inline script, HSTS, nosniff, frame DENY, referrer and
   permissions policies), `robots.txt`, `sitemap.xml`, OG image, favicon and manifest serve correctly, unknown

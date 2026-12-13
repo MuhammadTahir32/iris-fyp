@@ -10,8 +10,7 @@
 //  - display-xl used once (§7.1)
 //  - The redesign's approved exceptions stay where they were approved (docs/REDESIGN_PLAN.md §3): alert orange
 //    only in errors, the status badge, the "What it will not claim" panel and the supervisors' lanyard badges;
-//    tilted notes only in the roadmap;
-//    the system mono font only in the hero gate. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
+//    tilted notes only in the roadmap. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -92,11 +91,6 @@ const ONLY_IN = [
     /(?:^|[\s"'`])-?rotate-(?:[1-9]|1[0-9])\b/,
     ["src/sections/Roadmap.tsx"],
     "tilted element outside the roadmap notes",
-  ],
-  [
-    /--font-system-mono|\bgate-label\b/,
-    ["src/components/HeroGate.tsx", "src/components/ui/code-rain.tsx", "src/sections/Hero.tsx", "src/index.css"],
-    "system mono font outside the hero gate",
   ],
 ];
 // Never allowed (design file §1A): gradients, blur, attention-seeking loops.

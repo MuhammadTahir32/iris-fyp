@@ -42,8 +42,8 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 
 | Exception | Where | Banned pattern it relaxes |
 | --- | --- | --- |
-| Soft mist / glow around the 3D eye, faint code-rain glyphs | Hero only | #11 blurry glows |
-| System monospace font for the typed "hey IRIS!" label and code rain | Hero gate only | #12 third family |
+| The team's looping eye video as the hero background (its own colours, mist and code glyphs; its edges fade into the page inside the video file) | Hero only (`Hero.tsx`), replaced the gate and 3D eye on 2026-12-13 | #11 blurry glows, tokens-only colours |
+| The hero video keeps playing under reduced motion and has no pause control (it stops only while off screen or in a hidden tab) | Hero only, approved by Muizz 2026-12-13 | "every effect has a reduced-motion version", WCAG 2.2.2 pause control |
 | Scroll-driven figure changes (pinned section) | Problem page only | #19 scroll reveals |
 | Step numbers 1-2-3 | How it works (real order) | #9 (allowed: order matters) |
 | Phase numbers, pins, slight tilt, animated dashed path | Roadmap only | #9, motion rules |
@@ -54,19 +54,22 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
-"energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version.
+"energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version, except the
+hero video (approved above).
 
 ## 4. Engineering decisions
 
 - **Component folder:** reference components are adapted (not copied) into `src/components/ui/`, the shadcn
   convention, with a `cn()` helper (`clsx`; tailwind-merge left out to protect the JS budget). No shadcn CLI: its theme would bring a second
   colour system; our Tailwind theme already maps to the I.R.I.S. tokens only.
-- **Libraries:** `three` (3D eye, loaded only after the gate / when the orbit is near, so it isn't in the first
-  download), `clsx`. `framer-motion` → the `motion` package we already use (same API).
-  `react-icons` → `lucide-react` plus an inline LinkedIn mark. GSAP keeps one job: the eye-open timeline.
+- **Libraries:** `clsx`. `framer-motion` → the `motion` package we already use (same API).
+  `react-icons` → `lucide-react` plus an inline LinkedIn mark. `three` and GSAP were removed with the hero gate
+  and 3D eye on 2026-12-13.
 - **Assets:** Open Peeps (CC0) figures self-hosted from our own site, optimised SVGs (download needs the team's OK).
   `why_iris.mp4`: audio removed, re-encoded to WebM (VP9) + MP4 (H.264), ~1 MB, with a poster frame.
-- **Performance budget:** first download stays ≤ 120 KB JS gzipped; Three.js (~150 KB gz) loads after the gate.
+  Hero video (`npm run video:hero`): a wide cut for laptops (1.4 MB WebM) and a 5:4 band for phones and tablets
+  (0.7 MB WebM), each with an H.264 copy; the browser downloads one.
+- **Performance budget:** first download stays ≤ 120 KB JS gzipped.
   Lighthouse targets unchanged (a11y / best practices / SEO ≥ 95, performance ≥ 90 as a warning).
 
 ## 5. Page, section by section (in page order)
@@ -79,11 +82,21 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 - The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
   "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Six features, Privacy,
   Roadmap, Team, Get in touch) as icons only, plus the toggle.
-- Hidden behind the "Hey IRIS!" gate, fades in as the eye opens; dark tokens while over the hero; always visible.
+- Dark tokens while over the hero; always visible.
 - Real links (`aria-current="location"` on the active one), names always in the accessibility tree.
 
-### Hero: "hey IRIS!"
-- **Every visit:** darkness, very faint teal code rain, and a button whose label types itself out
+### Hero
+- **Replaced 2026-12-13, at Muizz's request:** the gate and the 3D eye are gone. The page opens straight onto
+  the hero, which is always dark and has the team's looping eye video as its background (12 s, no sound): an
+  eye opens, the I.R.I.S. glasses build up from code glyphs, the eye blinks, the glasses dissolve, the eye closes.
+  - Laptops and up: the text on the left, the video on the right, sized to the screen and shifted so the eye
+    stays clear of the text (the glasses' camera stays in view). Its edges fade into the page inside the file.
+  - Phones and tablets: a 5:4 crop around the eye across the top (shorter on phones, so the headline, line and
+    both buttons still fit the first screen), its bottom fading into the page, with the text below.
+  - The headline, line and buttons rise in once on load (CSS, so it also works without JavaScript).
+  - The video plays for everyone, reduced motion included, with no pause control (approved, §3). It stops
+    while the hero is off screen or the tab is hidden. Muted, inline and looping, so it plays without JavaScript.
+- Before (R2): **every visit:** darkness, very faint teal code rain, and a button whose label types itself out
   ("hey IRIS!") with a blinking cursor. A "Skip intro" link opens it instantly; Enter/Space work.
 - Click → the eye opens (lids part, GSAP timeline ~1.2 s) and reveals the hero text (current headline,
   subline and buttons) over it. The **Three.js eye is the background of the whole hero**: a stylised glossy
@@ -168,7 +181,7 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 | --- | --- |
 | R0 | Branch, this plan, layout system (fluid container + gutters, fluid type, 100svh sections), `components/ui` + `cn` |
 | R1 | Navbar mega-menu |
-| R2 | Hero gate + Three.js eye |
+| R2 | Hero gate + Three.js eye (replaced 2026-12-13 by the looping eye video) |
 | R3 | Problem: crowd + pinned scroll figures (Open Peeps self-hosted) |
 | R4 | How it works |
 | R5 | Six features orbit |
