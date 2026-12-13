@@ -1,5 +1,5 @@
 import { CircleCheck } from "lucide-react";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useId, useState, useSyncExternalStore, type FormEvent } from "react";
 import { APP } from "../../content/app";
 import { failureMessage, submitForm } from "../../lib/submit";
 import { TURNSTILE_FAILED, TURNSTILE_ON, TURNSTILE_PENDING, useTurnstile } from "../../lib/turnstile";
@@ -7,43 +7,14 @@ import { buttonPrimary, buttonSecondary } from "../../lib/ui";
 import { validateEmail } from "../../lib/validation";
 import { StatusBadge } from "../StatusBadge";
 import { ErrorText, Honeypot, inputClass } from "../form";
-import "../../styles/app-rows.css";
 
-// The app section's content (docs/REDESIGN_PLAN.md §5, "Android app"), adapted from the brief's integration hero
-// (21st.dev): a centred title, one line and one action over two rows of round icons drifting in opposite
-// directions. Adapted to the design system: the title is an h2 with its status beside it (no pill above it), the
-// action is the waitlist email box, the icons are Fluent Emoji 3D files served from this site (MIT; the
-// brief's third-party logos and CDN are out), no dotted background and no edge fades (gradients and textures
-// are banned). Motion rules: src/styles/app-rows.css.
+// The app section's content (docs/REDESIGN_PLAN.md §5, "Android app"): the title with its status and one line on
+// the left, the waitlist card on the right (stacked on phones and tablets), the two centred on each other. First adapted
+// from the brief's integration hero; its emoji rows were removed on 2026-12-14 at Muizz's request.
 
 const noSubscribe = () => () => {};
 const isClient = () => true;
 const isServer = () => false;
-
-const SETS_PER_ROW = 8; // two identical halves of four sets: wide enough for a 2560px window
-
-function EmojiRow({ names, dir }: { names: readonly string[]; dir: "left" | "right" }) {
-  const items = Array.from({ length: SETS_PER_ROW }).flatMap(() => names);
-  return (
-    <div className="ar-row" data-dir={dir}>
-      {items.map((name, i) => (
-        <span key={i} className="ar-item">
-          <span className="flex size-48 items-center justify-center rounded-full border border-border bg-surface-100 shadow-sm md:size-64 dark:bg-surface-200">
-            <img
-              src={`/emoji/${name}.webp`}
-              alt=""
-              width={40}
-              height={40}
-              loading="lazy"
-              decoding="async"
-              className="size-32 md:size-40"
-            />
-          </span>
-        </span>
-      ))}
-    </div>
-  );
-}
 
 function WaitlistForm() {
   const F = APP.form;
@@ -85,7 +56,7 @@ function WaitlistForm() {
 
   if (state === "done") {
     return (
-      <div role="status" className="mx-auto flex max-w-md flex-col items-center gap-8">
+      <div role="status" className="flex flex-col items-start gap-8">
         <CircleCheck size={24} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
         <p className="heading-sm">{F.doneTitle}</p>
         <p className="body-md">{F.done}</p>
@@ -98,11 +69,12 @@ function WaitlistForm() {
 
   const describedBy = [`${uid}-privacy`, error && `${uid}-error`].filter(Boolean).join(" ");
   return (
-    <form noValidate onSubmit={onSubmit} className="relative mx-auto flex w-full max-w-lg flex-col gap-8 text-left">
+    <form noValidate onSubmit={onSubmit} className="@container relative flex w-full flex-col gap-8">
       <label htmlFor={`${uid}-email`} className="label text-ink">
         {F.label}
       </label>
-      <div className="flex flex-col gap-8 md:flex-row">
+      {/* Side by side only when the card is wide enough (a container query, not the screen width). */}
+      <div className="flex flex-col gap-8 @md:flex-row">
         <input
           id={`${uid}-email`}
           type="email"
@@ -137,41 +109,21 @@ function WaitlistForm() {
 }
 
 export default function AppHero() {
-  const rows = useRef<HTMLDivElement>(null);
-  const [onScreen, setOnScreen] = useState(true); // the prerender and no-JS visits keep them moving
-  useEffect(() => {
-    const el = rows.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(!!e?.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <>
-      <div className="page-x w-full text-center">
-        <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-8">
-          <h2 id="android-app-heading" className="heading-lg text-balance">
+    <div className="page-x grid w-full items-center gap-40 lg:grid-cols-2 lg:gap-64 xl:gap-96">
+      <div className="flex flex-col items-start gap-24">
+        <div className="flex flex-wrap items-center gap-x-16 gap-y-8">
+          <h2 id="android-app-heading" className="heading-xl text-balance">
             {APP.title}
           </h2>
           <StatusBadge status="planned" />
         </div>
-        <p className="body-lg mx-auto mt-16 max-w-2xl text-balance">{APP.lead}</p>
-        <div className="mt-32">
-          <WaitlistForm />
-        </div>
-        <p className="body-sm mt-16 text-balance text-ink-muted">{APP.apkNote}</p>
+        <p className="body-lg max-w-2xl">{APP.lead}</p>
       </div>
-
-      <div
-        ref={rows}
-        aria-hidden="true"
-        data-paused={onScreen ? undefined : ""}
-        className="ar-rows mt-48 flex flex-col gap-16 overflow-hidden py-8 md:mt-64 md:gap-24"
-      >
-        <EmojiRow names={APP.rows[0]} dir="left" />
-        <EmojiRow names={APP.rows[1]} dir="right" />
+      <div className="rounded-12 border border-border bg-surface-200 p-24 md:p-40">
+        <WaitlistForm />
+        <p className="body-sm mt-24 border-t border-border pt-24 text-ink-muted">{APP.apkNote}</p>
       </div>
-    </>
+    </div>
   );
 }

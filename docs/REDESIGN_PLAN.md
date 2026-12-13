@@ -52,11 +52,9 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
-| Emoji artwork (Fluent Emoji 3D, Microsoft, MIT licence; 14 files in `public/emoji`) in two rows of round chips, decorative and hidden from screen readers | App section only (`app-hero.tsx`), approved by Muizz 2026-12-14 | "no emoji", one outline icon set, tokens-only colours |
-| The two emoji rows drift slowly and endlessly in opposite directions (about 24 px/s). They move only while on screen, pause on hover and while the email box has focus, and stand still with reduced motion; no pause button | App section only (`app-rows.css`), approved by Muizz 2026-12-14 | attention-seeking loops, WCAG 2.2.2 pause control (hover and reduced motion only) |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
-"energy %" bars, made-up numbers, emoji in copy, arrows on buttons. Every effect has a reduced-motion version, except the
+"energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version, except the
 hero video (approved above).
 
 ## 4. Engineering decisions
@@ -201,14 +199,15 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   flip the badge. Without JavaScript the line reads "The four founders and their two supervisors."
 
 ### Android app (own section since 2026-12-14)
-- Split from Get in touch at Muizz's request and rebuilt around the brief's 21st.dev integration hero, adapted
-  to the system: centred **"One app for the whole family"** (h2) with the Planned label beside it, one line
-  ("Runs on the wearer's phone and every caregiver's. It lands as a signed APK with Phase 1, and the waitlist
-  hears first."), an inline waitlist email box (same Supabase function, Turnstile and honeypot; the button stays
-  disabled without JavaScript so an email never lands in the URL), a note that the APK download opens here with
-  Phase 1, then two rows of emoji chips (seeing and hearing; the app and the family) drifting in opposite
-  directions (exceptions in §3). Dropped from the brief: the pill above the title, the dotted background, the
-  edge fades (gradients), the third-party logos and the CDN.
+- Split from Get in touch at Muizz's request. Left: **"One app for the whole family"** (h2) with the Planned
+  label beside it and one line ("Runs on the wearer's phone and every caregiver's. It lands as a signed APK with
+  Phase 1, and the waitlist hears first."). Right: a `surface-200` card with the waitlist email box (same
+  Supabase function, Turnstile and honeypot; the button stays disabled without JavaScript so an email never
+  lands in the URL) and, under a rule, a note that the APK download opens here with Phase 1. Stacked on phones
+  and tablets, side by side from 1024 px. The section is as tall as its content (a larger `heading-xl` title),
+  not a full screen, so no empty bands.
+- First built around the brief's 21st.dev integration hero with two drifting rows of Fluent Emoji 3D; the rows
+  (and their two exceptions) were removed the same day at Muizz's request.
 - Between Team and Get in touch; keeps the `#android-app` anchor, so the hero's "Join the waitlist" lands here.
 
 ### Get in touch (was "Android app + Get in touch (merged)")

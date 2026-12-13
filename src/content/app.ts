@@ -1,5 +1,5 @@
 // The Android app section (docs/REDESIGN_PLAN.md §5, "Android app", split from Get in touch 2026-12-14): the title
-// with its status, one line, the waitlist email box, and two drifting rows of emoji. The APK is not out yet
+// with its status and one line, then the waitlist card. The APK is not out yet
 // (spec: a signed APK with the Phase 1 release), so the only action is joining the waitlist.
 
 export const APP = {
@@ -17,9 +17,4 @@ export const APP = {
     again: "Add another email",
   },
   apkNote: "The APK download opens right here with the Phase 1 release.",
-  // Fluent Emoji 3D (Microsoft, MIT licence), served from public/emoji. Decorative: hidden from screen readers.
-  rows: [
-    ["eye", "glasses", "ear", "speaker", "speaking-head", "brain", "camera"],
-    ["phone", "bell", "pill", "plate", "house", "pushpin", "hugging"],
-  ],
 } as const;

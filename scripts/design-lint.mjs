@@ -10,7 +10,7 @@
 //  - display-xl used once (§7.1)
 //  - The redesign's approved exceptions stay where they were approved (docs/REDESIGN_PLAN.md §3): alert orange
 //    only in errors, the status badge, the "Where we draw the line" (will not claim) panel and the supervisors' lanyard badges;
-//    tilted notes only in the roadmap; emoji artwork and the endless emoji drift only in the app section. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
+//    tilted notes only in the roadmap. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -92,12 +92,10 @@ const ONLY_IN = [
     ["src/sections/Roadmap.tsx"],
     "tilted element outside the roadmap notes",
   ],
-  // Approved 2026-12-14 (plan §3): emoji artwork and the endless drift, app section only.
-  [/\/emoji\//, ["src/components/ui/app-hero.tsx"], "emoji artwork outside the app section"],
   [
     /\banimation:[^;]*\binfinite\b/,
-    ["src/styles/app-rows.css", "src/index.css", "src/styles/why-scene.css"],
-    "endless animation outside the app section's emoji rows",
+    ["src/index.css", "src/styles/why-scene.css"],
+    "endless animation outside the roadmap path and the Why scene",
   ],
 ];
 // Never allowed (design file §1A): gradients, blur, attention-seeking loops.
