@@ -23,7 +23,8 @@ import "../../styles/footer-light.css";
 //
 //  - LightButton: the submit button fills with light from the bottom like a gauge when the form comes into view;
 //    the light leans toward the cursor on hover and flares on press.
-//  - LightBand: a soft, low band of pixel light along the bottom of the footer that drifts with the cursor.
+//  - LightBand: soft pixel light rising from the footer's bottom edge through its lower half, thinning out until
+//    it's gone (no top edge, so the footer reads as one piece), drifting with the cursor.
 //  - After joining, the typed email scrambles into "You're on the list." and its full stop is a tiny flicker.
 //  - A badly typed email shakes the box once (approved exception; the reason is always given in words too).
 //
@@ -326,17 +327,20 @@ function LightButton({
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The band: the same grid on 10px cells across the footer's bottom edge, with a slow rolling crest, the cursor's
-// movement pushing it sideways, and plus-lighter blending so it adds light to the dark surface.
+// The band: the same grid on 10px cells across the footer, with a slow rolling crest, the cursor's movement
+// pushing it sideways, and plus-lighter blending so it adds light to the dark surface. It covers `share` of the
+// footer's height; the light cools slowly enough to reach most of that, and its top third also fades row by
+// row, so it always ends in nothing rather than at the canvas edge (the first version had a visible top edge).
 
 function LightBand({
-  height = 180,
+  share = 0.6,
   cell = 10,
-  alpha = 110,
+  alpha = 90,
   speed = 30,
   reduced,
 }: {
-  height?: number;
+  /** Part of the footer's height the light may rise through, 0-1. */
+  share?: number;
   cell?: number;
   /** Peak pixel alpha, 0-255; low values with plus-lighter read as a soft glow. */
   alpha?: number;
@@ -357,6 +361,7 @@ function LightBand({
     let m = new Uint8Array(0);
     let img = ctx.createImageData(1, 1);
     let wind = new Float32Array(0);
+    let fade = new Float32Array(0);
     const pointer = { x: 0, y: 0, lastX: 0, vel: 0, active: false };
 
     const tick = (tms: number) => {
@@ -400,7 +405,8 @@ function LightBand({
           let drift = r4 > 1 ? r4 - 2 : 0;
           const w = wind[x] ?? 0;
           if (w !== 0 && Math.random() < Math.abs(w)) drift += w > 0 ? 1 : -1;
-          const decay = r4 & 1 ? 2 : 1;
+          // Cools by 0.8 a row on average (the brief's 1.5 stopped about 230px up).
+          const decay = r4 & 1 || Math.random() < 0.6 ? 1 : 0;
           m[Math.max(0, Math.min(cols * rows - 1, idx - cols + drift))] = v > decay ? v - decay : 0;
         }
       }
@@ -413,7 +419,7 @@ function LightBand({
         d[o] = palette[pi] ?? 0;
         d[o + 1] = palette[pi + 1] ?? 0;
         d[o + 2] = palette[pi + 2] ?? 0;
-        d[o + 3] = palette[pi + 3] ?? 0;
+        d[o + 3] = (palette[pi + 3] ?? 0) * (fade[(i / cols) | 0] ?? 1);
       }
       ctx.putImageData(img, 0, 0);
     };
@@ -426,9 +432,15 @@ function LightBand({
 
     const size = () => {
       cols = Math.max(8, Math.ceil(parent.clientWidth / cell));
-      rows = Math.max(8, Math.ceil(height / cell));
+      rows = Math.max(8, Math.ceil((parent.clientHeight * share) / cell));
       canvas.width = cols;
       canvas.height = rows;
+      canvas.style.height = `${rows * cell}px`;
+      // 0 at the top row, easing up to 1 a third of the way down (smoothstep).
+      fade = Float32Array.from({ length: rows }, (_, y) => {
+        const t = Math.min(1, y / (rows / 3));
+        return t * t * (3 - 2 * t);
+      });
       m = new Uint8Array(cols * rows);
       img = ctx.createImageData(cols, rows);
       wind = new Float32Array(cols);
@@ -458,13 +470,12 @@ function LightBand({
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
     };
-  }, [height, cell, alpha, speed, reduced]);
+  }, [share, cell, alpha, speed, reduced]);
 
   return (
     <canvas
       ref={ref}
       aria-hidden="true"
-      style={{ height }}
       className="pointer-events-none absolute inset-x-0 bottom-0 w-full mix-blend-plus-lighter [image-rendering:pixelated]"
     />
   );
@@ -825,7 +836,7 @@ function WaitlistForm() {
 
       {error && <ErrorText id={`${uid}-error`}>{error}</ErrorText>}
       {status === "success" ? (
-        <p id={`${uid}-privacy`} className="body-sm text-ink">
+        <p id={`${uid}-privacy`} className="body-sm mt-8 text-center text-ink">
           {F.done}{" "}
           <button
             type="button"
@@ -836,7 +847,7 @@ function WaitlistForm() {
           </button>
         </p>
       ) : (
-        <p id={`${uid}-privacy`} className="caption text-ink-muted">
+        <p id={`${uid}-privacy`} className="caption mt-8 text-center text-ink-muted">
           {F.privacy}
         </p>
       )}
@@ -869,7 +880,7 @@ export function FooterWaitlist() {
       <h2 id="waitlist-heading" className="display-lg mt-16 text-balance">
         {WAITLIST.title}
       </h2>
-      <p className="body-lg mt-16 max-w-xl text-pretty">{WAITLIST.lead}</p>
+      <p className="body-lg mt-16 max-w-xl text-balance">{WAITLIST.lead}</p>
       <div className="mt-40 w-full">
         <WaitlistForm />
       </div>

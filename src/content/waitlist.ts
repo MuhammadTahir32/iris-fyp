@@ -5,13 +5,13 @@
 export const WAITLIST = {
   overline: "Android app",
   title: "Join the waitlist.",
-  lead: "Runs on the wearer's phone and every caregiver's. It lands as a signed APK with Phase 1, and the waitlist hears first.",
+  lead: "Runs on the wearer's phone and every caregiver's, as a signed APK with Phase 1.",
   form: {
     label: "Your email",
     placeholder: "you@example.com",
     join: "Join",
     sending: "Joining",
-    privacy: "Only for I.R.I.S. updates. Ask any time and we'll delete it.",
+    privacy: "Only for app and pilot updates. Ask any time and we'll delete it.",
     noScript: "Joining needs JavaScript. You can also find us through the Linktree below.",
     // Ends in a full stop on purpose: it becomes the small flicker of light (src/components/ui/footer-waitlist.tsx).
     doneLine: "You're on the list.",

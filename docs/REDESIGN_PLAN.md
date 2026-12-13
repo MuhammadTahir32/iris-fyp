@@ -228,24 +228,26 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   scenes), flat, no gradient. The brief's violet fire and orange fire button became **teal light** (purple is
   banned, orange is functional only, and fire next to dementia care reads as alarm).
 - **Top, the waitlist** (`#waitlist`, `src/components/ui/footer-waitlist.tsx`, copy in `src/content/waitlist.ts`):
-  overline "ANDROID APP" with the Planned badge, **"Join the waitlist."** (`display-lg`), the lead "Runs on the
-  wearer's phone and every caregiver's. It lands as a signed APK with Phase 1, and the waitlist hears first.",
-  then "Your email" over one box holding the field and a "Join" button, and the privacy line. Same Supabase
+  overline "ANDROID APP" with the Planned badge, **"Join the waitlist."** (`display-lg`), the lead "Runs on the wearer's phone and every caregiver's, as a signed APK with Phase 1.",
+  then "Your email" over one box holding the field and a "Join" button, and the privacy line centred under it ("Only for app and pilot updates. Ask any time
+  and we'll delete it."). Same Supabase
   function, Turnstile and honeypot as before; without JavaScript the button stays off (an email must never land
   in the URL) and a note points to the Linktree.
 - **Effects** (exceptions in §3): the button fills with light from the bottom when the box comes into view, leans
   toward the cursor on hover and flares on press; a bad email shakes the box once (the reason is also given in
   words); while sending, the button narrows to a square with a 12-tick spinner; once in, the typed email
   scrambles into "You're on the list." whose full stop is a tiny flicker of light, with "We'll email you when the
-  app, or a family pilot, is ready." and "Add another email" under it. A soft, low band of pixel light (about
-  180 px, plus-lighter) runs along the footer's bottom edge and drifts with the cursor. Every colour is read from
+  app, or a family pilot, is ready." and "Add another email" under it. Soft pixel light (plus-lighter) rises from the footer's bottom edge through about 60 % of its height,
+  cooling slowly and fading row by row in its top third, so it ends in nothing rather than an edge, and drifts with
+  the cursor. (The first version was a 180 px strip whose top edge, with two rules crossing it, read as a second
+  footer.) Every colour is read from
   the tokens at run time. Under reduced motion: a plain teal button, one still frame of the band, the
   confirmation whole, no shake. Screen readers hear the confirmation once, in full; the scramble is hidden.
-- **Under a rule, as before:** the logo with "Made in Sialkot, for families everywhere.", three plain text
-  links ("Find us everywhere" for the I.R.I.S. Linktree, linktr.ee/allaboutiris; GitHub; UMT Sialkot), then the
-  standard line "Assistive prototype, not a medical device." and the copyright. No section link columns, no
-  LinkedIn buttons (each person's LinkedIn is on the back of their team badge).
-
+- **Then two rows, separated by space alone (no rules):** the logo with "Made in Sialkot, for families
+  everywhere." beside it and three plain text links on the right ("Find us everywhere" for the I.R.I.S. Linktree,
+  linktr.ee/allaboutiris; GitHub; UMT Sialkot); then the standard line "Assistive prototype, not a medical
+  device." and "© 2026" (the logo already says whose). Stacked on phones. No section link columns, no LinkedIn
+  buttons (each person's LinkedIn is on the back of their team badge).
 ## 6. Order of work (one push each, on `redesign`)
 
 | # | Area |

@@ -6,9 +6,9 @@ import { FooterLight, FooterWaitlist } from "./ui/footer-waitlist";
 
 // docs/REDESIGN_PLAN.md §5, "Footer" (redesigned 2026-12-14 around the brief's ember footer CTA). A dark scene in
 // both themes (data-theme="dark" scopes the dark token values to the footer, as the design file allows for night
-// scenes), flat, no gradient. On top, the Android app waitlist; under a rule, the logo and its one-line tagline
-// with three plain text links (the Linktree, GitHub, UMT Sialkot), then the standard line and the copyright.
-// A soft band of teal light runs along the bottom edge, behind the text.
+// scenes), flat, no gradient. On top, the Android app waitlist; then, separated by space alone (no rules), two
+// rows: the logo and its one-line tagline with three plain text links (the Linktree, GitHub, UMT Sialkot), then
+// the standard line and the copyright. Teal light rises from the bottom edge behind the text and fades out.
 
 // Read once when the module loads, not during render (keeps render pure and the prerender stable).
 const YEAR = new Date().getFullYear();
@@ -19,15 +19,18 @@ export function Footer() {
       <Container className="relative z-10 pt-96 pb-40 md:pt-128 md:pb-48">
         <FooterWaitlist />
 
-        <div className="mt-80 border-t border-border pt-32 md:mt-96">
-          {/* -ml-8: the logo file has ~8px of air on its left; this lines the eye up with the text below. */}
-          <p className="m-0 -ml-8">
-            <Logo width={104} />
-            <span className="sr-only">, {SITE.fullName}</span>
-          </p>
-          {/* The tagline and the links share a baseline from 1024px; below that the links go under the tagline. */}
-          <div className="mt-12 flex flex-col gap-16 lg:flex-row lg:items-baseline lg:justify-between lg:gap-48">
-            <p className="body-md">{FOOTER.tagline}</p>
+        {/* No rules: space alone separates the waitlist from the rows below, so the footer reads as one piece. */}
+        <div className="mt-96 flex flex-col gap-24 md:mt-128">
+          {/* Row 1: the logo and its line on the left, the links on the right (stacked below 1024px). */}
+          <div className="flex flex-col gap-16 lg:flex-row lg:items-center lg:justify-between lg:gap-48">
+            <div className="flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-24">
+              {/* -ml-8: the logo file has ~8px of air on its left; this lines the eye up with the text below. */}
+              <p className="m-0 -ml-8">
+                <Logo width={104} />
+                <span className="sr-only">, {SITE.fullName}</span>
+              </p>
+              <p className="body-md">{FOOTER.tagline}</p>
+            </div>
             <ul aria-label="Elsewhere" className="flex flex-wrap gap-x-24 gap-y-8">
               {FOOTER.links.map((l) => (
                 <li key={l.href}>
@@ -51,11 +54,10 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="mt-32 flex flex-col gap-4 border-t border-border pt-24 md:flex-row md:items-center md:justify-between">
+          {/* Row 2: the standard line and the copyright (the logo above already says whose). */}
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p className="body-sm font-semibold">{SITE.disclaimer}</p>
-            <p className="caption text-ink-muted">
-              © {YEAR} {SITE.copyright}
-            </p>
+            <p className="caption text-ink-muted">© {YEAR}</p>
           </div>
         </div>
       </Container>

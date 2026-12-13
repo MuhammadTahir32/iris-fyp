@@ -5,7 +5,6 @@ export const SITE = {
   fullName: "Identity Recognition & Interactive System",
   place: "UMT Iqbal Campus, Sialkot",
   disclaimer: "Assistive prototype, not a medical device.",
-  copyright: "Team I.R.I.S.",
   repo: "https://github.com/MuhammadTahir32/iris-fyp",
   linktree: "https://linktr.ee/allaboutiris",
   university: "https://skt.umt.edu.pk/",
