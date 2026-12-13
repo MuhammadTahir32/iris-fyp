@@ -1,5 +1,5 @@
 import { GraduationCap } from "lucide-react";
-import { SITE } from "../content/site";
+import { FOOTER, SITE } from "../content/site";
 import { SUPERVISORS, TEAM } from "../content/team";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { Container } from "./Section";
@@ -22,10 +22,7 @@ export function Footer() {
         <div className="grid gap-40 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-64">
           <div className="flex flex-col items-start gap-16">
             <Logo width={120} />
-            <p className="body-md max-w-xl">
-              {SITE.fullName}: smart glasses and a phone app that help people living with dementia recognise family and
-              get through the day. A final year project at {SITE.place}.
-            </p>
+            <p className="body-md max-w-xl">{FOOTER.description}</p>
           </div>
 
           <div className="grid gap-32 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-48">

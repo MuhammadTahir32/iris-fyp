@@ -16,6 +16,12 @@ export const HERO = {
   lead: "For people living with dementia. One press, and the glasses say who's in front of them, right by the ear. Built by four students in Sialkot.",
 } as const;
 
+/** The footer's description of the project. */
+export const FOOTER = {
+  description:
+    "Identity Recognition & Interactive System. Smart glasses and one app that help people living with dementia put names to faces and keep their day on track. Built at UMT Iqbal Campus, Sialkot.",
+} as const;
+
 /** Section ids, in page order. Components and nav both use these. */
 export const SECTION_IDS = {
   hero: "top",

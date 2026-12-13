@@ -202,7 +202,7 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   touch"), a shorter lead and app note, and "Message sent!" / "You're on the list!" replies.
 
 ### Footer
-- Logo, one-line description, the four founders' and (since 2026-12-13) the two supervisors' LinkedIn links,
+- Logo, one-line description (in `src/content/site.ts` since 2026-12-13), the four founders' and (since 2026-12-13) the two supervisors' LinkedIn links,
   links to UMT and the GitHub repo, the standard line "Assistive prototype, not a medical device." and the copyright. No section link columns.
 
 ## 6. Order of work (one push each, on `redesign`)
