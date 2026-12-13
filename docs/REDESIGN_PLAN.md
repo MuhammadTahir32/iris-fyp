@@ -91,10 +91,10 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 ### Navbar (pill, revised 2026-12-13)
 - ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
   adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
-  section one tap away: Home, The problem, How it works, Six features, Privacy, Why I.R.I.S., Roadmap, Team,
+  section one tap away: Home, The problem, How it works, Features, Privacy, Why I.R.I.S., Roadmap, Team,
   Get in touch (teal call to action), then the theme toggle after a divider.
 - The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
-  "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Six features, Privacy,
+  "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Features, Privacy,
   Roadmap, Team, Get in touch) as icons only, plus the toggle.
 - Dark tokens while over the hero; always visible.
 - Real links (`aria-current="location"` on the active one), names always in the accessibility tree.

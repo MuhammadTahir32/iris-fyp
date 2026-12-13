@@ -50,7 +50,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", id: SECTION_IDS.hero, icon: "home", phone: false },
   { label: "The problem", id: SECTION_IDS.problem, icon: "people", phone: false },
   { label: "How it works", id: SECTION_IDS.how, icon: "steps", phone: true },
-  { label: "Six features", id: SECTION_IDS.features, icon: "orbit", phone: true },
+  { label: "Features", id: SECTION_IDS.features, icon: "orbit", phone: true },
   { label: "Privacy", id: SECTION_IDS.privacy, icon: "shield", phone: true },
   { label: "Why I.R.I.S.", id: SECTION_IDS.why, icon: "chat", phone: false },
   { label: "Roadmap", id: SECTION_IDS.roadmap, icon: "map", phone: true },
