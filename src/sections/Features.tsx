@@ -8,7 +8,7 @@ import { prefersReducedMotion } from "../lib/scroll";
 import "../styles/feature-cards.css";
 
 // "Six jobs, one button" (docs/REDESIGN_PLAN.md §5, revised 2026-12-13), adapted from the brief's display
-// cards: the title, then the six feature cards, shaped like tape cassettes (corners cut at 45°).
+// cards: the title, then the six feature cards: near-square (2px corners), the colour strip kept inside the edge.
 // Two stacks of three, features 1-3 on the left and 4-6 on the right (one above the other on phones), both
 // cascading the same way and slanted. Each card behind shows its name, status and its whole description (up to three lines); the step
 // between cards is measured so that stays true at every width. One card at a time lifts slightly, keeping its slant
@@ -116,7 +116,7 @@ export function Features() {
               return (
                 <li
                   key={f.id}
-                  className={`fc-card fc-hue-${g} text-ink`}
+                  className={`fc-card fc-hue-${g} rounded-2 border border-border bg-surface-100 text-ink`}
                   style={{ ["--i" as string]: i }}
                   data-active={on ? "" : undefined}
                   onPointerEnter={(e) => e.pointerType === "mouse" && choose(g)}
@@ -128,19 +128,15 @@ export function Features() {
                     aria-label={`Show ${f.name}`}
                     onClick={() => choose(g)}
                     onFocus={() => choose(g)}
-                    className="fc-hit absolute inset-0 z-10 cursor-pointer outline-none"
+                    className="absolute inset-0 z-10 cursor-pointer rounded-2 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface-200"
                   />
-                  {/* The cassette: focus ring, edge, then the face with the colour strip clipped inside it. */}
-                  <span aria-hidden="true" className="fc-cut fc-focus" />
-                  <span aria-hidden="true" className="fc-cut fc-edge" />
-                  <span aria-hidden="true" className="fc-cut fc-face">
-                    <span className="fc-band" />
-                  </span>
-                  <article className="relative flex flex-col p-24">
+                  {/* Inside the 1px border, so its corners (1px, the card's 2px less the border) sit flush with the edge. */}
+                  <span aria-hidden="true" className="fc-band absolute inset-x-0 top-0 block h-4 rounded-t-[1px]" />
+                  <article className="flex flex-col p-24">
                     {/* What every card shows even behind another: name, status, the whole description (up to three lines). */}
                     <div data-peek>
                       <div className="flex items-start gap-12">
-                        <span className="fc-cut fc-chip flex size-40 shrink-0 items-center justify-center">
+                        <span className="fc-chip flex size-40 shrink-0 items-center justify-center rounded-2">
                           <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
                         </span>
                         <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-12 gap-y-4 pt-4">
@@ -150,7 +146,7 @@ export function Features() {
                       </div>
                       <p className="body-sm mt-12 line-clamp-3">{f.description}</p>
                     </div>
-                    <figure className="fc-cut fc-quote m-0 mt-16 bg-surface-200 px-16 py-12">
+                    <figure className="m-0 mt-16 rounded-2 bg-surface-200 px-16 py-12">
                       <figcaption className="caption text-ink-muted">What the wearer hears</figcaption>
                       <blockquote className="body-sm m-0 mt-4 line-clamp-2 font-medium text-ink">
                         “{f.hears}”

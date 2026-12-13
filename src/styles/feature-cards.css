@@ -1,15 +1,16 @@
-/* "Six things it helps with": the stacked feature cards (src/sections/Features.tsx), adapted from the brief's
+/* "Six jobs, one button": the stacked feature cards (src/sections/Features.tsx), adapted from the brief's
    display cards. Two stacks of three (features 1-3 left, 4-6 right; one above the other on phones), both
    cascading the same way and slanted. Resting cards are greyed. One card at a time lifts slightly, keeping its
    slant and its place in the stack, and lights up in full colour with a glow in its own hue. Each feature has
    its own muted colour: approved exception, this section only (docs/REDESIGN_PLAN.md §3); design-lint allows
    the hues here and nowhere else. Text always stays in the ink tokens, so contrast never depends on the hue.
 
-   Shape: tape cassettes, every corner cut at 45° (--c). A clip-path would also cut off a border, a focus ring
-   and a box-shadow, so each card is drawn as cut layers: the focus ring (only on keyboard focus), the 1px edge,
-   and the face with the colour strip inside it, so the strip can never poke past the edge. The glow is a
-   drop-shadow on the card, which follows the cut outline. Inner cuts are shrunk by 0.59px per 1px of inset
-   (2 - √2), and outer ones grown by the same, so the edge stays an even 1px along the cuts too.
+   Shape: near-square, 2px corners (Muizz, 2026-12-13). The colour strip sits inside the 1px border with 1px
+   corners, so it never pokes past the card's edge.
+
+   Light-up: the glow fades in rather than snapping on. At rest the card already carries the same two shadows in
+   transparent, so only their colour changes (from none, the blur would grow from a hard edge). Arriving: 600ms,
+   eased out, the glow starting 100ms after the lift. Leaving: 400ms, eased in (design file §9).
 
    Geometry: --dx / --dy the step between cards (--dy is measured in the browser so each card behind shows its
    name, status and description, up to three lines), --lift how far the lit card rises. */
@@ -35,106 +36,52 @@
 }
 
 .fc-card {
-  --c: 16px; /* corner cut */
-  --edge: var(--border);
   position: relative;
   grid-area: stack;
   width: calc(100% - 2 * var(--dx));
   z-index: var(--i);
   transform: translate(calc(var(--i) * var(--dx)), calc(var(--i) * var(--dy))) skewY(var(--skew));
-  /* Same filter list in both states so it animates: grey at rest, colour and glow when lit. */
-  filter: grayscale(1) drop-shadow(0 16px 20px transparent);
+  filter: grayscale(1);
+  box-shadow:
+    0 0 0 1px transparent,
+    0 20px 56px -16px transparent;
+  /* Leaving (this rule applies as the card goes back to rest). */
   transition:
-    transform 400ms var(--ease-out),
-    filter 400ms var(--ease-out),
-    box-shadow 400ms var(--ease-out);
+    transform 400ms var(--ease-in),
+    filter 400ms var(--ease-in),
+    box-shadow 400ms var(--ease-in);
 }
-/* Any cut shape: corners cut by --c (each layer sets its own). */
-.fc-cut,
-.fc-focus::after,
-.fc-card::after {
-  clip-path: polygon(
-    var(--c) 0,
-    calc(100% - var(--c)) 0,
-    100% var(--c),
-    100% calc(100% - var(--c)),
-    calc(100% - var(--c)) 100%,
-    var(--c) 100%,
-    0 calc(100% - var(--c)),
-    0 var(--c)
-  );
-}
-.fc-focus,
-.fc-edge,
-.fc-face {
-  position: absolute;
-  pointer-events: none;
-}
-/* Focus ring: 2px of focus-ring colour, 2px clear of the edge (the gap is the section's surface). */
-.fc-focus {
-  --c: calc(var(--fc-c) + 2.34px);
-  inset: -4px;
-  background: var(--focus-ring);
-  opacity: 0;
-}
-.fc-focus::after {
-  --c: calc(var(--fc-c) + 1.17px);
-  content: "";
-  position: absolute;
-  inset: 2px;
-  background: var(--surface-200);
-}
-.fc-card:has(.fc-hit:focus-visible) .fc-focus {
-  opacity: 1;
-}
-.fc-edge {
-  inset: 0;
-  background: var(--edge);
-  transition: background-color 400ms var(--ease-out);
-}
-.fc-face {
-  --c: calc(var(--fc-c) - 0.59px);
-  inset: 1px;
-  overflow: hidden;
-  background: var(--surface-100);
-}
-.fc-card {
-  --fc-c: var(--c);
-}
-/* Small cut shapes inside the card: the icon chip and the quote. */
-.fc-chip {
-  --c: 8px;
-}
-.fc-quote {
-  --c: 10px;
-}
-
 /* Resting cards are dimmed with the section's own surface. */
 .fc-card::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   background: var(--surface-200);
   opacity: 0.5;
   pointer-events: none;
-  transition: opacity 400ms var(--ease-out);
+  transition: opacity 400ms var(--ease-in);
 }
 /* The lit card: same slant, same place in the stack, lifted a little, in colour, glowing. */
 .fc-card[data-active] {
-  --edge: var(--hue);
-  filter: grayscale(0) drop-shadow(0 16px 20px color-mix(in oklab, var(--hue) 45%, transparent));
+  filter: none;
   transform: translate(calc(var(--i) * var(--dx)), calc(var(--i) * var(--dy) - var(--lift))) skewY(var(--skew));
+  box-shadow:
+    0 0 0 1px var(--hue),
+    0 20px 56px -16px color-mix(in oklab, var(--hue) 60%, transparent);
+  /* Arriving. */
+  transition:
+    transform 400ms var(--ease-out),
+    filter 600ms var(--ease-out),
+    box-shadow 600ms var(--ease-out) 100ms;
 }
 .fc-card[data-active]::after {
   opacity: 0;
+  transition: opacity 600ms var(--ease-out);
 }
 
 /* The colour accents: a band along the top, the icon chip and the glow when the card is lit. */
 .fc-band {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 4px;
   background: var(--hue);
 }
 .fc-chip {
@@ -186,7 +133,8 @@
 @media (prefers-reduced-motion: reduce) {
   .fc-card,
   .fc-card::after,
-  .fc-edge {
+  .fc-card[data-active],
+  .fc-card[data-active]::after {
     transition: none;
   }
 }
