@@ -1,7 +1,8 @@
 // Runs after `vite build` (client) and `vite build --ssr` (server entry). It:
 //  1. renders the page to HTML and puts it inside <div id="root"> (search engines and link previews see content,
 //     and the page shows before JavaScript runs);
-//  2. adds the Cloudflare Web Analytics tag if VITE_CF_ANALYTICS_TOKEN is set;
+//  2. adds the Cloudflare Web Analytics tag if VITE_CF_ANALYTICS_TOKEN is set, and a build stamp (a hash of the
+//     finished page) that src/lib/fresh.ts compares to tell an open tab that a newer deploy is live;
 //  3. writes dist/_headers (security + cache headers; the CSP allows the inline theme script by its exact hash);
 //  4. writes dist/sitemap.xml and dist/robots.txt for VITE_SITE_URL.
 import { createHash } from "node:crypto";
@@ -35,6 +36,10 @@ if (ANALYTICS_TOKEN) {
   const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: ANALYTICS_TOKEN })}'></script>`;
   html = html.replace("</body>", `${beacon}\n</body>`);
 }
+// Build stamp: changes whenever anything on the page changes (copy, head, script or style names), never otherwise.
+const stamp = createHash("sha256").update(html, "utf8").digest("hex").slice(0, 16);
+if (!html.includes("</head>")) throw new Error("dist/index.html has no </head>");
+html = html.replace("</head>", `<meta name="iris-build" content="${stamp}" />\n</head>`);
 await writeFile("dist/index.html", html);
 
 // 3. Headers. Hash every executable inline script (JSON-LD is data, not executed, so CSP ignores it).

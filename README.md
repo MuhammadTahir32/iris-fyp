@@ -58,6 +58,14 @@ GitHub Actions runs all of them on every push and pull request (`.github/workflo
 
 Push to `redesign` (the production branch; `main` is updated by the team when they choose). Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`; the site is live a minute or two later.
 
+Caching: the page is sent with `Cache-Control: no-cache` (checked on every visit) and the hashed files in
+`/assets/` are cached for a year (their names change with each build). A tab that skipped that check (Back/Forward,
+a tab woken from sleep, or one left open since before a push) still shows the old build, so `src/lib/fresh.ts`
+compares the page's build stamp (`<meta name="iris-build">`, written by `scripts/prerender.mjs`) with the live one
+five seconds after load, on Back/Forward and after five minutes away, and reloads if a newer deploy is live. It
+never reloads while someone is typing or has text in a field. If you still see an old version, check the push
+actually deployed (Cloudflare dashboard, Workers Builds) before suspecting the browser.
+
 Public build settings are in `.env.production` (site URL, form endpoint, Turnstile site key, analytics token; none are secret).
 
 ## Backend (Supabase)
