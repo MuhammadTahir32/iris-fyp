@@ -54,6 +54,11 @@ npm run test:lighthouse
 
 GitHub Actions runs all of them on every push and pull request (`.github/workflows/ci.yml`). Cloudflare deploys `redesign` regardless, so run `npm run check` before pushing.
 
+## Credits
+
+The emoji in the app section are [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (3D style) by
+Microsoft, under the MIT licence, converted to 96 px WebP in `public/emoji/`.
+
 ## Deploy
 
 Push to `redesign` (the production branch; `main` is updated by the team when they choose). Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`; the site is live a minute or two later.

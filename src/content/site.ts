@@ -43,7 +43,7 @@ export const SECTION_IDS = {
 } as const;
 
 /** Icon names map to lucide icons in src/components/Nav.tsx. */
-export type NavIcon = "home" | "people" | "steps" | "orbit" | "shield" | "chat" | "map" | "team" | "send";
+export type NavIcon = "home" | "people" | "steps" | "orbit" | "shield" | "chat" | "map" | "team" | "app" | "send";
 
 /**
  * The floating pill navbar (docs/REDESIGN_PLAN.md §5, "Navbar", revised 2026-12-13): every section one tap away,
@@ -61,6 +61,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Why I.R.I.S.", id: SECTION_IDS.why, icon: "chat", phone: false },
   { label: "Roadmap", id: SECTION_IDS.roadmap, icon: "map", phone: true },
   { label: "Team", id: SECTION_IDS.team, icon: "team", phone: true },
+  { label: "App", id: SECTION_IDS.app, icon: "app", phone: false },
   { label: "Get in touch", id: SECTION_IDS.contact, icon: "send", phone: true, cta: true },
 ];
 

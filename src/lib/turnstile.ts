@@ -18,7 +18,7 @@ declare global {
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "";
 export const TURNSTILE_ON = Boolean(SITE_KEY);
 export const TURNSTILE_FAILED =
-  "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or reach us through the team’s LinkedIn profiles in the footer.";
+  "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or find us through the Linktree at the bottom of the page.";
 export const TURNSTILE_PENDING = "Please complete the “Verify you are human” check below, then send again.";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 let scriptPromise: Promise<TurnstileApi> | null = null;

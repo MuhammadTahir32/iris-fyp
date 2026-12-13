@@ -47,7 +47,7 @@ export async function submitForm(
 export function failureMessage(result: Extract<SubmitResult, { ok: false }>): string {
   switch (result.reason) {
     case "not-configured":
-      return "This form opens very soon. Until then, please reach us through the team's LinkedIn profiles in the footer.";
+      return "This form opens very soon. Until then, find us through the Linktree at the bottom of the page.";
     case "invalid":
       return result.message ?? "Something in the form needs fixing. Check the fields and try again.";
     case "refused":

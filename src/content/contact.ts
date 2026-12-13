@@ -1,18 +1,11 @@
-// "Get in touch": the Android app block and the question-flow contact card (docs/REDESIGN_PLAN.md §5).
-// The flow branches on the first answer: the waitlist asks for an email only; everyone else gives a name,
-// organisation (optional), email and message, checks a summary, then sends.
+// "Get in touch": the question-flow contact card (docs/REDESIGN_PLAN.md §5). Who's writing, then a name,
+// organisation (optional), email and message, a summary, then send. The app and its waitlist have their own
+// section since 2026-12-14 (src/content/app.ts).
 
 export const CONTACT = {
   title: "Let's build this together",
-  noScript:
-    "These questions need JavaScript. You can also reach the founders on LinkedIn, linked at the bottom of the page.",
-  lead: "Backing, a pilot, or advice from someone who's cared for a person with dementia: we're all ears. A few quick questions, then we reply by email.",
-  app: {
-    title: "The Android app",
-    lead: "One app for the wearer's phone and every caregiver's phone. It lands as a signed APK with the Phase 1 release.",
-    download: "Download the APK",
-    downloadNote: "Not out yet. Join the waitlist and we'll email you the moment it drops.",
-  },
+  noScript: "These questions need JavaScript. You can also find us through the Linktree at the bottom of the page.",
+  lead: "Want to back us, run a pilot, or share what caring for someone with dementia taught you? We're all ears. A few quick questions, then we reply by email.",
   flow: {
     label: "Contact questions",
     step: (n: number, total: number) => `Question ${n} of ${total}`,
@@ -20,11 +13,6 @@ export const CONTACT = {
     kind: {
       title: "What brings you here?",
       options: [
-        {
-          id: "waitlist",
-          label: "Join the app waitlist",
-          description: "An email when the app or a family pilot is ready.",
-        },
         { id: "investor", label: "Investor" },
         { id: "incubator", label: "Incubator or accelerator", description: "Including NIC Sialkot." },
         { id: "university", label: "University or research" },
@@ -39,9 +27,7 @@ export const CONTACT = {
     organisation: { title: "Which organisation are you with?", hint: "Optional. Skip it if it doesn't apply." },
     email: {
       title: "What's your email address?",
-      waitlistTitle: "Where should we email you when the app is ready?",
       hint: "We'll only use it to reply.",
-      waitlistHint: "We'll use it only for I.R.I.S. updates.",
     },
     message: { title: "What would you like to tell us?", hint: "A few lines is plenty." },
     review: {
@@ -54,14 +40,11 @@ export const CONTACT = {
     next: "Next",
     skip: "Skip",
     send: "Send message",
-    join: "Join the waitlist",
     sending: "Sending…",
     privacy: "We store what you send so we can reply, and we don't share it. Ask us any time and we'll delete it.",
     done: {
       inquiryTitle: "Message sent!",
       inquiry: (name: string) => `Thanks, ${name}. It's in our inbox and we'll reply by email.`,
-      waitlistTitle: "You're on the list!",
-      waitlist: "We'll email you when the app, or a family pilot, is ready.",
       again: "Start again",
     },
   },

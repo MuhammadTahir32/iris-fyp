@@ -133,7 +133,7 @@ try {
 
       // The contact question flow: answer through to the summary (nothing is sent), then check it.
       await page.locator("#contact").evaluate((el) => el.scrollIntoView());
-      await page.locator('#contact input[value="waitlist"]').focus();
+      await page.locator('#contact input[value="investor"]').focus();
       await page.keyboard.press("c");
       await page.keyboard.press("Enter");
       await page.locator("#q-name").waitFor();

@@ -11,19 +11,17 @@ import { ErrorText, Honeypot, inputClass } from "../form";
 
 // The contact question flow (docs/REDESIGN_PLAN.md §5, "Android app + Get in touch"), adapted from the brief's
 // question tool: one question at a time, lettered options, Previous/Next, and a summary before sending.
-// It branches on the first answer. The waitlist path asks for an email only; every other path asks for a
-// name, organisation (optional), email and message, then shows a summary. Same Supabase function, Turnstile
+// Who's writing, then a name, organisation (optional), email and message, then a summary. The app waitlist has
+// its own email box in the app section since 2026-12-14 (src/sections/AndroidApp.tsx). Same Supabase function, Turnstile
 // and honeypot as before. Native radios and labelled inputs, so it works with a keyboard and screen readers;
 // letter keys pick an option; focus moves to each new question.
 
 const F = CONTACT.flow;
-type Kind = InquiryKind | "waitlist";
-type Answers = { kind: Kind | ""; name: string; organisation: string; email: string; message: string };
+type Answers = { kind: InquiryKind | ""; name: string; organisation: string; email: string; message: string };
 type StepId = "kind" | "name" | "organisation" | "email" | "message" | "review";
 
 const EMPTY: Answers = { kind: "", name: "", organisation: "", email: "", message: "" };
-const pathFor = (kind: Answers["kind"]): StepId[] =>
-  kind === "waitlist" ? ["kind", "email"] : ["kind", "name", "organisation", "email", "message", "review"];
+const PATH: StepId[] = ["kind", "name", "organisation", "email", "message", "review"];
 
 const fade = {
   initial: { opacity: 0, x: 12 },
@@ -78,14 +76,13 @@ export default function QuestionFlow() {
   const [error, setError] = useState<string>();
   const [formError, setFormError] = useState<string>();
   const [state, setState] = useState<"asking" | "sending" | "done">("asking");
-  const [sent, setSent] = useState<{ waitlist: boolean; name: string }>({ waitlist: false, name: "" });
+  const [sentName, setSentName] = useState("");
   const [website, setWebsite] = useState("");
   const turnstile = useTurnstile();
   const focusTarget = useRef<HTMLElement | null>(null);
 
-  const path = pathFor(answers.kind);
+  const path = PATH;
   const step = path[index] ?? "kind";
-  const isWaitlist = answers.kind === "waitlist";
   const isLast = index === path.length - 1;
   const total = path.length;
 
@@ -116,23 +113,20 @@ export default function QuestionFlow() {
       if (turnstile.hasFailed()) turnstile.reset(); // retry on the next attempt
       return;
     }
-    const result =
-      answers.kind === "waitlist"
-        ? await submitForm({ type: "waitlist", email: answers.email.trim() }, { website, turnstileToken })
-        : await submitForm(
-            {
-              type: "inquiry",
-              kind: answers.kind,
-              name: answers.name.trim(),
-              organisation: answers.organisation.trim(),
-              email: answers.email.trim(),
-              message: answers.message.trim(),
-            },
-            { website, turnstileToken },
-          );
+    const result = await submitForm(
+      {
+        type: "inquiry",
+        kind: answers.kind,
+        name: answers.name.trim(),
+        organisation: answers.organisation.trim(),
+        email: answers.email.trim(),
+        message: answers.message.trim(),
+      },
+      { website, turnstileToken },
+    );
     turnstile.reset();
     if (result.ok) {
-      setSent({ waitlist: answers.kind === "waitlist", name: answers.name.trim().split(/\s+/)[0] ?? "" });
+      setSentName(answers.name.trim().split(/\s+/)[0] ?? "");
       setAnswers(EMPTY);
       setIndex(0);
       setState("done");
@@ -175,7 +169,7 @@ export default function QuestionFlow() {
 
   const kindLabel = F.kind.options.find((o) => o.id === answers.kind)?.label ?? "";
   const stepLabel = step === "review" ? F.reviewStep : F.step(index + 1, total);
-  const primary = isLast ? (isWaitlist ? F.join : F.send) : F.next;
+  const primary = isLast ? F.send : F.next;
   const ref = (el: HTMLElement | null) => {
     focusTarget.current = el;
     if (el && pendingFocus.current) {
@@ -197,8 +191,8 @@ export default function QuestionFlow() {
             className="flex flex-col items-start gap-16 outline-none"
           >
             <CircleCheck size={32} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
-            <h3 className="heading-md">{sent.waitlist ? F.done.waitlistTitle : F.done.inquiryTitle}</h3>
-            <p className="body-md">{sent.waitlist ? F.done.waitlist : F.done.inquiry(sent.name)}</p>
+            <h3 className="heading-md">{F.done.inquiryTitle}</h3>
+            <p className="body-md">{F.done.inquiry(sentName)}</p>
             <button
               type="button"
               onClick={() => {
@@ -332,12 +326,7 @@ export default function QuestionFlow() {
               )}
 
               {step === "email" && (
-                <TextQuestion
-                  id="q-email"
-                  title={isWaitlist ? F.email.waitlistTitle : F.email.title}
-                  hint={isWaitlist ? F.email.waitlistHint : F.email.hint}
-                  error={error}
-                >
+                <TextQuestion id="q-email" title={F.email.title} hint={F.email.hint} error={error}>
                   {(p) => (
                     <input
                       {...p}

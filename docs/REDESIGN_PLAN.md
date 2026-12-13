@@ -52,9 +52,11 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
+| Emoji artwork (Fluent Emoji 3D, Microsoft, MIT licence; 14 files in `public/emoji`) in two rows of round chips, decorative and hidden from screen readers | App section only (`app-hero.tsx`), approved by Muizz 2026-12-14 | "no emoji", one outline icon set, tokens-only colours |
+| The two emoji rows drift slowly and endlessly in opposite directions (about 24 px/s). They move only while on screen, pause on hover and while the email box has focus, and stand still with reduced motion; no pause button | App section only (`app-rows.css`), approved by Muizz 2026-12-14 | attention-seeking loops, WCAG 2.2.2 pause control (hover and reduced motion only) |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
-"energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version, except the
+"energy %" bars, made-up numbers, emoji in copy, arrows on buttons. Every effect has a reduced-motion version, except the
 hero video (approved above).
 
 ## 4. Engineering decisions
@@ -92,7 +94,7 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
   adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
   section one tap away: Home, The problem, How it works, Features, Privacy, Why I.R.I.S., Roadmap, Team,
-  Get in touch (teal call to action), then the theme toggle after a divider.
+  App (since 2026-12-14; not on phones), Get in touch (teal call to action), then the theme toggle after a divider.
 - The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
   "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Features, Privacy,
   Roadmap, Team, Get in touch) as icons only, plus the toggle.
@@ -198,7 +200,23 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   line under the badges and the programme line are gone; screen readers still hear who is in focus and how to
   flip the badge. Without JavaScript the line reads "The four founders and their two supervisors."
 
-### Android app + Get in touch (merged)
+### Android app (own section since 2026-12-14)
+- Split from Get in touch at Muizz's request and rebuilt around the brief's 21st.dev integration hero, adapted
+  to the system: centred **"One app for the whole family"** (h2) with the Planned label beside it, one line
+  ("Runs on the wearer's phone and every caregiver's. It lands as a signed APK with Phase 1, and the waitlist
+  hears first."), an inline waitlist email box (same Supabase function, Turnstile and honeypot; the button stays
+  disabled without JavaScript so an email never lands in the URL), a note that the APK download opens here with
+  Phase 1, then two rows of emoji chips (seeing and hearing; the app and the family) drifting in opposite
+  directions (exceptions in §3). Dropped from the brief: the pill above the title, the dotted background, the
+  edge fades (gradients), the third-party logos and the CDN.
+- Between Team and Get in touch; keeps the `#android-app` anchor, so the hero's "Join the waitlist" lands here.
+
+### Get in touch (was "Android app + Get in touch (merged)")
+- **Since 2026-12-14:** the lead on the left, the question flow on the right; the waitlist option is gone from
+  the flow (it lives in the app section). A 1 px rule marks the start, as both sections share `surface-100`.
+  Lead rewritten without the colon reveal: "Want to back us, run a pilot, or share what caring for someone with
+  dementia taught you? We're all ears. A few quick questions, then we reply by email." Messages that pointed to
+  the team's LinkedIn in the footer now point to the Linktree.
 - Left: heading, "The Android app arrives with the Phase 1 release", Planned label, disabled download button.
 - Right: a step-by-step question card (one question at a time, A/B/C options, Previous/Next):
   **Q1 "What brings you here?"**: Join the app waitlist / Investor or incubator / University or research /
