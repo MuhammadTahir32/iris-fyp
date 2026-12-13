@@ -146,9 +146,10 @@
 }
 
 /* Hero gate (docs/REDESIGN_PLAN.md §5). index.html adds html.js-gate when JavaScript runs, so the prerendered
-   page shows a plain dark cover (and hides the hero text) until React opens the real gate (html.gate-live), and
-   both are lifted once the gate is opened (html.gate-done). If the app never starts, the fallback animations
-   lift them after 8s so the page is never stuck behind the cover. */
+   page shows the dark cover (with a still of the gate's first frame) until React opens the real gate
+   (html.gate-live); the cover is lifted once the gate is opened (html.gate-done). The hero text stays painted
+   underneath (GSAP hides it just before the cover lifts, then fades it in). If the app never starts, the fallback
+   animation lifts the cover after 8s so the page is never stuck behind it. */
 .gate-cover {
   display: none;
 }
@@ -159,14 +160,24 @@ html.js-gate:not(.gate-done) .gate-cover {
   z-index: 100;
   background: var(--surface-100);
 }
-html.js-gate:not(.gate-done) #top [data-hero-item] {
-  opacity: 0;
-}
 html.js-gate:not(.gate-live) .gate-cover {
   animation: gate-fallback-hide 0s 8s forwards;
 }
-html.js-gate:not(.gate-live):not(.gate-done) #top [data-hero-item] {
-  animation: gate-fallback-show 0s 8s forwards;
+/* The pill navbar sits under the gate's cover while the gate is up, then fades in as the eye opens (the animation
+   starts when html.gate-done is added). It stays opaque underneath, so it paints with the page. */
+html.gate-done .nav-pill {
+  animation: nav-in 400ms var(--ease-out);
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.gate-done .nav-pill {
+    animation: none;
+  }
 }
 @keyframes gate-fallback-hide {
   to {

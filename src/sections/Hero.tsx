@@ -229,7 +229,24 @@ export function Hero() {
 
       {/* Static dark cover in the prerendered HTML, shown only when JS runs (html.js-gate) until React opens the
           real gate; a CSS fallback lifts it if the app never starts. */}
-      <div aria-hidden="true" className="gate-cover" />
+      <div aria-hidden="true" className="gate-cover">
+        {/* A still of the gate's first frame (empty label with its cursor, and "Skip intro"), so the page's first
+            paint already shows the gate; the real dialog opens exactly on top of it. */}
+        <div className="flex h-full flex-col items-center justify-center gap-32 px-16">
+          <span className="heading-sm min-w-[12ch] rounded-6 border border-accent bg-surface-100 px-32 py-16 gate-label text-accent">
+            <span className="gate-caret ml-2 inline-block h-[1em] w-[0.55ch] translate-y-[0.12em] bg-accent" />
+          </span>
+          {/* A disabled button, not a span, so it measures exactly like the real one (keeps it the largest paint). */}
+          <button
+            type="button"
+            disabled
+            tabIndex={-1}
+            className="caption rounded-4 px-8 py-4 text-ink-muted underline underline-offset-4"
+          >
+            Skip intro
+          </button>
+        </div>
+      </div>
       {gateShown && (
         <HeroGate
           onOpen={open}

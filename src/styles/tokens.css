@@ -55,8 +55,8 @@
   --radius-8: 8px; /* Dropdowns, menus, popovers, small cards, thumbnails. */
   --radius-12: 12px; /* Large cards, modals, image containers. Maximum radius for any rectangle. */
   --radius-full: 999px; /* Avatars, toggles and status dots. One exception for buttons: the circular One Button (the site's "Put on the glasses" gate and the button demo), because it stands for the round button on the glasses. No other button is round. */
-  --font-inter-tight: 'Inter Tight', system-ui, sans-serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-inter-tight: 'Inter Tight', 'Inter Tight Fallback', system-ui, sans-serif;
+  --font-inter: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --text-display-xl: 700 72px/1 var(--font-inter-tight); /* Hero headline only, once per page. Under 768px use display-xl-mobile. */
   --text-display-lg: 600 56px/1.0714 var(--font-inter-tight); /* Big section openers and secondary hero text. Under 768px use display-lg-mobile. */
   --text-heading-xl: 600 44px/1.0909 var(--font-inter-tight); /* Page titles (H1). Under 768px use heading-xl-mobile. */

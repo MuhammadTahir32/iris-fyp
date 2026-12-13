@@ -84,7 +84,7 @@ const ONLY_IN = [
   ],
   [
     /--font-system-mono|\bgate-label\b/,
-    ["src/components/HeroGate.tsx", "src/components/ui/code-rain.tsx", "src/index.css"],
+    ["src/components/HeroGate.tsx", "src/components/ui/code-rain.tsx", "src/sections/Hero.tsx", "src/index.css"],
     "system mono font outside the hero gate",
   ],
 ];

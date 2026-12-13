@@ -69,12 +69,16 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 
 ## 5. Page, section by section (in page order)
 
-### Navbar (mega-menu)
-- Transparent with light text over the dark hero; solid surface in the visitor's theme once past it.
-- **Product ▾**: How it works, Six features, Privacy and safety. **Project ▾**: The problem, Why I.R.I.S.,
-  Roadmap, Team. Plain links: Android app. Button: Get in touch. Dropdown items: icon + one-line description,
-  pill hover highlight (Motion `layoutId`). Phones: the existing slide-down menu, restyled. Keyboard and
-  screen-reader accessible (button + `aria-expanded`, Escape closes).
+### Navbar (pill, revised 2026-12-13)
+- ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
+  adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
+  section one tap away: Home, The problem, How it works, Six features, Privacy, Why I.R.I.S., Roadmap, Team,
+  Get in touch (teal call to action), then the theme toggle after a divider.
+- The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
+  "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Six features, Privacy,
+  Roadmap, Team, Get in touch) as icons only, plus the toggle.
+- Hidden behind the "Hey IRIS!" gate, fades in as the eye opens; dark tokens while over the hero; always visible.
+- Real links (`aria-current="location"` on the active one), names always in the accessibility tree.
 
 ### Hero: "hey IRIS!"
 - **Every visit:** darkness, very faint teal code rain, and a button whose label types itself out
