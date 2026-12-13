@@ -1,5 +1,5 @@
-import { House, MapPinned, Pill, ScanFace, ScanText, UtensilsCrossed, WifiOff } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { House, MapPinned, Pill, ScanFace, ScanText, UtensilsCrossed } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { StatusBadge } from "../components/StatusBadge";
 import { FEATURES, FEATURES_INTRO, type FeatureId } from "../content/features";
 import { SECTION_IDS } from "../content/site";
@@ -7,11 +7,13 @@ import { prefersReducedMotion } from "../lib/scroll";
 import "../styles/feature-cards.css";
 
 // "Six things it helps with" (docs/REDESIGN_PLAN.md §5, revised 2026-12-13), adapted from the brief's display
-// cards: only the six feature cards, stacked diagonally and centred, no visible title or intro (the title stays
-// for screen readers and the nav). Resting cards are slanted and greyed; one at a time rises, straightens, comes
-// to the front in full colour and lights up in its own hue, far enough to read everything on it. They take turns
-// on their own every few seconds while the section is on screen; hover, keyboard focus or a tap takes over.
-// Reduced motion: no turns on their own, changes are instant. Styles in src/styles/feature-cards.css.
+// cards: only the six feature cards, no visible title or intro (the title stays for screen readers and the nav).
+// Two stacks of three, features 1-3 on the left and 4-6 on the right (one above the other on phones), both
+// cascading the same way and slanted. Each card behind shows its name, status and a two-line description; the step
+// between cards is measured so that stays true at every width. One card at a time lifts slightly, keeping its slant
+// and place, and lights up in its own colour. They take turns every few seconds while the section is on screen;
+// hover, keyboard focus or a tap takes over. Reduced motion: no turns on their own, instant changes.
+// The full description and the offline note stay available to screen readers. Styles: src/styles/feature-cards.css.
 
 const ICONS: Record<FeatureId, typeof House> = {
   recognise: ScanFace,
@@ -28,9 +30,39 @@ const HOLD = 10_000; // ms the visitor's choice stays before the cards take turn
 const noSubscribe = () => () => {};
 const useReducedMotion = () => useSyncExternalStore(noSubscribe, prefersReducedMotion, () => false);
 
+const STACKS = [FEATURES.slice(0, 3), FEATURES.slice(3, 6)];
+// px below the description before the next card starts: 12px of air plus the 24px lift (--lift), so a description
+// stays readable even while the card in front of it is lifted.
+const PEEK_GAP = 12 + 24;
+
+/** Sets the stack's step (--dy) to the tallest "name, status, description" block, so every card behind shows it. */
+function useMeasuredStep(ref: React.RefObject<HTMLUListElement | null>) {
+  // Layout effect: set before paint, so the stack never shows a wrong step (it doesn't run in the prerender).
+  useLayoutEffect(() => {
+    const ul = ref.current;
+    if (!ul) return;
+    const measure = () => {
+      let peek = 0;
+      for (const card of ul.querySelectorAll<HTMLElement>("[data-peek]")) {
+        // Distance from the card's top to the bottom of its description, untransformed.
+        peek = Math.max(peek, card.offsetTop + card.offsetHeight);
+      }
+      if (peek) ul.style.setProperty("--dy", `${Math.ceil(peek + PEEK_GAP)}px`);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [ref]);
+}
+
 export function Features() {
   const reduced = useReducedMotion();
-  const stack = useRef<HTMLUListElement>(null);
+  const area = useRef<HTMLDivElement>(null);
+  const left = useRef<HTMLUListElement>(null);
+  const right = useRef<HTMLUListElement>(null);
+  useMeasuredStep(left);
+  useMeasuredStep(right);
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
@@ -42,9 +74,9 @@ export function Features() {
   };
 
   useEffect(() => {
-    const el = stack.current;
+    const el = area.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOnScreen(!!e?.isIntersecting), { threshold: 0.3 });
+    const io = new IntersectionObserver(([e]) => setOnScreen(!!e?.isIntersecting), { threshold: 0.25 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -54,7 +86,7 @@ export function Features() {
     if (reduced || !onScreen || hovered) return;
     const id = window.setInterval(() => {
       if (performance.now() < heldUntil.current) return;
-      if (stack.current?.contains(document.activeElement)) return; // keyboard users stay where they are
+      if (area.current?.contains(document.activeElement)) return; // keyboard users stay where they are
       setActive((a) => (a + 1) % FEATURES.length);
     }, EVERY);
     return () => window.clearInterval(id);
@@ -71,58 +103,69 @@ export function Features() {
         {FEATURES_INTRO.title}
       </h2>
       <div className="page-x w-full">
-        <ul
-          ref={stack}
-          aria-label={FEATURES_INTRO.title}
-          className="fc-stack"
+        <div
+          ref={area}
+          className="grid items-start gap-32 md:grid-cols-2 md:gap-24 lg:gap-48"
           onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
           onPointerLeave={() => setHovered(false)}
         >
-          {FEATURES.map((f, i) => {
-            const Icon = ICONS[f.id];
-            const on = active === i;
-            return (
-              <li
-                key={f.id}
-                className={`fc-card fc-hue-${i} rounded-12 border border-border bg-surface-100 text-ink`}
-                style={{ ["--i" as string]: i }}
-                data-active={on ? "" : undefined}
-                onPointerEnter={(e) => e.pointerType === "mouse" && choose(i)}
-              >
-                {/* The whole card is the control: click, tap or focus raises it. The text stays plain content. */}
-                <button
-                  type="button"
-                  aria-pressed={on}
-                  aria-label={`Show ${f.name}`}
-                  onClick={() => choose(i)}
-                  onFocus={() => choose(i)}
-                  className="absolute inset-0 z-10 cursor-pointer rounded-12 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface-200"
-                />
-                <span aria-hidden="true" className="fc-band absolute inset-x-0 top-0 block h-4 rounded-t-12" />
-                <article className="flex flex-col p-24 md:p-32">
-                  <div className="flex items-start gap-12">
-                    <span className="fc-chip flex size-40 shrink-0 items-center justify-center rounded-8">
-                      <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-12 gap-y-4 pt-4">
-                      <h3 className="heading-sm">{f.name}</h3>
-                      <StatusBadge status={f.status} />
-                    </div>
-                  </div>
-                  <p className="body-sm mt-16">{f.description}</p>
-                  <figure className="m-0 mt-16 rounded-8 bg-surface-200 px-16 py-12">
-                    <figcaption className="caption text-ink-muted">What the wearer hears</figcaption>
-                    <blockquote className="body-sm m-0 mt-4 font-medium text-ink">“{f.hears}”</blockquote>
-                  </figure>
-                  <p className="caption mt-12 flex items-center gap-8 text-ink-muted">
-                    <WifiOff size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
-                    {f.offline}
-                  </p>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+          {STACKS.map((cards, side) => (
+            <ul
+              key={side}
+              ref={side === 0 ? left : right}
+              aria-label={side === 0 ? "Features 1 to 3" : "Features 4 to 6"}
+              className="fc-stack"
+            >
+              {cards.map((f, i) => {
+                const g = side * 3 + i; // position across the page: also the colour
+                const Icon = ICONS[f.id];
+                const on = active === g;
+                return (
+                  <li
+                    key={f.id}
+                    className={`fc-card fc-hue-${g} rounded-12 border border-border bg-surface-100 text-ink`}
+                    style={{ ["--i" as string]: i }}
+                    data-active={on ? "" : undefined}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && choose(g)}
+                  >
+                    {/* The whole card is the control: click, tap or focus lifts it. The text stays plain content. */}
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      aria-label={`Show ${f.name}`}
+                      onClick={() => choose(g)}
+                      onFocus={() => choose(g)}
+                      className="absolute inset-0 z-10 cursor-pointer rounded-12 outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface-200"
+                    />
+                    <span aria-hidden="true" className="fc-band absolute inset-x-0 top-0 block h-4 rounded-t-12" />
+                    <article className="flex flex-col p-24">
+                      {/* What every card shows even behind another: name, status, two lines of description. */}
+                      <div data-peek>
+                        <div className="flex items-start gap-12">
+                          <span className="fc-chip flex size-40 shrink-0 items-center justify-center rounded-8">
+                            <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                          </span>
+                          <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-12 gap-y-4 pt-4">
+                            <h3 className="heading-sm">{f.name}</h3>
+                            <StatusBadge status={f.status} />
+                          </div>
+                        </div>
+                        <p className="body-sm mt-12 line-clamp-2">{f.description}</p>
+                      </div>
+                      <figure className="m-0 mt-16 rounded-8 bg-surface-200 px-16 py-12">
+                        <figcaption className="caption text-ink-muted">What the wearer hears</figcaption>
+                        <blockquote className="body-sm m-0 mt-4 line-clamp-2 font-medium text-ink">
+                          “{f.hears}”
+                        </blockquote>
+                      </figure>
+                      <p className="sr-only">{f.offline}</p>
+                    </article>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
       </div>
     </section>
   );

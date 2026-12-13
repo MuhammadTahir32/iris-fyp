@@ -50,7 +50,7 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Physics-driven lanyard swing | Team only | motion "nothing bounces" (springs are damped, reduced-motion = still) |
 | Alert orange as a panel accent | "What it will not claim" only | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
-| Six feature hues (teal, violet, amber, sky, rose, green), glow on the raised card, slanted card stack | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
+| Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
 "energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version.
@@ -118,6 +118,10 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
   rest. One at a time rises, straightens, comes to the front in full colour and lights up in its own hue, showing
   everything: name, status, description, what the wearer hears, offline note. They take turns every 4.5 s while
   on screen; hover, keyboard focus or tap takes over for 10 s. Reduced motion: no turns, instant changes.
+- **Revised again 2026-12-13:** two stacks of three (features 1-3 left, 4-6 right; one above the other on
+  phones), same direction and slant. Cards keep their slant and place: the lit one only lifts ~24 px and lights
+  up. Each card behind shows name, status and a two-line description (the step is measured in the browser);
+  the quote shows on the front card and as the start of a lifted one; the offline note is for screen readers.
 
 ### Privacy and safety
 - The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:
