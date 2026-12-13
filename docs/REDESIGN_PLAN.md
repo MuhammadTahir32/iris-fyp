@@ -96,6 +96,12 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
   bubble in the product voice (e.g. "This is Sara, your daughter.").
 - Upper half: the three WHO figures, **pinned for ~3 screens of scrolling, one figure per step**
   (count-up + fade, 1/3 progress indicator), with the WHO source link. Copy and figures unchanged.
+- **Revised 2026-12-13:** no visible title or intro paragraphs (the title stays for screen readers and the
+  nav). The figure, its line and the source are one big centred block; about 0.43 of a screen per figure
+  (was ~0.67). The crowd is one row at full size and opacity, bodies running past the bottom edge. Only two
+  people are recognised, in turn: Reyan (peep-13, "Reyan, your grandson") and Ayesha (peep-14, "Ayesha, your
+  granddaughter"). While one is fully on screen a teal pill follows above their head and everyone else fades
+  to 40 %; the next sets off only after the previous has left. No ring, no bubble.
 
 ### How it works
 - Three cards joined by a line with numbered circles 1-2-3 (real order): the glasses → the wearer's phone →
