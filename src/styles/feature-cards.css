@@ -6,7 +6,7 @@
    the hues here and nowhere else. Text always stays in the ink tokens, so contrast never depends on the hue.
 
    Geometry: --dx / --dy the step between cards (--dy is measured in the browser so each card behind shows its
-   name, status and two-line description), --lift how far the lit card rises. */
+   name, status and description, up to three lines), --lift how far the lit card rises. */
 
 .fc-stack {
   --dx: clamp(16px, 3vw, 48px);

@@ -152,8 +152,11 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   on screen; hover, keyboard focus or tap takes over for 10 s. Reduced motion: no turns, instant changes.
 - **Revised again 2026-12-13:** two stacks of three (features 1-3 left, 4-6 right; one above the other on
   phones), same direction and slant. Cards keep their slant and place: the lit one only lifts ~24 px and lights
-  up. Each card behind shows name, status and a two-line description (the step is measured in the browser);
+  up. Each card behind shows name, status and the whole description, up to three lines on narrow cards (the step is measured in the browser);
   the quote shows on the front card and as the start of a lifted one; the offline note is for screen readers.
+- **Copy revised 2026-12-13:** each description is about 90 characters, so it shows whole on the cards (two
+  lines from 1024 px, three on phones and tablets),
+  keeping its caveat (acknowledgement only, not for medicine doses, supports supervision).
 
 ### Privacy and safety
 - The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:

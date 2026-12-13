@@ -9,7 +9,7 @@ import "../styles/feature-cards.css";
 // "Six things it helps with" (docs/REDESIGN_PLAN.md §5, revised 2026-12-13), adapted from the brief's display
 // cards: only the six feature cards, no visible title or intro (the title stays for screen readers and the nav).
 // Two stacks of three, features 1-3 on the left and 4-6 on the right (one above the other on phones), both
-// cascading the same way and slanted. Each card behind shows its name, status and a two-line description; the step
+// cascading the same way and slanted. Each card behind shows its name, status and its whole description (up to three lines); the step
 // between cards is measured so that stays true at every width. One card at a time lifts slightly, keeping its slant
 // and place, and lights up in its own colour. They take turns every few seconds while the section is on screen;
 // hover, keyboard focus or a tap takes over. Reduced motion: no turns on their own, instant changes.
@@ -139,7 +139,7 @@ export function Features() {
                     />
                     <span aria-hidden="true" className="fc-band absolute inset-x-0 top-0 block h-4 rounded-t-12" />
                     <article className="flex flex-col p-24">
-                      {/* What every card shows even behind another: name, status, two lines of description. */}
+                      {/* What every card shows even behind another: name, status, the whole description (up to three lines). */}
                       <div data-peek>
                         <div className="flex items-start gap-12">
                           <span className="fc-chip flex size-40 shrink-0 items-center justify-center rounded-8">
@@ -150,7 +150,7 @@ export function Features() {
                             <StatusBadge status={f.status} />
                           </div>
                         </div>
-                        <p className="body-sm mt-12 line-clamp-2">{f.description}</p>
+                        <p className="body-sm mt-12 line-clamp-3">{f.description}</p>
                       </div>
                       <figure className="m-0 mt-16 rounded-8 bg-surface-200 px-16 py-12">
                         <figcaption className="caption text-ink-muted">What the wearer hears</figcaption>

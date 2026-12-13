@@ -1,6 +1,7 @@
 import type { Status } from "../components/StatusBadge";
 
-// The six features (spec §4). Benefits are written as aims (design file §3.1).
+// The six features (spec §4). Benefits are written as aims (design file §3.1). Keep each description to about
+// 90 characters so it shows whole on the cards (three lines at the narrowest card), caveat included.
 // TEAM: update `status` as work lands: "works" | "in-progress" | "partly" | "planned".
 // `hears` is the product voice (design file §3): calm, name first, under about eight words.
 
@@ -24,8 +25,7 @@ export const FEATURES: Feature[] = [
   {
     id: "recognise",
     name: "Recognise loved ones",
-    description:
-      "When a known face comes into view, I.R.I.S. says who it is and how they're related, in English or Urdu. A single press asks “who is this?”. If it isn't sure, it says so instead of guessing a name.",
+    description: "Says who's there and how they're related, in English or Urdu. If unsure, it says so.",
     hears: "This is Sara, your daughter.",
     offline: "Works without internet",
     status: "in-progress",
@@ -33,8 +33,7 @@ export const FEATURES: Feature[] = [
   {
     id: "medication",
     name: "Medication reminders",
-    description:
-      "Caregivers set the schedule. At the set time the wearer hears a reminder and presses the button to acknowledge it. The log records the acknowledgement, not whether the medicine was taken.",
+    description: "Family sets the times; one press confirms. It logs the press, not whether it was taken.",
     hears: "Time for your evening medicine.",
     offline: "Works without internet; syncs later",
     status: "in-progress",
@@ -42,8 +41,7 @@ export const FEATURES: Feature[] = [
   {
     id: "meals",
     name: "Daily meals",
-    description:
-      "Meal-time reminders, and one press photographs the plate. Caregivers see a timestamped meal log with photos.",
+    description: "Mealtime nudges, and one press snaps the plate. Family gets a timestamped photo log.",
     hears: "It's time for lunch.",
     offline: "Photos upload when back online",
     status: "in-progress",
@@ -51,8 +49,7 @@ export const FEATURES: Feature[] = [
   {
     id: "home",
     name: "Guide home",
-    description:
-      "A long press, or leaving the safe area, starts assisted return: spoken reassurance, a prompt to wait or call, and live location shared with caregivers. It supports supervision and doesn't replace it.",
+    description: "Long press for help: reassurance by the ear, live location for family. Supports supervision.",
     hears: "You're okay. I've told Ali. Please wait here or call them.",
     offline: "Reassurance works offline; location needs mobile data",
     status: "in-progress",
@@ -60,8 +57,7 @@ export const FEATURES: Feature[] = [
   {
     id: "scenes",
     name: "Scenes, objects and text",
-    description:
-      "A double press reads the text in front of the wearer or names nearby objects. With internet, an optional richer description. Not meant for reading medicine doses.",
+    description: "A double press reads text or names objects nearby. Not for reading medicine doses.",
     hears: "The label says: milk, one litre.",
     offline: "Text and objects work offline",
     status: "in-progress",
@@ -69,8 +65,7 @@ export const FEATURES: Feature[] = [
   {
     id: "zone",
     name: "Safe zone alerts",
-    description:
-      "Caregivers set home and a safe-zone radius. If the wearer leaves it, caregivers get an alert with the location, and the wearer hears a gentle prompt.",
+    description: "Family sets a safe zone around home and gets an alert with the location if it's left.",
     hears: "Please stop and wait here.",
     offline: "Detection works offline; alerts need mobile data",
     status: "in-progress",
