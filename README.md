@@ -16,7 +16,7 @@ The pitch site for **I.R.I.S. (Identity Recognition & Interactive System)**, ass
 | Styling | Tailwind CSS v4, mapped only to the design tokens (`src/styles/tokens.css`) |
 | Motion | CSS (hover, press), Motion (menu, form states), GSAP (hero entrance only), Lenis (smooth scroll); all off under reduced motion |
 | Forms | Supabase Edge Function `submit` → Postgres tables `inquiries` and `waitlist`, email alerts via Resend, Cloudflare Turnstile against spam |
-| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`), deployed on every push to `main` |
+| Hosting | Cloudflare Workers static assets (`wrangler.jsonc`), deployed on every push to `redesign` (the production branch) |
 | Analytics | Cloudflare Web Analytics (no cookies) |
 
 ## Run it
@@ -51,11 +51,11 @@ npm run test:a11y    # axe WCAG 2.2 AA, light + dark, desktop + phone (after a b
 npm run test:lighthouse
 ```
 
-GitHub Actions runs all of them on every push and pull request (`.github/workflows/ci.yml`). Cloudflare deploys `main` regardless, so run `npm run check` before pushing.
+GitHub Actions runs all of them on every push and pull request (`.github/workflows/ci.yml`). Cloudflare deploys `redesign` regardless, so run `npm run check` before pushing.
 
 ## Deploy
 
-Push to `main`. Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`; the site is live a minute or two later.
+Push to `redesign` (the production branch; `main` is updated by the team when they choose). Cloudflare Workers Builds runs `npm run build` and `npx wrangler deploy`; the site is live a minute or two later.
 
 Public build settings are in `.env.production` (site URL, form endpoint, Turnstile site key, analytics token; none are secret).
 
