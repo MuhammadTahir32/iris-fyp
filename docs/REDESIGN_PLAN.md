@@ -208,8 +208,11 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   touch"), a shorter lead and app note, and "Message sent!" / "You're on the list!" replies.
 
 ### Footer
-- Logo, one-line description (in `src/content/site.ts` since 2026-12-13), the four founders' and (since 2026-12-13) the two supervisors' LinkedIn links,
-  links to UMT and the GitHub repo, the standard line "Assistive prototype, not a medical device." and the copyright. No section link columns.
+- **Minimal since 2026-12-14 (Muizz):** two rows. The logo with one line, "Made in Sialkot, for families
+  everywhere.", and three plain text links: "Find us everywhere" (the I.R.I.S. Linktree, linktr.ee/allaboutiris,
+  which holds every other account), GitHub and UMT Sialkot. Then the standard line "Assistive prototype, not a
+  medical device." and the copyright. Copy in `src/content/site.ts`. No section link columns, and no LinkedIn
+  buttons: each founder's and supervisor's LinkedIn is on the back of their team badge.
 
 ## 6. Order of work (one push each, on `redesign`)
 

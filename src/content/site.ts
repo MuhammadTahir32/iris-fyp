@@ -7,6 +7,7 @@ export const SITE = {
   disclaimer: "Assistive prototype, not a medical device.",
   copyright: "Team I.R.I.S.",
   repo: "https://github.com/MuhammadTahir32/iris-fyp",
+  linktree: "https://linktr.ee/allaboutiris",
   university: "https://skt.umt.edu.pk/",
 } as const;
 
@@ -16,10 +17,15 @@ export const HERO = {
   lead: "For people living with dementia. One press, and the glasses say who's in front of them, right by the ear. Built by four students in Sialkot.",
 } as const;
 
-/** The footer's description of the project. */
+/** The footer (revised 2026-12-14): one line under the logo and three outbound links. The Linktree holds every
+ *  other I.R.I.S. account, so the footer needs no row of social icons; each person's LinkedIn is on their badge. */
 export const FOOTER = {
-  description:
-    "Identity Recognition & Interactive System. Smart glasses and one app that help people living with dementia put names to faces and keep their day on track. Built at UMT Iqbal Campus, Sialkot.",
+  tagline: "Made in Sialkot, for families everywhere.",
+  links: [
+    { label: "Find us everywhere", href: SITE.linktree },
+    { label: "GitHub", href: SITE.repo },
+    { label: "UMT Sialkot", href: SITE.university },
+  ],
 } as const;
 
 /** Section ids, in page order. Components and nav both use these. */

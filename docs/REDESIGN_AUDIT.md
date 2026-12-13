@@ -19,7 +19,7 @@ of `main`. Checks the finished redesign against `prompt_to_use.md`, [`REDESIGN_P
 | Roadmap pinned notes | Tilted pinned notes, drifting dashed path through the pins, in-progress on the teal tint. | R8 |
 | Team lanyards; supervisors hang like the others | Six equal badges with spring physics, drag/pull/flip, keyboard, phone carousel; supervisors use a silhouette until photos arrive. | R9 |
 | Merge Android app and Get in touch around the question tool | One section: app block + branching question flow (waitlist: email only; others: name, organisation, email, message, summary). | R10 |
-| Footer with meaningful content | Logo + one line, founders on LinkedIn, GitHub repo, UMT Sialkot, standard line, copyright. | R11 |
+| Footer with meaningful content | Logo + one line, founders on LinkedIn, GitHub repo, UMT Sialkot, standard line, copyright. **Since 2026-12-14** minimal: logo + one line, plain links to the Linktree, GitHub and UMT Sialkot, standard line, copyright (LinkedIns live on the team badges). | R11 |
 | Take only the visual/functional parts; use the I.R.I.S. design system | All reference components adapted into `src/components/ui/` with I.R.I.S. tokens; dropped their gradients, purple/blue themes, Comic Sans, fake QR codes, energy bars, emoji. | all |
 | Grill before acting | Seven question rounds, decisions recorded in the plan. | `REDESIGN_PLAN.md` |
 
