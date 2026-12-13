@@ -83,7 +83,7 @@ await writeFile(
   `${OUT}/site.webmanifest`,
   JSON.stringify(
     {
-      name: "I.R.I.S. — Identity Recognition & Interactive System",
+      name: "I.R.I.S.",
       short_name: "I.R.I.S.",
       start_url: "/",
       display: "browser",
