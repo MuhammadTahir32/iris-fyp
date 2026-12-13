@@ -7,8 +7,9 @@ const ICONS = { phone: Smartphone, consent: UserRoundCheck, cloud: CloudUpload, 
 
 // docs/REDESIGN_PLAN.md §5, "Privacy and safety": the four data promises as cards in a 2×2 grid straight under
 // the title (revised 2026-12-13: no intro, no second heading), and the "Where we draw the line" panel (what it will
-// not claim) outlined in alert orange (approved exception: alert as a panel accent,
-// here only). The orange is always paired with the heading and the shield icon; the text stays ink.
+// not claim) filled with alert orange (approved exception: alert as a panel fill,
+// here only; Muizz 2026-12-13). Text, icon, bullets and dividers use on-alert, the system's colour for content on
+// an alert fill (5.2:1 light, 7.0:1 dark). The orange is always paired with the heading and the shield icon.
 export function Privacy() {
   return (
     <Section id={SECTION_IDS.privacy} title={PRIVACY.title}>
@@ -31,12 +32,9 @@ export function Privacy() {
         </div>
 
         <div className="flex flex-col">
-          <section
-            aria-labelledby="will-not-claim"
-            className="flex-1 rounded-12 border border-alert bg-surface-100 p-24 md:p-32"
-          >
+          <section aria-labelledby="will-not-claim" className="flex-1 rounded-12 bg-alert p-24 text-on-alert md:p-32">
             <div className="flex items-center gap-16">
-              <span className="flex size-48 shrink-0 items-center justify-center rounded-8 border border-alert text-alert">
+              <span className="flex size-48 shrink-0 items-center justify-center rounded-8 border border-on-alert">
                 <ShieldAlert size={24} strokeWidth={1.75} aria-hidden="true" />
               </span>
               <h3 id="will-not-claim" className="heading-md">
@@ -45,8 +43,11 @@ export function Privacy() {
             </div>
             <ul className="mt-24 flex flex-col">
               {PRIVACY.safety.map((s) => (
-                <li key={s} className="body-md flex gap-12 border-t border-border py-12 first:border-t-0 first:pt-0">
-                  <span aria-hidden="true" className="mt-8 block size-8 shrink-0 rounded-full bg-alert" />
+                <li
+                  key={s}
+                  className="body-md flex gap-12 border-t border-on-alert/40 py-12 first:border-t-0 first:pt-0"
+                >
+                  <span aria-hidden="true" className="mt-8 block size-8 shrink-0 rounded-full bg-on-alert" />
                   <span>{s}</span>
                 </li>
               ))}

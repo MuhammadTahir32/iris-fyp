@@ -9,7 +9,7 @@
 //  - The standard footer line is present (§3.1)
 //  - display-xl used once (§7.1)
 //  - The redesign's approved exceptions stay where they were approved (docs/REDESIGN_PLAN.md §3): alert orange
-//    only in errors, the status badge, the "What it will not claim" panel and the supervisors' lanyard badges;
+//    only in errors, the status badge, the "Where we draw the line" (will not claim) panel and the supervisors' lanyard badges;
 //    tilted notes only in the roadmap. Never: gradients, blur, or ping/pulse/bounce animations (§1A).
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";

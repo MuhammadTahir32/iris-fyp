@@ -48,7 +48,7 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Step numbers 1-2-3 | How it works (real order) | #9 (allowed: order matters) |
 | Phase numbers, pins, slight tilt, animated dashed path | Roadmap only | #9, motion rules |
 | Physics-driven lanyard swing | Team only | motion "nothing bounces" (springs are damped, reduced-motion = still) |
-| Alert orange as a panel accent | "What it will not claim" only | `alert` is functional-only |
+| Alert orange as a panel fill (`alert` background, `on-alert` text, icon and bullets), revised from an outline by Muizz 2026-12-13 | "Where we draw the line" (what it will not claim) only | `alert` is functional-only |
 | Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
@@ -162,7 +162,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - **Copy revised 2026-12-13:** titled "How I.R.I.S. treats your data", with no intro and no second heading; the
   panel is "Where we draw the line". The nav's "Privacy" still lands here.
 - The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:
-  light surface, 1 px alert-orange border, orange shield icon and bullets, ink text.
+  light surface, 1 px alert-orange border, orange shield icon and bullets, ink text. Since 2026-12-13 it is filled
+  with `alert` like the teal-tint cards beside it, with `on-alert` text, icon, bullets and dividers.
 
 ### Why I.R.I.S. (video, then laptop scene)
 - The whole section is replaced by `why_iris`: muted, looping, autoplaying only while on screen, no text,
