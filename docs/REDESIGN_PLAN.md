@@ -110,6 +110,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   - The headline, line and buttons rise in once on load (CSS, so it also works without JavaScript).
   - The video plays for everyone, reduced motion included, with no pause control (approved, §3). It stops
     while the hero is off screen or the tab is hidden. Muted, inline and looping, so it plays without JavaScript.
+- **Copy revised 2026-12-13:** "Smart glasses that put a name to familiar faces.", with the line naming who it is
+  for, the one press, the speaker by the ear and the four students in Sialkot.
 - Before (R2): **every visit:** darkness, very faint teal code rain, and a button whose label types itself out
   ("hey IRIS!") with a blinking cursor. A "Skip intro" link opens it instantly; Enter/Space work.
 - Click → the eye opens (lids part, GSAP timeline ~1.2 s) and reveals the hero text (current headline,

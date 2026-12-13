@@ -10,6 +10,12 @@ export const SITE = {
   university: "https://skt.umt.edu.pk/",
 } as const;
 
+/** The hero's headline and line (docs/REDESIGN_PLAN.md §5, "Site voice"). */
+export const HERO = {
+  title: "Smart glasses that put a name to familiar faces.",
+  lead: "For people living with dementia. One press, and the glasses say who's in front of them, right by the ear. Built by four students in Sialkot.",
+} as const;
+
 /** Section ids, in page order. Components and nav both use these. */
 export const SECTION_IDS = {
   hero: "top",

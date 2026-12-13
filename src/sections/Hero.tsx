@@ -5,7 +5,7 @@ import wideMp4 from "../assets/hero/eye-wide.mp4";
 import wideWebm from "../assets/hero/eye-wide.webm";
 import { AnchorLink } from "../components/AnchorLink";
 import { Container } from "../components/Section";
-import { CTA, SITE } from "../content/site";
+import { CTA, HERO } from "../content/site";
 import { buttonPrimary, buttonSecondary } from "../lib/ui";
 
 // Hero (docs/REDESIGN_PLAN.md §5): always dark, with the team's looping eye video as its background (an eye opens,
@@ -80,12 +80,9 @@ export function Hero() {
       <Container className="pb-48 max-lg:-mt-32 lg:py-96">
         <div className="lg:max-w-[46%]">
           <h1 id="hero-heading" className="hero-rise display-xl max-w-[20ch]">
-            Smart glasses built to help people living with dementia recognise family and get through the day.
+            {HERO.title}
           </h1>
-          <p className="hero-rise body-lg mt-16 max-w-[56ch] md:mt-24">
-            A camera, one button and a bone-conduction speaker on the glasses. The wearer's phone does the thinking and
-            speaks back. Built at {SITE.place}.
-          </p>
+          <p className="hero-rise body-lg mt-16 max-w-[56ch] md:mt-24">{HERO.lead}</p>
           <div className="hero-rise mt-32 flex flex-col gap-12 md:mt-40 md:flex-row">
             <AnchorLink to={CTA.contact.id} className={buttonPrimary}>
               {CTA.contact.label}
