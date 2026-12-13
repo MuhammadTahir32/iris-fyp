@@ -198,6 +198,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   **Q1 "What brings you here?"**: Join the app waitlist / Investor or incubator / University or research /
   Press / Family or caregiver / Other. Waitlist path → email only. Other paths → name → organisation (optional)
   → email → message → summary → Send. Same Supabase function, Turnstile and spam checks as today.
+- **Copy revised 2026-12-13:** titled "Let's build this together" (the nav and hero buttons stay "Get in
+  touch"), a shorter lead and app note, and "Message sent!" / "You're on the list!" replies.
 
 ### Footer
 - Logo, one-line description, the four founders' and (since 2026-12-13) the two supervisors' LinkedIn links,

@@ -3,15 +3,15 @@
 // organisation (optional), email and message, checks a summary, then sends.
 
 export const CONTACT = {
-  title: "Get in touch",
+  title: "Let's build this together",
   noScript:
     "These questions need JavaScript. You can also reach the founders on LinkedIn, linked at the bottom of the page.",
-  lead: "We're looking for incubation, pilot partners and advice from people who care for someone living with dementia. Answer a few short questions and we'll reply by email.",
+  lead: "Backing, a pilot, or advice from someone who's cared for a person with dementia: we're all ears. A few quick questions, then we reply by email.",
   app: {
     title: "The Android app",
-    lead: "One app runs on the wearer's phone and on each caregiver's phone. It arrives as a signed APK with the Phase 1 release.",
+    lead: "One app for the wearer's phone and every caregiver's phone. It lands as a signed APK with the Phase 1 release.",
     download: "Download the APK",
-    downloadNote: "Available with the Phase 1 release. Join the waitlist and we'll email you when it's ready.",
+    downloadNote: "Not out yet. Join the waitlist and we'll email you the moment it drops.",
   },
   flow: {
     label: "Contact questions",
@@ -58,10 +58,10 @@ export const CONTACT = {
     sending: "Sending…",
     privacy: "We store what you send so we can reply, and we don't share it. Ask us any time and we'll delete it.",
     done: {
-      inquiryTitle: "Message sent",
-      inquiry: (name: string) => `Thanks, ${name}. We've got your message and will reply by email.`,
-      waitlistTitle: "You're on the list",
-      waitlist: "We'll email you when the app or a pilot with families is ready.",
+      inquiryTitle: "Message sent!",
+      inquiry: (name: string) => `Thanks, ${name}. It's in our inbox and we'll reply by email.`,
+      waitlistTitle: "You're on the list!",
+      waitlist: "We'll email you when the app, or a family pilot, is ready.",
       again: "Start again",
     },
   },
