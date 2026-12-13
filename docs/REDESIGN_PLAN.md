@@ -74,6 +74,20 @@ hero video (approved above).
 
 ## 5. Page, section by section (in page order)
 
+### Site voice (agreed with Muizz 2026-12-13)
+The team's voice from the design file (§3: bold, techy, a little playful), sharpened. All copy lives in
+`src/content/`; edit it there.
+- Short, plain sentences that talk to the reader ("your data", "Meet the team!"). Section titles say something;
+  the nav keeps short labels (Privacy, Roadmap, Team) and still points at the same sections.
+- No intro paragraphs that only explain why a section exists; the visuals, cards and badges carry it. An
+  instruction appears once, where it is needed. Each message is said once on the page.
+- Written first for investors and incubators: what is built, what is next, where help fits.
+- Subtle Gen Z touches in the team's own spots only ("pinged", "snaps the plate", "the moment it drops",
+  "we're all ears"). Never in what the glasses say to the wearer, and the wearer is never the joke.
+- A few exclamation marks where they fit: "Meet the team!" and the two contact replies. Everything else ends
+  in a full stop.
+- Claims stay aims, and the caveats stay intact (design file §3.1).
+
 ### Navbar (pill, revised 2026-12-13)
 - ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
   adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
