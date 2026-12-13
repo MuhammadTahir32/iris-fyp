@@ -188,6 +188,9 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   the founders' teal. Both supervisors' backs carry their LinkedIn link, like the founders'.
   Back: role, "BS Software Engineering, UMT Sialkot", LinkedIn link (where available). No invented bios.
 - Drag, pull, flip, keyboard support and reduced motion as in the reference; carousel on phones.
+- **Copy revised 2026-12-13:** titled "Meet the team!", with the lanyard instruction as the line under it. The
+  line under the badges and the programme line are gone; screen readers still hear who is in focus and how to
+  flip the badge. Without JavaScript the line reads "The four founders and their two supervisors."
 
 ### Android app + Get in touch (merged)
 - Left: heading, "The Android app arrives with the Phase 1 release", Planned label, disabled download button.

@@ -145,8 +145,9 @@ export function Team() {
   const [ref, near] = useNear<HTMLParagraphElement>();
   return (
     <Section id={SECTION_IDS.team} title={TEAM_INTRO.title} className="bg-surface-200">
+      {/* The lanyard instruction once the rail is on its way; the plain grid (no JavaScript) gets a line that fits it. */}
       <p ref={ref} className="body-lg mt-24 max-w-3xl">
-        {TEAM_INTRO.lead}
+        {near ? LANYARD.labels.caption : TEAM_INTRO.lead}
       </p>
       {near ? (
         <Suspense fallback={<TeamGrid />}>
@@ -155,7 +156,6 @@ export function Team() {
       ) : (
         <TeamGrid />
       )}
-      <p className="body-sm mt-32 text-ink-muted">{TEAM_INTRO.programme}</p>
     </Section>
   );
 }

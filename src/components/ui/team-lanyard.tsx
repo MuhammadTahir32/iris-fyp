@@ -1319,16 +1319,18 @@ export default function TeamLanyard({ items, labels }: { items: LanyardMember[];
         </div>
       )}
 
-      <div id={`${uid}-caption`} aria-live="polite" className="mt-16 flex min-h-64 flex-col items-center text-center">
+      {/* For screen readers only (the instruction itself is shown above the rail, docs/REDESIGN_PLAN.md §5): who the
+          badge in focus belongs to and how to flip it. */}
+      <div id={`${uid}-caption`} aria-live="polite" className="sr-only">
         {person ? (
           <>
-            <p className="body-md font-semibold">
+            <p>
               {person.name}, {person.role}
             </p>
-            <p className="body-sm mt-4 text-ink-muted">{showingBack ? labels.back : labels.flip}</p>
+            <p>{showingBack ? labels.back : labels.flip}</p>
           </>
         ) : (
-          <p className="body-sm text-ink-muted">{labels.caption}</p>
+          <p>{labels.caption}</p>
         )}
       </div>
     </div>

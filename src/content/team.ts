@@ -8,13 +8,14 @@ export type Member = {
 };
 
 export const TEAM_INTRO = {
-  title: "The team",
-  lead: "Four software engineering students at UMT Iqbal Campus, Sialkot, building I.R.I.S. as our final year project, with plans to take it further.",
-  programme: "BS Software Engineering, University of Management and Technology (UMT), Iqbal Campus, Sialkot.",
+  title: "Meet the team!",
+  /** Shown instead of the lanyard instruction where the badges can't move (prerendered page, no JavaScript). */
+  lead: "The four founders and their two supervisors.",
   supervisorsHeading: "Supervised by",
 };
 
-/** Printing on the lanyard badges and the hints under the rail (docs/REDESIGN_PLAN.md §5, "Team"). */
+/** Printing on the lanyard badges, and the instruction shown under the title once the rail is live
+ *  (docs/REDESIGN_PLAN.md §5, "Team"). flip/back are read to screen readers for the badge in focus. */
 export const LANYARD = {
   org: "UMT Iqbal Campus, Sialkot",
   studentBack: ["BS Software Engineering", "UMT Iqbal Campus, Sialkot"],
