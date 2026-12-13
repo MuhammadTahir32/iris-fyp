@@ -1,6 +1,7 @@
 // Runs after `vite build` (client) and `vite build --ssr` (server entry). It:
 //  1. renders the page to HTML and puts it inside <div id="root"> (search engines and link previews see content,
-//     and the page shows before JavaScript runs);
+//     and the page shows before JavaScript runs), and fails the build if that HTML links an /assets/ file that
+//     wasn't built;
 //  2. adds the Cloudflare Web Analytics tag if VITE_CF_ANALYTICS_TOKEN is set, and a build stamp (a hash of the
 //     finished page) that src/lib/fresh.ts compares to tell an open tab that a newer deploy is live;
 //  3. writes dist/_headers (security + cache headers; the CSP allows the inline theme script by its exact hash);
@@ -30,6 +31,14 @@ let html = await readFile("dist/index.html", "utf8");
 const app = render();
 if (!html.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty <div id="root">');
 html = html.replace('<div id="root"></div>', `<div id="root">${app}</div>`);
+
+// Every built file the page links to must exist: the prerender build and the client build name assets
+// separately, and a mismatch once shipped a hero video URL that 404ed.
+const built = new Set((await readdir("dist/assets")).map((f) => `/assets/${f}`));
+const missing = [...new Set([...html.matchAll(/["'(](\/assets\/[^"')\s]+)/g)].map((m) => m[1]))].filter(
+  (u) => !built.has(u),
+);
+if (missing.length) throw new Error(`dist/index.html links files that weren't built:\n  ${missing.join("\n  ")}`);
 
 // 2. Analytics (cookieless; no consent banner needed)
 if (ANALYTICS_TOKEN) {
