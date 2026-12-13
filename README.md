@@ -68,8 +68,14 @@ Caching: the page is sent with `Cache-Control: no-cache` (checked on every visit
 a tab woken from sleep, or one left open since before a push) still shows the old build, so `src/lib/fresh.ts`
 compares the page's build stamp (`<meta name="iris-build">`, written by `scripts/prerender.mjs`) with the live one
 five seconds after load, on Back/Forward and after five minutes away, and reloads if a newer deploy is live. It
-never reloads while someone is typing or has text in a field. If you still see an old version, check the push
-actually deployed (Cloudflare dashboard, Workers Builds) before suspecting the browser.
+never reloads while someone is typing or has text in a field, and only once the new page's stylesheet and
+scripts load. If you still see an old version, check the push actually deployed (Cloudflare dashboard, Workers
+Builds) before suspecting the browser.
+
+Misses: a request that matches no file goes to `worker/index.js`, which answers a 404 with `Cache-Control:
+no-store`. Before it, `_headers` gave 404s under `/assets/` the one-year cache too, so a stylesheet missed during
+a deploy stayed broken in that browser (the unstyled page seen on teamiris.dev on 2026-12-14). If a page ever
+shows without styles, a hard reload (Ctrl+Shift+R) clears it.
 
 Public build settings are in `.env.production` (site URL, form endpoint, Turnstile site key, analytics token; none are secret).
 
