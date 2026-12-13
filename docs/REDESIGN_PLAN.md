@@ -52,6 +52,9 @@ effects, each asked for by name in the brief, are allowed as documented exceptio
 | Alert orange as the supervisors' badge colour (strap, band, role line, LinkedIn link), so they read apart from the founders' teal badges | Team lanyards only (`team-lanyard.tsx`), approved by Muizz 2026-12-13 | `alert` is functional-only |
 | Photo-real laptop scene (its own colours, iMessage bubbles, glow, depth-of-field mask, mist, vignette, message pop) | Why I.R.I.S. only (`why-scene.css` / `.tsx`), added 2026-12-13 | tokens-only colours, #11 glows, gradients, "nothing bounces" |
 | Six feature hues (teal, violet, amber, sky, rose, green), glow on the lit card, slanted card stacks | Six features only (`feature-cards.css`), added 2026-12-13 | teal-only palette, #11 glows |
+| Footer light: teal pixel light (a soft band along the bottom edge that drifts with the cursor, the waitlist button filling with light, a tiny light full stop after joining), drawn on canvas from the tokens; the footer is a dark scene in both themes | Footer only (`footer-waitlist.tsx`, `Footer.tsx`), approved by Muizz 2026-12-14 | #11 glows, motion rules |
+| The waitlist box shakes once on a badly typed email (never under reduced motion; the reason is always in words too) | Footer waitlist only, approved by Muizz 2026-12-14 | "nothing shakes" |
+| Sending spinner (12 ticks, endless while sending) and the email scrambling into the confirmation | Footer waitlist only (`footer-waitlist.tsx`, `footer-light.css`), approved by Muizz 2026-12-14 | motion rules |
 
 Still dropped from the references: purple/blue/rainbow themes, gradients on text or fills, Comic Sans,
 "energy %" bars, made-up numbers, emoji, arrows on buttons. Every effect has a reduced-motion version, except the
@@ -92,7 +95,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
   adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
   section one tap away: Home, The problem, How it works, Features, Privacy, Why I.R.I.S., Roadmap, Team,
-  App (since 2026-12-14; not on phones), Get in touch (teal call to action), then the theme toggle after a divider.
+  Get in touch (teal call to action), then the theme toggle after a divider. (An "App" item lived here for part
+  of 2026-12-14, while the app had its own section; the waitlist is now in the footer, which isn't in the nav.)
 - The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
   "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Features, Privacy,
   Roadmap, Team, Get in touch) as icons only, plus the toggle.
@@ -198,21 +202,15 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   line under the badges and the programme line are gone; screen readers still hear who is in focus and how to
   flip the badge. Without JavaScript the line reads "The four founders and their two supervisors."
 
-### Android app (own section since 2026-12-14)
-- Split from Get in touch at Muizz's request. Left: **"One app for the whole family"** (h2) with the Planned
-  label beside it and one line ("Runs on the wearer's phone and every caregiver's. It lands as a signed APK with
-  Phase 1, and the waitlist hears first."). Right: a `surface-200` card with the waitlist email box (same
-  Supabase function, Turnstile and honeypot; the button stays disabled without JavaScript so an email never
-  lands in the URL) and, under a rule, a note that the APK download opens here with Phase 1. Stacked on phones
-  and tablets, side by side from 1024 px. The section is as tall as its content (a larger `heading-xl` title),
-  not a full screen, so no empty bands.
-- First built around the brief's 21st.dev integration hero with two drifting rows of Fluent Emoji 3D; the rows
-  (and their two exceptions) were removed the same day at Muizz's request.
-- Between Team and Get in touch; keeps the `#android-app` anchor, so the hero's "Join the waitlist" lands here.
+### Android app (folded into the footer, 2026-12-14)
+- Had its own section for a day (first around the brief's integration hero with drifting emoji rows, then a
+  plain two-column layout). At Muizz's request its waitlist moved into the footer redesign (below), and the
+  section, its `#android-app` anchor and its nav item went. The hero's "Join the waitlist" now lands on
+  `#waitlist` in the footer.
 
 ### Get in touch (was "Android app + Get in touch (merged)")
 - **Since 2026-12-14:** the lead on the left, the question flow on the right; the waitlist option is gone from
-  the flow (it lives in the app section). A 1 px rule marks the start, as both sections share `surface-100`.
+  the flow (it lives in the footer). A 1 px rule marks the start, as both sections share `surface-100`.
   Lead rewritten without the colon reveal: "Want to back us, run a pilot, or share what caring for someone with
   dementia taught you? We're all ears. A few quick questions, then we reply by email." Messages that pointed to
   the team's LinkedIn in the footer now point to the Linktree.
@@ -225,11 +223,28 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   touch"), a shorter lead and app note, and "Message sent!" / "You're on the list!" replies.
 
 ### Footer
-- **Minimal since 2026-12-14 (Muizz):** two rows. The logo with one line, "Made in Sialkot, for families
-  everywhere.", and three plain text links: "Find us everywhere" (the I.R.I.S. Linktree, linktr.ee/allaboutiris,
-  which holds every other account), GitHub and UMT Sialkot. Then the standard line "Assistive prototype, not a
-  medical device." and the copyright. Copy in `src/content/site.ts`. No section link columns, and no LinkedIn
-  buttons: each founder's and supervisor's LinkedIn is on the back of their team badge.
+- **Redesigned 2026-12-14 around the brief's 21st.dev "ember footer CTA" (Muizz):** a dark scene in both
+  themes (`data-theme="dark"` on the footer scopes the dark token values, as the design file allows for night
+  scenes), flat, no gradient. The brief's violet fire and orange fire button became **teal light** (purple is
+  banned, orange is functional only, and fire next to dementia care reads as alarm).
+- **Top, the waitlist** (`#waitlist`, `src/components/ui/footer-waitlist.tsx`, copy in `src/content/waitlist.ts`):
+  overline "ANDROID APP" with the Planned badge, **"Join the waitlist."** (`display-lg`), the lead "Runs on the
+  wearer's phone and every caregiver's. It lands as a signed APK with Phase 1, and the waitlist hears first.",
+  then "Your email" over one box holding the field and a "Join" button, and the privacy line. Same Supabase
+  function, Turnstile and honeypot as before; without JavaScript the button stays off (an email must never land
+  in the URL) and a note points to the Linktree.
+- **Effects** (exceptions in §3): the button fills with light from the bottom when the box comes into view, leans
+  toward the cursor on hover and flares on press; a bad email shakes the box once (the reason is also given in
+  words); while sending, the button narrows to a square with a 12-tick spinner; once in, the typed email
+  scrambles into "You're on the list." whose full stop is a tiny flicker of light, with "We'll email you when the
+  app, or a family pilot, is ready." and "Add another email" under it. A soft, low band of pixel light (about
+  180 px, plus-lighter) runs along the footer's bottom edge and drifts with the cursor. Every colour is read from
+  the tokens at run time. Under reduced motion: a plain teal button, one still frame of the band, the
+  confirmation whole, no shake. Screen readers hear the confirmation once, in full; the scramble is hidden.
+- **Under a rule, as before:** the logo with "Made in Sialkot, for families everywhere.", three plain text
+  links ("Find us everywhere" for the I.R.I.S. Linktree, linktr.ee/allaboutiris; GitHub; UMT Sialkot), then the
+  standard line "Assistive prototype, not a medical device." and the copyright. No section link columns, no
+  LinkedIn buttons (each person's LinkedIn is on the back of their team badge).
 
 ## 6. Order of work (one push each, on `redesign`)
 

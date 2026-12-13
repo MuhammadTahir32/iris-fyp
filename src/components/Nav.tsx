@@ -5,7 +5,6 @@ import {
   MessagesSquare,
   Orbit,
   Send,
-  Smartphone,
   ShieldCheck,
   UsersRound,
   Workflow,
@@ -32,7 +31,6 @@ const ICONS: Record<NavIcon, typeof House> = {
   chat: MessagesSquare,
   map: MapIcon,
   team: UsersRound,
-  app: Smartphone,
   send: Send,
 };
 

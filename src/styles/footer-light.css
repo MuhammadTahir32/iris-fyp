@@ -1,0 +1,33 @@
+/* The footer waitlist's two small CSS motions (src/components/ui/footer-waitlist.tsx): the 12-tick spinner while
+   an email is sent, and the dotted tick drawing in once it's in. Approved with the footer light, 2026-12-14
+   (docs/REDESIGN_PLAN.md §3). Under reduced motion the spinner stands still and the tick appears whole. */
+
+.fw-spin {
+  transform-origin: center;
+  animation: fw-spin 0.9s steps(12) infinite;
+}
+@keyframes fw-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fw-dot {
+  opacity: 0;
+  animation: fw-dot 140ms ease-out forwards;
+}
+@keyframes fw-dot {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-spin {
+    animation: none;
+  }
+  .fw-dot {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -4,7 +4,7 @@ import { CONTACT } from "../content/contact";
 import { SECTION_IDS } from "../content/site";
 
 // docs/REDESIGN_PLAN.md §5, "Get in touch": the lead on the left, the question flow on the right (one column on
-// phones). The Android app and its waitlist moved to their own section on 2026-12-14 (src/sections/AndroidApp.tsx).
+// phones). The Android app waitlist lives in the footer (src/components/ui/footer-waitlist.tsx).
 // The question flow is its own chunk, fetched as the section comes within about a screen; until then (and in
 // the prerendered HTML) a card of the same size holds its place.
 const QuestionFlow = lazy(() => import("../components/ui/question-flow"));

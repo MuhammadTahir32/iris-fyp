@@ -4,6 +4,9 @@
    Line height and letter spacing use the mobile values under 768px and the desktop values above. */
 .overline {
   text-transform: uppercase; /* design file §12.1 note: overline is always uppercase */
+  /* The class shares its name with Tailwind's "overline" utility (a line above the text); this file is
+     unlayered, so it wins over that utility. */
+  text-decoration-line: none;
 }
 .display-xl {
   font-size: clamp(40px, 3.005vw + 28.732px, 86.4px);

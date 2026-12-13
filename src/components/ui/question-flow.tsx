@@ -9,10 +9,10 @@ import { buttonPrimary, buttonSecondary } from "../../lib/ui";
 import { LIMITS, validateEmail, validateInquiry, type InquiryInput, type InquiryKind } from "../../lib/validation";
 import { ErrorText, Honeypot, inputClass } from "../form";
 
-// The contact question flow (docs/REDESIGN_PLAN.md §5, "Android app + Get in touch"), adapted from the brief's
+// The contact question flow (docs/REDESIGN_PLAN.md §5, "Get in touch"), adapted from the brief's
 // question tool: one question at a time, lettered options, Previous/Next, and a summary before sending.
 // Who's writing, then a name, organisation (optional), email and message, then a summary. The app waitlist has
-// its own email box in the app section since 2026-12-14 (src/sections/AndroidApp.tsx). Same Supabase function, Turnstile
+// its own email box in the footer (src/components/ui/footer-waitlist.tsx). Same Supabase function, Turnstile
 // and honeypot as before. Native radios and labelled inputs, so it works with a keyboard and screen readers;
 // letter keys pick an option; focus moves to each new question.
 

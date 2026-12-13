@@ -1,6 +1,6 @@
 // "Get in touch": the question-flow contact card (docs/REDESIGN_PLAN.md §5). Who's writing, then a name,
-// organisation (optional), email and message, a summary, then send. The app and its waitlist have their own
-// section since 2026-12-14 (src/content/app.ts).
+// organisation (optional), email and message, a summary, then send. The app waitlist is in the footer
+// (src/content/waitlist.ts).
 
 export const CONTACT = {
   title: "Let's build this together",

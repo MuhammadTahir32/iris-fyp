@@ -84,6 +84,7 @@ const ONLY_IN = [
       "src/components/StatusBadge.tsx",
       "src/sections/Privacy.tsx",
       "src/components/ui/team-lanyard.tsx",
+      "src/components/ui/footer-waitlist.tsx", // the waitlist box's error border
     ],
     "alert orange outside errors, status, the “will not claim” panel and the supervisors' badges",
   ],
@@ -94,8 +95,8 @@ const ONLY_IN = [
   ],
   [
     /\banimation:[^;]*\binfinite\b/,
-    ["src/index.css", "src/styles/why-scene.css"],
-    "endless animation outside the roadmap path and the Why scene",
+    ["src/index.css", "src/styles/why-scene.css", "src/styles/footer-light.css"],
+    "endless animation outside the roadmap path, the Why scene and the footer waitlist's spinner",
   ],
 ];
 // Never allowed (design file §1A): gradients, blur, attention-seeking loops.

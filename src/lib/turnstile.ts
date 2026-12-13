@@ -65,7 +65,8 @@ export function useTurnstile() {
         sitekey: SITE_KEY,
         appearance: "interaction-only",
         size: "flexible",
-        theme: document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light",
+        // The nearest theme: the footer is dark in both site themes.
+        theme: container.current.closest("[data-theme]")?.getAttribute("data-theme") === "dark" ? "dark" : "light",
         callback: (t: string) => setToken(t),
         "expired-callback": () => setToken(""),
         "error-callback": (code: string) => {
