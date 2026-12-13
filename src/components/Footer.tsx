@@ -19,7 +19,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-surface-200 py-48 md:py-64">
       <Container>
-        <div className="grid gap-40 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-64">
+        <div className="grid gap-40 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-64">
           <div className="flex flex-col items-start gap-16">
             <Logo width={120} />
             <p className="body-md max-w-xl">
@@ -28,7 +28,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid gap-32 md:grid-cols-2 lg:gap-48">
+          <div className="grid gap-32 md:grid-cols-[minmax(0,1fr)_auto] lg:gap-48">
             <div>
               <h2 className="label text-ink-muted">The founders on LinkedIn</h2>
               <ul className="mt-12 flex flex-wrap gap-8">
