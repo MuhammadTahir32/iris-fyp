@@ -86,8 +86,8 @@ try {
     }
   }
 
-  // The six-features orbit only appears with motion allowed (reduced motion gets the list checked above):
-  // check it with a feature open, in both themes and at both widths.
+  // Interactive parts checked with motion allowed, in both themes and at both widths: the six feature cards with
+  // one raised by keyboard, the team lanyards with a badge flipped, and the contact flow at its summary.
   for (const theme of ["light", "dark"]) {
     for (const [label, viewport] of [
       ["desktop", { width: 1280, height: 800 }],
@@ -98,16 +98,15 @@ try {
       const page = await context.newPage();
       await page.goto(URL, { waitUntil: "networkidle" });
       await page.getByRole("button", { name: "Skip intro" }).click();
-      const node = page.locator("#features button[aria-pressed]").first();
       await page.locator("#features").evaluate((el) => el.scrollIntoView());
       await page.waitForTimeout(400);
-      await node.click({ force: true }); // it is moving on the ring
-      await page.waitForTimeout(900); // card fade-in finished
+      await page.locator("#features button[aria-pressed]").nth(2).focus(); // raise the third card by keyboard
+      await page.waitForTimeout(700); // rise finished
       const result = await new AxeBuilder({ page })
         .include("#features")
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
         .analyze();
-      const name = `${theme}/${label} orbit`;
+      const name = `${theme}/${label} feature cards`;
       // Nothing may push the page wider than the screen (no sideways scrolling).
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (wide > 0) {

@@ -169,18 +169,15 @@ export function createEyeScene(
   container: HTMLElement,
   colors: EyeColors,
   layoutFor: (w: number, h: number) => EyeLayout,
-  /** transparent: no background fill, so the eye sits on the page (the six-features orbit uses this). */
-  options: { transparent?: boolean } = {},
 ): EyeScene | null {
-  const transparent = !!options.transparent;
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ antialias: true, alpha: transparent, powerPreference: "high-performance" });
+    renderer = new WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
   } catch {
     return null; // no WebGL: the hero keeps its dark background and text
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  renderer.setClearColor(new Color(colors.bg), transparent ? 0 : 1);
+  renderer.setClearColor(new Color(colors.bg), 1);
   const canvas = renderer.domElement;
   canvas.style.cssText = "display:block;width:100%;height:100%";
   canvas.setAttribute("aria-hidden", "true");

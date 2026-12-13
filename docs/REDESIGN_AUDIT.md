@@ -13,7 +13,7 @@ of `main`. Checks the finished redesign against `prompt_to_use.md`, [`REDESIGN_P
 | Hero: darkness, minimal matrix-style "hey IRIS!" button, eye opens, eye is the whole hero background, follows the cursor, misty Blade Runner feel | Gate on every visit (typed label, faint code rain, Skip intro), GSAP eye-open, Three.js eye with mist, follows mouse/finger, blinks, always dark. Reduced motion: still eye, no rain. | R2 |
 | Problem page: crowd in the lower half, the three figures above changing on scroll | Pinned section, figure per scroll third with count-up, Open Peeps crowd (14 self-hosted figures, joke variants removed) with recognition moments. | R3 |
 | How it works | Three numbered step cards on a connecting line, hover lift. | R4 |
-| Six features: 3D iris at the centre, features circling, click reveals details | Same eye at the centre of a tilted ring; selection turns the ring and the eye, detail card with status, description, what the wearer hears, offline note, linked features. No energy bars. | R5 |
+| Six features: 3D iris at the centre, features circling, click reveals details | Same eye at the centre of a tilted ring; selection turns the ring and the eye, detail card with status, description, what the wearer hears, offline note, linked features. No energy bars. | R5  **Replaced 2026-12-13** by stacked display cards in six hues: one rises, straightens and lights up in turn; hover, focus or tap takes over. |
 | Privacy: contained cards, "will not claim" in alert orange | 2×2 cards; panel with orange outline, shield and bullets, ink text. | R6 |
 | Why I.R.I.S.: the `why_iris` video, no sound, optimised, looping; remove "What we will measure" and "Related work" | **Replaced on 2026-12-13 by the team's `iris_mac.html` scene**: the desk photo with a chat playing on the laptop screen, looping every 10 s, filling the same frame (laptop centred, whole chat visible on phones). Photo 16–60 KB (AVIF/WebP, three sizes) instead of a 600 KB video. Pause button, plays only on screen, reduced motion shows the finished chat. Blocks removed. | R7, `why-scene` |
 | Roadmap pinned notes | Tilted pinned notes, drifting dashed path through the pins, in-progress on the teal tint. | R8 |
@@ -51,7 +51,7 @@ a 360 × 740 phone needs a short scroll.
   with a deliberately bad file.
 - Tokens only (no raw hex outside the token file), Inter Tight + Inter, banned wording, one `display-xl`, the
   standard footer line: all pass (52 files).
-- Every motion effect has a reduced-motion version (gate, eye, rain, crowd, orbit → list, video → poster and
+- Every motion effect has a reduced-motion version (gate, eye, rain, crowd, feature cards (no self-running turns), video → poster and
   play button, roadmap path, lanyards snap, step transitions).
 
 ## 4. Accessibility
@@ -59,7 +59,7 @@ a 360 × 740 phone needs a short scroll.
 `npm run test:a11y` (axe, WCAG 2.0/2.1/2.2 A and AA + best practice), light and dark, desktop and phone:
 
 - the gate dialog, then the whole page (one `h1`, no skipped heading levels);
-- the six-features orbit with a feature open;
+- the six feature cards with one raised by keyboard (the orbit until 2026-12-13);
 - the lanyard rail with a badge flipped;
 - the contact flow walked to its summary (nothing is sent);
 - no sideways scrolling at either width.
@@ -77,7 +77,7 @@ text, a LinkedIn link below the 24 px touch-target size, and an invalid definiti
 
 \* Locally the analytics beacon is refused by CORS on `localhost`; on the live domain it works (100).
 
-- First download: 116 KB gzip (budget 120 KB). Loaded separately when needed: the 3D eye (three.js), the orbit,
+- First download: 116 KB gzip (budget 120 KB). Loaded separately when needed: the 3D eye (three.js),
   the lanyard rail and the question flow; the Why photo loads lazily (16–60 KB).
 - Layout shift ≤ 0.01. Live LCP 1.5 s on throttled mobile, 0.5–0.7 s on desktop.
 - Live smoke test: security headers (CSP with hashed inline script, HSTS, nosniff, frame DENY, referrer and

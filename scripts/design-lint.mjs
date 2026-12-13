@@ -30,7 +30,12 @@ async function walk(dir) {
 const files = (await walk("src")).filter((f) => /\.(tsx?|css)$/.test(f));
 
 // Files allowed to hold raw hex: the tokens themselves, and the <meta theme-color> values (can't read CSS vars).
-const HEX_ALLOW = new Set(["src/styles/tokens.css", "src/lib/theme.ts", "src/styles/why-scene.css"]);
+const HEX_ALLOW = new Set([
+  "src/styles/tokens.css",
+  "src/lib/theme.ts",
+  "src/styles/why-scene.css",
+  "src/styles/feature-cards.css", // the six feature hues: approved exception, this section only (plan §3)
+]);
 // The "Why I.R.I.S." laptop scene imitates a filmed shot and keeps its own look (photo-real colours, glow,
 // depth-of-field mask, mist, vignette): approved exception, these two files only (docs/REDESIGN_PLAN.md §3).
 const WHY_SCENE = new Set(["src/styles/why-scene.css", "src/components/ui/why-scene.tsx"]);

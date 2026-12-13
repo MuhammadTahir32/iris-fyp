@@ -1,0 +1,123 @@
+/* "Six things it helps with": the stacked feature cards (src/sections/Features.tsx), adapted from the brief's
+   display cards. Six cards cascade diagonally, slanted, greyed; one at a time rises, straightens, comes to the
+   front in full colour and lights up with its own hue so it can be read in full. Each feature has its own muted
+   colour: approved exception, this section only (docs/REDESIGN_PLAN.md §3); design-lint allows the hues here
+   and nowhere else. Text always stays in the ink tokens, so contrast never depends on the hue.
+
+   Geometry: --cw card width, --dx / --dy the step between cards, --lift how far the active card rises. */
+
+.fc-stack {
+  --cw: min(600px, max(300px, 34vw));
+  --dx: calc(var(--cw) * 0.17);
+  --dy: max(48px, calc(var(--cw) * 0.12));
+  --lift: 48px;
+  --skew: -8deg;
+  display: grid;
+  grid-template-areas: "stack";
+  width: calc(var(--cw) + 5 * var(--dx));
+  max-width: 100%;
+  margin-inline: auto;
+  padding-top: var(--lift);
+  padding-bottom: calc(5 * var(--dy));
+}
+@media (max-width: 767.98px) {
+  .fc-stack {
+    --dx: 10px;
+    --dy: 44px;
+    --lift: 28px;
+    --skew: -4deg;
+    --cw: calc(100vw - 2 * var(--gutter) - 5 * var(--dx));
+  }
+}
+
+.fc-card {
+  position: relative;
+  grid-area: stack;
+  width: var(--cw);
+  z-index: var(--i);
+  transform: translate(calc(var(--i) * var(--dx)), calc(var(--i) * var(--dy))) skewY(var(--skew));
+  filter: grayscale(1);
+  transition:
+    transform 500ms var(--ease-out),
+    filter 500ms var(--ease-out),
+    box-shadow 500ms var(--ease-out);
+}
+/* Resting cards are dimmed with the section's own surface. */
+.fc-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-200);
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 500ms var(--ease-out);
+}
+.fc-card[data-active] {
+  z-index: 20;
+  filter: none;
+  transform: translate(calc(var(--i) * var(--dx)), calc(var(--i) * var(--dy) - var(--lift))) skewY(0deg) scale(1.02);
+  box-shadow:
+    0 0 0 1px var(--hue),
+    0 24px 64px -16px color-mix(in oklab, var(--hue) 60%, transparent);
+}
+.fc-card[data-active]::after {
+  opacity: 0;
+}
+
+/* The colour accents: a band along the top, the icon chip and the glow when the card is lit. */
+.fc-band {
+  background: var(--hue);
+}
+.fc-chip {
+  background: var(--hue);
+  color: #fff;
+}
+
+/* Six muted hues, a lighter set in dark mode. */
+.fc-hue-0 {
+  --hue: #0f7663; /* teal: recognise loved ones */
+}
+.fc-hue-1 {
+  --hue: #6b46c1; /* violet: medication */
+}
+.fc-hue-2 {
+  --hue: #b45309; /* amber: meals */
+}
+.fc-hue-3 {
+  --hue: #2b6cb0; /* sky: guide home */
+}
+.fc-hue-4 {
+  --hue: #b83280; /* rose: scenes, objects and text */
+}
+.fc-hue-5 {
+  --hue: #2f855a; /* green: safe zone */
+}
+[data-theme="dark"] .fc-hue-0 {
+  --hue: #28bda2;
+}
+[data-theme="dark"] .fc-hue-1 {
+  --hue: #b794f4;
+}
+[data-theme="dark"] .fc-hue-2 {
+  --hue: #f6ad55;
+}
+[data-theme="dark"] .fc-hue-3 {
+  --hue: #63b3ed;
+}
+[data-theme="dark"] .fc-hue-4 {
+  --hue: #f687b3;
+}
+[data-theme="dark"] .fc-hue-5 {
+  --hue: #68d391;
+}
+[data-theme="dark"] .fc-chip {
+  color: #0c1d1a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card,
+  .fc-card::after {
+    transition: none;
+  }
+}
