@@ -35,7 +35,7 @@ npm run preview      # serve dist/ at http://localhost:4173
 All copy lives in `src/content/`: one file per section (`problem.ts`, `features.ts`, `team.ts`, `roadmap.ts` …). Edit the text there, not in the components.
 
 - **Feature or roadmap status:** set `status` to `"works"`, `"in-progress"`, `"partly"` or `"planned"` in `features.ts` / `roadmap.ts`.
-- **Team photos:** put the original in `Assets/team photos/<Full Name>.jpg`, then `npm run images:team`.
+- **Team photos:** put the original in `Assets/team photos/<Full Name>.jpg`, measure the face with `scripts/measure-faces.py` (setup in its header; writes `faces.json`), then `npm run images:team`. Every photo is cropped to the same framing, so heads match in size and eye line.
 - **Icons and the link-preview image:** `npm run images:brand` (built from the logo and the brand fonts).
 - **Statistics:** every figure needs a source the team has checked (design file §3.1).
 

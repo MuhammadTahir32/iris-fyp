@@ -1,5 +1,5 @@
-// Team and supervisors. Photos: put the original in "Assets/team photos/<Full Name>.<ext>",
-// then run `npm run images:team` (writes src/assets/team/<slug>-320|640.avif|webp).
+// Team and supervisors. Photos: put the original in "Assets/team photos/<Full Name>.<ext>", measure its face with
+// scripts/measure-faces.py, then run `npm run images:team` (writes src/assets/team/<slug>-320|640.avif|webp).
 
 export type Member = {
   name: string;

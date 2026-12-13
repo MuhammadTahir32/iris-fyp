@@ -143,7 +143,8 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 ### Team (lanyards)
 - The lanyard rail from the reference: six badges hang equally. Muizz Usman (Founder), Reyan Shehzad, Daniyal
   Shams, Tahir Tayyab (Co-founders), Muhammad Junaid (Supervisor), Maryum Faqir Hussain (Co-supervisor).
-- Front: photo (silhouette for the supervisors until photos arrive), name, role, "UMT Iqbal Campus, Sialkot".
+- Front: photo, name, role, "UMT Iqbal Campus, Sialkot". All six photos share one framing (same eye line and face
+  size, from `Assets/team photos/faces.json`); the silhouette shows only if a photo is missing.
   Back: role, "BS Software Engineering, UMT Sialkot", LinkedIn link (where available). No invented bios.
 - Drag, pull, flip, keyboard support and reduced motion as in the reference; carousel on phones.
 
@@ -178,7 +179,7 @@ Still dropped from the references: purple/blue/rainbow themes, gradients on text
 
 ## 7. Open items
 
-- Supervisor photos (and LinkedIn URLs) when available.
+- Supervisor LinkedIn URLs when available (photos added 2026-12-13).
 - Make the GitHub repo public before the footer link goes live.
 - OK to download the Open Peeps figures (CC0) for self-hosting.
 - WHO figures and feature statuses still to be verified by the team (from the first launch).

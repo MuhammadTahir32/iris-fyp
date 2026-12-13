@@ -48,7 +48,7 @@ function photoOf(name: string): LanyardMember["photo"] {
   };
 }
 
-/** All six badges hang equally: the four students, then the two supervisors (silhouettes until photos arrive). */
+/** All six badges hang equally: the four students, then the two supervisors (a silhouette shows only if a photo is missing). */
 const BADGES: LanyardMember[] = [
   ...TEAM.map((m) => ({
     id: slugify(m.name),

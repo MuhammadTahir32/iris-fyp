@@ -1,0 +1,57 @@
+{
+  "Daniyal Shams": {
+    "eye": [
+      870,
+      1738
+    ],
+    "cx": 1062,
+    "face": 1068,
+    "scale": 1
+  },
+  "Maryum Faqir Hussain": {
+    "eye": [
+      1157,
+      863
+    ],
+    "cx": 1174,
+    "face": 397,
+    "scale": 1
+  },
+  "Muhammad Junaid": {
+    "eye": [
+      729,
+      819
+    ],
+    "cx": 830,
+    "face": 862,
+    "scale": 1,
+    "edge": "mirror"
+  },
+  "Muizz Usman": {
+    "eye": [
+      519,
+      475
+    ],
+    "cx": 618,
+    "face": 506,
+    "scale": 1
+  },
+  "Reyan Shehzad": {
+    "eye": [
+      610,
+      464
+    ],
+    "cx": 608,
+    "face": 573,
+    "scale": 1
+  },
+  "Tahir Tayyab": {
+    "eye": [
+      486,
+      308
+    ],
+    "cx": 489,
+    "face": 355,
+    "scale": 1
+  }
+}

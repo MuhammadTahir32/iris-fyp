@@ -16,3 +16,6 @@ lighthouse-report/
 
 # The original drop of the old Why video (replaced by the laptop scene; the encoded clip is in git history)
 /why_iris.mp4
+
+# Python venv for scripts/measure-faces.py
+.venv-faces/
