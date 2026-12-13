@@ -159,6 +159,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   keeping its caveat (acknowledgement only, not for medicine doses, supports supervision).
 
 ### Privacy and safety
+- **Copy revised 2026-12-13:** titled "How I.R.I.S. treats your data", with no intro and no second heading; the
+  panel is "Where we draw the line". The nav's "Privacy" still lands here.
 - The four privacy points as cards in a 2×2 grid (same composition as now). The "What it will not claim" panel:
   light surface, 1 px alert-orange border, orange shield icon and bullets, ink text.
 
