@@ -95,11 +95,14 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - ~~Mega-menu with Product / Project dropdowns and the logo~~ replaced, at the team's request, by a floating pill
   adapted from a bottom-nav bar: centred near the **top** of every screen, **no logo, no dropdowns**, every
   section one tap away: Home, The problem, How it works, Features, Privacy, Why I.R.I.S., Roadmap, Team,
-  Get in touch (teal call to action), then the theme toggle after a divider. (An "App" item lived here for part
+  then, after a divider, Get in touch and the theme toggle. (An "App" item lived here for part
   of 2026-12-14, while the app had its own section; the waitlist is now in the footer, which isn't in the nav.)
-- The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon;
-  "Get in touch" keeps its name from 1024 px. Phones: six sections (How it works, Features, Privacy,
-  Roadmap, Team, Get in touch) as icons only, plus the toggle.
+- The section you're reading is highlighted (scroll position); from 768 px its name widens out beside the icon.
+  A highlight means only that. **Since 2026-12-15 (issue #1):** "Get in touch" was a teal pill in the list and
+  read as "selected", so it moved after the divider as a dark (`ink`) button with its name from 768 px (icon
+  only on phones), not highlighted when you reach the section. The pill lost its border (it read as a teal
+  outline): it stands out by `shadow-md`, and in dark mode by `surface-200` against the page. Phones: five
+  sections (How it works, Features, Privacy, Roadmap, Team) as icons, then Get in touch and the toggle.
 - Dark tokens while over the hero; always visible.
 - Real links (`aria-current="location"` on the active one), names always in the accessibility tree.
 
