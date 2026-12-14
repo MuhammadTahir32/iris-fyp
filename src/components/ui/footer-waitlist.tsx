@@ -859,7 +859,8 @@ function WaitlistForm() {
         <p className="body-sm text-ink">{F.noScript}</p>
       </noscript>
       <Honeypot value={website} onChange={setWebsite} />
-      <div ref={turnstile.container} className="empty:hidden" />
+      {/* Not display:none when empty: the check starts when this box comes near the screen, which a hidden box never does. */}
+      <div ref={turnstile.container} />
     </form>
   );
 }

@@ -438,7 +438,8 @@ export default function QuestionFlow() {
         )}
       </AnimatePresence>
       {/* Outside the animated steps so the Turnstile widget survives every step change. */}
-      <div ref={turnstile.container} className="mt-16 empty:hidden" />
+      {/* Not display:none when empty: the check starts when this box comes near the screen, which a hidden box never does. */}
+      <div ref={turnstile.container} className="mt-16 empty:mt-0" />
     </div>
   );
 }

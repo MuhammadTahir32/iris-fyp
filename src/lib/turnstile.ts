@@ -18,7 +18,7 @@ declare global {
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? "";
 export const TURNSTILE_ON = Boolean(SITE_KEY);
 export const TURNSTILE_FAILED =
-  "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or find us through the Linktree at the bottom of the page.";
+  "Our spam check couldn’t start on this page, so the form can’t send right now. Please try again later, or email us at manageprojectiris@gmail.com.";
 export const TURNSTILE_PENDING = "Please complete the “Verify you are human” check below, then send again.";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 let scriptPromise: Promise<TurnstileApi> | null = null;
@@ -84,7 +84,8 @@ export function useTurnstile() {
     }
   }, [setToken]);
 
-  // Render when the form is within ~600px of the viewport.
+  // Render when the form is within ~600px of the viewport. The container must not be display:none (e.g. Tailwind
+  // `empty:hidden`): an observer never sees a hidden box, and the check would only start on the first send.
   useEffect(() => {
     const el = container.current;
     if (!SITE_KEY || !el) return;
