@@ -18,9 +18,11 @@ import { ThemeToggle } from "./ThemeToggle";
 // The floating pill navbar (docs/REDESIGN_PLAN.md §5, "Navbar", revised 2026-12-13), adapted from the brief's
 // bottom-nav bar: a centred pill near the top of every screen. No logo and no dropdowns: every section is one tap
 // away. Icons for each section; the one you're reading is highlighted and, from 768px, widens to show its name
-// (a CSS grid-column transition, no animation library). "Get in touch" is the teal call to action and keeps its
-// name from 1024px. Phones show six sections, icons only. The theme toggle sits at the end after a divider.
-// It uses the dark tokens while it floats over the always-dark hero.
+// (a CSS grid-column transition, no animation library). A highlight means one thing only: the section you're in.
+// "Get in touch" is not in that list: it sits after the divider as a dark (ink) button, its name shown from 768px,
+// so it reads as an action rather than as the page you're on (issue #1). The theme toggle ends the pill. Phones
+// show five sections, icons only. No border: the pill stands out by its shadow, and in dark mode by the lighter
+// surface-200 against the page. It uses the dark tokens while it floats over the always-dark hero.
 
 const ICONS: Record<NavIcon, typeof House> = {
   home: House,
@@ -33,6 +35,10 @@ const ICONS: Record<NavIcon, typeof House> = {
   team: UsersRound,
   send: Send,
 };
+
+/** The sections, highlighted as you read; "Get in touch" is the button after the divider. */
+const SECTIONS = NAV_ITEMS.filter((n) => !n.cta);
+const CONTACT_ITEM = NAV_ITEMS.find((n) => n.cta);
 
 const PILL_BOTTOM = 56; // the pill's lower edge: 8px from the top + 48px tall
 
@@ -99,10 +105,10 @@ export function Nav() {
     >
       <nav
         aria-label="Main"
-        className="pointer-events-auto flex h-48 max-w-full items-center rounded-full border border-border bg-surface-100 p-4 text-ink shadow-md"
+        className="pointer-events-auto flex h-48 max-w-full items-center rounded-full bg-surface-100 p-4 text-ink shadow-md dark:bg-surface-200"
       >
         <ul className="flex items-center gap-2 md:gap-4">
-          {NAV_ITEMS.map((n) => {
+          {SECTIONS.map((n) => {
             const Icon = ICONS[n.icon];
             const isActive = active === n.id;
             return (
@@ -113,11 +119,9 @@ export function Nav() {
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     item,
-                    n.cta
-                      ? "bg-accent text-on-accent hover:bg-ink hover:text-surface-100"
-                      : isActive
-                        ? "bg-surface-200 text-accent"
-                        : "text-ink-muted hover:bg-surface-200 hover:text-ink",
+                    isActive
+                      ? "bg-surface-200 text-accent dark:bg-surface-100"
+                      : "text-ink-muted hover:bg-surface-200 hover:text-ink dark:hover:bg-surface-100",
                   )}
                 >
                   <Icon size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
@@ -126,7 +130,6 @@ export function Nav() {
                     className={cn(
                       "grid grid-cols-[0fr] transition-[grid-template-columns] duration-250 ease-out motion-reduce:transition-none",
                       isActive && "md:grid-cols-[1fr]",
-                      n.cta && "lg:grid-cols-[1fr]",
                     )}
                   >
                     <span className="min-w-0 overflow-hidden">
@@ -138,11 +141,25 @@ export function Nav() {
             );
           })}
         </ul>
-        <span aria-hidden="true" className="mx-4 h-24 w-[1px] shrink-0 bg-border md:mx-8" />
+        <span aria-hidden="true" className="mx-8 h-24 w-[1px] shrink-0 bg-border" />
+        {CONTACT_ITEM && (
+          <AnchorLink
+            to={CONTACT_ITEM.id}
+            title={CONTACT_ITEM.label}
+            aria-current={active === CONTACT_ITEM.id ? "location" : undefined}
+            className={cn(
+              item,
+              "gap-8 bg-ink text-surface-100 hover:bg-accent hover:text-on-accent max-md:w-40 max-md:justify-center max-md:px-0",
+            )}
+          >
+            <Send size={20} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
+            <span className="label whitespace-nowrap max-md:sr-only">{CONTACT_ITEM.label}</span>
+          </AnchorLink>
+        )}
         <ThemeToggle
           className={cn(
             item,
-            "cursor-pointer justify-center px-0 w-40 text-ink-muted hover:bg-surface-200 hover:text-ink",
+            "ml-2 cursor-pointer justify-center px-0 w-40 text-ink-muted hover:bg-surface-200 hover:text-ink md:ml-4 dark:hover:bg-surface-100",
           )}
         />
       </nav>
