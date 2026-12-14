@@ -209,23 +209,22 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   `#waitlist` in the footer.
 
 ### Get in touch (redesigned 2026-12-14 around Muizz's two-panel screenshot)
-- **One card, two panels** (`src/sections/Contact.tsx`): a `surface-200` card with 4 px corners, a 1 px border
-  and the screenshot's crosshair marks on its four corners. Stacked on phones and tablets, side by side from
-  1024 px (left 3 parts, right 2). A 1 px rule still marks where the section begins.
-- **Left:** "Let's build this together", the lead "Back us, run a pilot, or tell us what caring for someone
-  taught you. A few questions, then we reply by email.", then **the viewfinder**
-  (`src/components/ui/contact-viewfinder.tsx`): a dark scene in both themes (the glasses' view) captioned "What
-  the glasses would whisper". Four corner marks close in as answers arrive; a round "face" fills with the
-  writer's initials; the line I.R.I.S. would whisper builds from the answers ("This is Sara Ahmed, an investor at
-  Alpha Capital."), with where replies go and the start of the message under it. Status reads Looking, then
-  Getting to know you, then on send Recognised, with the marks in teal and "Sara, we'll reply by email soon."
-  It only mirrors the form, so it is hidden from screen readers; its motion is CSS transitions, cut under
-  reduced motion. Under it, two ways to reach us: Email (manageprojectiris@gmail.com, given by Muizz) and
-  "Everywhere else" (the Linktree). No phone or street address.
+- **One card, two even panels** (`src/sections/Contact.tsx`): a `surface-200` card with 4 px corners, a 1 px border
+  and the screenshot's crosshair marks on its four corners; both panels use the same padding (24 px, 40 px from
+  768 px). Stacked on phones and tablets, side by side in equal halves from 1024 px, where the card is at least
+  600 px tall (the first question's height) so it never changes height or moves between questions. The section
+  centres the card on the screen. A 1 px rule still marks where the section begins.
+- **Left:** "Let's build this together", the lead "Back us, run a pilot, or tell us what caring for someone taught
+  you.", then what happens next in three numbered steps (Answer five quick questions / Check it, then send / We
+  reply by email), and at the panel's foot, under a rule, two ways to reach us: Email
+  (manageprojectiris@gmail.com, given by Muizz) and "Everywhere else" (the Linktree). No phone or street address.
+  (A "viewfinder" that built the glasses' whisper from the answers was tried the same day and removed at Muizz's
+  request: too busy.)
 - **Right:** the question flow as before, one question at a time (kept by choice: one thing to think about at a
   time): **"What brings you here?"** (Investor / Incubator or accelerator / University or research / Press /
   Family member or caregiver / Something else) → name → organisation (optional, Skip) → email → message →
-  summary with Change links → Send. The message prompt now fits who's writing (e.g. investors: "What would help
+  summary with Change links → Send. The privacy line and buttons follow each question rather than sitting at
+  the card's bottom. The message prompt now fits who's writing (e.g. investors: "What would help
   you decide: a demo, the deck, or where we are on the roadmap?"; families: "Tell us about the person you care
   for, as much or as little as you like."). Same Supabase function, Turnstile and spam checks; replies "Message
   sent!" with "Start again".

@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "motion/react";
 import { CircleCheck } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CONTACT } from "../../content/contact";
 import { focusOnMount } from "../../lib/focus";
 import { failureMessage, submitForm } from "../../lib/submit";
@@ -15,13 +15,10 @@ import { ErrorText, Honeypot, inputClass } from "../form";
 // its own email box in the footer (src/components/ui/footer-waitlist.tsx). Same Supabase function, Turnstile
 // and honeypot as before. Native radios and labelled inputs, so it works with a keyboard and screen readers;
 // letter keys pick an option; focus moves to each new question. It sits in the right panel of the Get in touch
-// card (src/sections/Contact.tsx) and reports its answers through `onView`, so the viewfinder on the left can show
-// how I.R.I.S. would introduce the person writing.
+// card (src/sections/Contact.tsx). The buttons follow the question rather than sitting at the bottom of the card.
 
 const F = CONTACT.flow;
-export type Answers = { kind: InquiryKind | ""; name: string; organisation: string; email: string; message: string };
-/** What the viewfinder needs: the answers so far (the sent ones once done) and where the flow stands. */
-export type FlowView = { answers: Answers; state: "asking" | "sending" | "done" };
+type Answers = { kind: InquiryKind | ""; name: string; organisation: string; email: string; message: string };
 type StepId = "kind" | "name" | "organisation" | "email" | "message" | "review";
 
 const EMPTY: Answers = { kind: "", name: "", organisation: "", email: "", message: "" };
@@ -74,7 +71,7 @@ function TextQuestion({
   );
 }
 
-export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => void }) {
+export default function QuestionFlow() {
   const [answers, setAnswers] = useState<Answers>(EMPTY);
   const [sent, setSent] = useState<Answers>(EMPTY);
   const [index, setIndex] = useState(0);
@@ -84,10 +81,6 @@ export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => 
   const [website, setWebsite] = useState("");
   const turnstile = useTurnstile();
   const focusTarget = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    onView?.({ answers: state === "done" ? sent : answers, state });
-  }, [onView, answers, sent, state]);
 
   const path = PATH;
   const step = path[index] ?? "kind";
@@ -187,7 +180,7 @@ export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => 
   };
 
   return (
-    <div className="relative flex min-h-[520px] flex-col">
+    <div className="relative">
       <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
           <m.div
@@ -213,14 +206,7 @@ export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => 
             </button>
           </m.div>
         ) : (
-          <m.form
-            key={step}
-            {...fade}
-            noValidate
-            onSubmit={onNext}
-            aria-label={F.label}
-            className="flex flex-1 flex-col"
-          >
+          <m.form key={step} {...fade} noValidate onSubmit={onNext} aria-label={F.label} className="flex flex-col">
             {/* Progress: where you are, in words and as a bar. */}
             <div className="flex items-center justify-between gap-16">
               <p className="label text-ink-muted" aria-live="polite">
@@ -238,7 +224,7 @@ export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => 
               </div>
             </div>
 
-            <div className="mt-24 flex-1">
+            <div className="mt-24">
               {step === "kind" && (
                 <fieldset aria-describedby={error ? "q-kind-error" : "q-kind-keys"} className="m-0 border-0 p-0">
                   <legend id="q-kind-title" className="heading-sm mb-16 p-0 text-ink">
@@ -418,7 +404,7 @@ export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => 
 
             {isLast && <p className="caption mt-16 text-ink-muted">{F.privacy}</p>}
 
-            <div className="mt-24 flex flex-wrap items-center justify-between gap-12">
+            <div className="mt-32 flex flex-wrap items-center justify-between gap-12">
               {index > 0 ? (
                 <button type="button" onClick={() => go(index - 1)} className={buttonSecondary}>
                   {F.previous}

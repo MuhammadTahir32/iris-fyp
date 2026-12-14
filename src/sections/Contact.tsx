@@ -1,23 +1,23 @@
 import { Link, Mail, Plus } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ContactViewfinder } from "../components/ui/contact-viewfinder";
-import type { FlowView } from "../components/ui/question-flow";
 import { CONTACT } from "../content/contact";
 import { SECTION_IDS } from "../content/site";
 
 // docs/REDESIGN_PLAN.md §5, "Get in touch" (redesigned 2026-12-14 around Muizz's two-panel screenshot): one card
-// with corner marks, two panels. Left: the title, the lead, the glasses' viewfinder (it shows how I.R.I.S. would
-// introduce whoever is filling in the form) and the other ways to reach us. Right: the question flow, one
-// question at a time. Stacked on phones and tablets, side by side from 1024px.
+// with corner marks, two even panels with the same padding. Left: the title, the lead, what happens next in three
+// steps, and the other ways to reach us at the panel's foot. Right: the question flow, one question at a time,
+// its buttons right under each question. Stacked on phones and tablets, side by side from 1024px; the section
+// centres the card on the screen. From 1024px the card is at least as tall as its tallest step (the first
+// question), so moving between questions never changes its height or moves it on the screen.
 // The question flow is its own chunk, fetched as the section comes within about a screen; until then (and in
-// the prerendered HTML) a panel of the same size holds its place, and the viewfinder waits for a name.
+// the prerendered HTML) the first question's title holds its place.
 const QuestionFlow = lazy(() => import("../components/ui/question-flow"));
 
 const DETAIL_ICONS = { mail: Mail, link: Link } as const;
 
 function FlowPlaceholder() {
   return (
-    <div className="flex min-h-[520px] flex-col">
+    <div>
       <p className="heading-sm">{CONTACT.flow.kind.title}</p>
       <noscript>
         <p className="body-md mt-16">{CONTACT.noScript}</p>
@@ -32,7 +32,6 @@ const MARKS = ["-top-8 -left-8", "-top-8 -right-8", "-bottom-8 -left-8", "-botto
 export function Contact() {
   const anchor = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
-  const [view, setView] = useState<FlowView | null>(null);
   useEffect(() => {
     const el = anchor.current;
     if (!el) return;
@@ -58,7 +57,7 @@ export function Contact() {
       <div className="page-x w-full">
         <div
           ref={anchor}
-          className="relative grid rounded-4 border border-border bg-surface-200 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
+          className="relative grid grid-cols-1 rounded-4 border border-border bg-surface-200 lg:min-h-[600px] lg:grid-cols-2"
         >
           {MARKS.map((pos) => (
             <Plus
@@ -70,17 +69,27 @@ export function Contact() {
             />
           ))}
 
-          <div className="flex flex-col gap-24 p-24 md:p-40 lg:border-r lg:border-border">
-            <div>
-              <h2 id="contact-heading" className="heading-lg">
-                {CONTACT.title}
-              </h2>
-              <p className="body-lg mt-16 max-w-2xl">{CONTACT.lead}</p>
-            </div>
+          <div className="flex flex-col p-24 md:p-40 lg:border-r lg:border-border">
+            <h2 id="contact-heading" className="heading-lg">
+              {CONTACT.title}
+            </h2>
+            <p className="body-lg mt-16 max-w-xl">{CONTACT.lead}</p>
 
-            <ContactViewfinder view={view} />
+            <ol className="m-0 mt-40 flex list-none flex-col gap-32 p-0">
+              {CONTACT.steps.map((step, i) => (
+                <li key={step.title} className="flex items-start gap-16">
+                  <span className="label flex size-40 shrink-0 items-center justify-center rounded-8 border border-border bg-surface-100 text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex flex-col gap-4 pt-2">
+                    <span className="heading-xs text-ink">{step.title}</span>
+                    <span className="body-md text-ink">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
 
-            <ul className="m-0 grid list-none gap-16 p-0 md:grid-cols-2">
+            <ul className="m-0 mt-40 grid list-none gap-16 border-t border-border p-0 pt-24 md:grid-cols-2 lg:mt-auto">
               {CONTACT.details.map((d) => {
                 const Icon = DETAIL_ICONS[d.icon];
                 const external = d.href.startsWith("http");
@@ -106,10 +115,10 @@ export function Contact() {
             </ul>
           </div>
 
-          <div className="border-t border-border p-24 md:p-32 lg:border-t-0">
+          <div className="border-t border-border p-24 md:p-40 lg:border-t-0">
             {near ? (
               <Suspense fallback={<FlowPlaceholder />}>
-                <QuestionFlow onView={setView} />
+                <QuestionFlow />
               </Suspense>
             ) : (
               <FlowPlaceholder />

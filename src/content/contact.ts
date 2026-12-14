@@ -1,13 +1,19 @@
-// "Get in touch" (docs/REDESIGN_PLAN.md §5): one card, two panels. Left: the title, the lead, the glasses'
-// viewfinder (your initials forming and the line I.R.I.S. would whisper, built from your answers) and how else to
-// reach us. Right: the question flow (who's writing, then a name, organisation (optional), email and a message
-// whose prompt fits who you are, a summary, then send). The app waitlist is in the footer (src/content/waitlist.ts).
+// "Get in touch" (docs/REDESIGN_PLAN.md §5): one card, two even panels. Left: the title, the lead, what happens
+// next in three steps, and how else to reach us. Right: the question flow (who's writing, then a name,
+// organisation (optional), email and a message whose prompt fits who you are, a summary, then send). The app
+// waitlist is in the footer (src/content/waitlist.ts).
 
 export const CONTACT = {
   title: "Let's build this together",
-  noScript: "These questions need JavaScript. You can also find us through the Linktree at the bottom of the page.",
-  lead: "Back us, run a pilot, or tell us what caring for someone taught you. A few questions, then we reply by email.",
-  /** Other ways to reach us, under the viewfinder. */
+  noScript: "These questions need JavaScript. You can email us instead, or find us through the Linktree.",
+  lead: "Back us, run a pilot, or tell us what caring for someone taught you.",
+  /** What happens next, beside the form. */
+  steps: [
+    { title: "Answer five quick questions", text: "Who you are, your name, organisation, email and a message." },
+    { title: "Check it, then send", text: "You see everything before it goes, and can change any answer." },
+    { title: "We reply by email", text: "To the address you give us, and for nothing else." },
+  ],
+  /** Other ways to reach us, at the foot of the left panel. */
   details: [
     {
       icon: "mail" as const,
@@ -22,27 +28,7 @@ export const CONTACT = {
       href: "https://linktr.ee/allaboutiris",
     },
   ],
-  /** The viewfinder: how I.R.I.S. would introduce you, built from your answers as you go. */
-  viewfinder: {
-    label: "What the glasses would whisper",
-    looking: "Looking",
-    almost: "Getting to know you",
-    recognised: "Recognised",
-    empty: "Who's this?",
-    someone: "someone",
-    /** Who you are, as the glasses would say it, with your organisation if you gave one. */
-    who: {
-      investor: (org: string) => (org ? `an investor at ${org}` : "an investor"),
-      incubator: (org: string) => (org ? `from ${org}` : "from an incubator or accelerator"),
-      university: (org: string) => (org ? `from ${org}` : "from a university or research group"),
-      press: (org: string) => (org ? `writing for ${org}` : "from the press"),
-      caregiver: (org: string) => (org ? `a family member or caregiver, with ${org}` : "a family member or caregiver"),
-      other: (org: string) => (org ? `from ${org}` : ""),
-    },
-    says: "Says",
-    replies: "Replies go to",
-    sent: (name: string) => `${name || "You"}, we'll reply by email soon.`,
-  },
+
   flow: {
     label: "Contact questions",
     step: (n: number, total: number) => `Question ${n} of ${total}`,
