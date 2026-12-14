@@ -7,7 +7,7 @@ import { FooterLight, FooterWaitlist } from "./ui/footer-waitlist";
 // docs/REDESIGN_PLAN.md §5, "Footer" (redesigned 2026-12-14 around the brief's ember footer CTA). A dark scene in
 // both themes (data-theme="dark" scopes the dark token values to the footer, as the design file allows for night
 // scenes), flat, no gradient. On top, the Android app waitlist; then, separated by space alone (no rules), two
-// rows: the logo and its one-line tagline with three plain text links (the Linktree, GitHub, UMT Sialkot), then
+// rows: the logo and its one-line tagline with two plain text links (the Linktree, UMT Sialkot), then
 // the standard line and the copyright. Teal light rises from the bottom edge behind the text and fades out.
 
 // Read once when the module loads, not during render (keeps render pure and the prerender stable).

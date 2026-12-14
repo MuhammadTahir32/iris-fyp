@@ -5,6 +5,7 @@ export const SITE = {
   fullName: "Identity Recognition & Interactive System",
   place: "UMT Iqbal Campus, Sialkot",
   disclaimer: "Assistive prototype, not a medical device.",
+  /** Not linked from the site for now (removed from the footer 2026-12-14). */
   repo: "https://github.com/MuhammadTahir32/iris-fyp",
   linktree: "https://linktr.ee/allaboutiris",
   university: "https://skt.umt.edu.pk/",
@@ -22,7 +23,6 @@ export const FOOTER = {
   tagline: "Made in Sialkot, for families everywhere.",
   links: [
     { label: "Find us everywhere", href: SITE.linktree },
-    { label: "GitHub", href: SITE.repo },
     { label: "UMT Sialkot", href: SITE.university },
   ],
 } as const;

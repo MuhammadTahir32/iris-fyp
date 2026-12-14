@@ -14,7 +14,7 @@ Builds on [`PLAN.md`](PLAN.md); where they differ, this file wins. Visual rules 
 - **Changed 2026-12-12:** Cloudflare rejected builds of non-production branches, so the team made `redesign`
   the production branch. **Each push now goes straight to the live site.** `main` keeps the pre-redesign
   version and is merged up to date with `redesign` when the redesign is approved.
-- The repo will be made public by the team (needed for the footer's GitHub link). Note: it contains the team's
+- The repo will be made public by the team when they choose (the footer's GitHub link was removed 2026-12-14). Note: it contains the team's
   original photos and the public build settings in `.env.production` (no secrets).
 
 ## 2. The layout bug, and the new layout system
@@ -253,8 +253,8 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   the tokens at run time. Under reduced motion: a plain teal button, one still frame of the band, the
   confirmation whole, no shake. Screen readers hear the confirmation once, in full; the scramble is hidden.
 - **Then two rows, separated by space alone (no rules):** the logo with "Made in Sialkot, for families
-  everywhere." beside it and three plain text links on the right ("Find us everywhere" for the I.R.I.S. Linktree,
-  linktr.ee/allaboutiris; GitHub; UMT Sialkot); then the standard line "Assistive prototype, not a medical
+  everywhere." beside it and two plain text links on the right ("Find us everywhere" for the I.R.I.S. Linktree,
+  linktr.ee/allaboutiris; UMT Sialkot; the GitHub link was removed 2026-12-14 at Muizz's request); then the standard line "Assistive prototype, not a medical
   device." and "© 2026" (the logo already says whose). Stacked on phones. No section link columns, no LinkedIn
   buttons (each person's LinkedIn is on the back of their team badge).
 ## 6. Order of work (one push each, on `redesign`)
@@ -277,6 +277,6 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 
 ## 7. Open items
 
-- Make the GitHub repo public before the footer link goes live.
+- Make the GitHub repo public before a GitHub link goes back on the site.
 - OK to download the Open Peeps figures (CC0) for self-hosting.
 - WHO figures and feature statuses still to be verified by the team (from the first launch).
