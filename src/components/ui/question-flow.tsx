@@ -1,6 +1,6 @@
 import { AnimatePresence, m } from "motion/react";
 import { CircleCheck } from "lucide-react";
-import { useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { CONTACT } from "../../content/contact";
 import { focusOnMount } from "../../lib/focus";
 import { failureMessage, submitForm } from "../../lib/submit";
@@ -14,10 +14,14 @@ import { ErrorText, Honeypot, inputClass } from "../form";
 // Who's writing, then a name, organisation (optional), email and message, then a summary. The app waitlist has
 // its own email box in the footer (src/components/ui/footer-waitlist.tsx). Same Supabase function, Turnstile
 // and honeypot as before. Native radios and labelled inputs, so it works with a keyboard and screen readers;
-// letter keys pick an option; focus moves to each new question.
+// letter keys pick an option; focus moves to each new question. It sits in the right panel of the Get in touch
+// card (src/sections/Contact.tsx) and reports its answers through `onView`, so the viewfinder on the left can show
+// how I.R.I.S. would introduce the person writing.
 
 const F = CONTACT.flow;
-type Answers = { kind: InquiryKind | ""; name: string; organisation: string; email: string; message: string };
+export type Answers = { kind: InquiryKind | ""; name: string; organisation: string; email: string; message: string };
+/** What the viewfinder needs: the answers so far (the sent ones once done) and where the flow stands. */
+export type FlowView = { answers: Answers; state: "asking" | "sending" | "done" };
 type StepId = "kind" | "name" | "organisation" | "email" | "message" | "review";
 
 const EMPTY: Answers = { kind: "", name: "", organisation: "", email: "", message: "" };
@@ -70,16 +74,20 @@ function TextQuestion({
   );
 }
 
-export default function QuestionFlow() {
+export default function QuestionFlow({ onView }: { onView?: (view: FlowView) => void }) {
   const [answers, setAnswers] = useState<Answers>(EMPTY);
+  const [sent, setSent] = useState<Answers>(EMPTY);
   const [index, setIndex] = useState(0);
   const [error, setError] = useState<string>();
   const [formError, setFormError] = useState<string>();
   const [state, setState] = useState<"asking" | "sending" | "done">("asking");
-  const [sentName, setSentName] = useState("");
   const [website, setWebsite] = useState("");
   const turnstile = useTurnstile();
   const focusTarget = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    onView?.({ answers: state === "done" ? sent : answers, state });
+  }, [onView, answers, sent, state]);
 
   const path = PATH;
   const step = path[index] ?? "kind";
@@ -126,7 +134,7 @@ export default function QuestionFlow() {
     );
     turnstile.reset();
     if (result.ok) {
-      setSentName(answers.name.trim().split(/\s+/)[0] ?? "");
+      setSent(answers);
       setAnswers(EMPTY);
       setIndex(0);
       setState("done");
@@ -179,7 +187,7 @@ export default function QuestionFlow() {
   };
 
   return (
-    <div className="relative flex min-h-[520px] flex-col rounded-12 border border-border bg-surface-200 p-24 md:p-32">
+    <div className="relative flex min-h-[520px] flex-col">
       <AnimatePresence mode="wait" initial={false}>
         {state === "done" ? (
           <m.div
@@ -192,7 +200,7 @@ export default function QuestionFlow() {
           >
             <CircleCheck size={32} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
             <h3 className="heading-md">{F.done.inquiryTitle}</h3>
-            <p className="body-md">{F.done.inquiry(sentName)}</p>
+            <p className="body-md">{F.done.inquiry(sent.name.trim().split(/\s+/)[0] ?? "")}</p>
             <button
               type="button"
               onClick={() => {
@@ -345,7 +353,12 @@ export default function QuestionFlow() {
               )}
 
               {step === "message" && (
-                <TextQuestion id="q-message" title={F.message.title} hint={F.message.hint} error={error}>
+                <TextQuestion
+                  id="q-message"
+                  title={F.message.title}
+                  hint={answers.kind ? F.message.hints[answers.kind] : F.message.hint}
+                  error={error}
+                >
                   {(p) => (
                     <textarea
                       {...p}

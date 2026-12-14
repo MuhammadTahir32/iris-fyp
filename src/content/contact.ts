@@ -1,11 +1,48 @@
-// "Get in touch": the question-flow contact card (docs/REDESIGN_PLAN.md §5). Who's writing, then a name,
-// organisation (optional), email and message, a summary, then send. The app waitlist is in the footer
-// (src/content/waitlist.ts).
+// "Get in touch" (docs/REDESIGN_PLAN.md §5): one card, two panels. Left: the title, the lead, the glasses'
+// viewfinder (your initials forming and the line I.R.I.S. would whisper, built from your answers) and how else to
+// reach us. Right: the question flow (who's writing, then a name, organisation (optional), email and a message
+// whose prompt fits who you are, a summary, then send). The app waitlist is in the footer (src/content/waitlist.ts).
 
 export const CONTACT = {
   title: "Let's build this together",
   noScript: "These questions need JavaScript. You can also find us through the Linktree at the bottom of the page.",
-  lead: "Want to back us, run a pilot, or share what caring for someone with dementia taught you? We're all ears. A few quick questions, then we reply by email.",
+  lead: "Back us, run a pilot, or tell us what caring for someone taught you. A few questions, then we reply by email.",
+  /** Other ways to reach us, under the viewfinder. */
+  details: [
+    {
+      icon: "mail" as const,
+      label: "Email",
+      value: "manageprojectiris@gmail.com",
+      href: "mailto:manageprojectiris@gmail.com",
+    },
+    {
+      icon: "link" as const,
+      label: "Everywhere else",
+      value: "linktr.ee/allaboutiris",
+      href: "https://linktr.ee/allaboutiris",
+    },
+  ],
+  /** The viewfinder: how I.R.I.S. would introduce you, built from your answers as you go. */
+  viewfinder: {
+    label: "What the glasses would whisper",
+    looking: "Looking",
+    almost: "Getting to know you",
+    recognised: "Recognised",
+    empty: "Who's this?",
+    someone: "someone",
+    /** Who you are, as the glasses would say it, with your organisation if you gave one. */
+    who: {
+      investor: (org: string) => (org ? `an investor at ${org}` : "an investor"),
+      incubator: (org: string) => (org ? `from ${org}` : "from an incubator or accelerator"),
+      university: (org: string) => (org ? `from ${org}` : "from a university or research group"),
+      press: (org: string) => (org ? `writing for ${org}` : "from the press"),
+      caregiver: (org: string) => (org ? `a family member or caregiver, with ${org}` : "a family member or caregiver"),
+      other: (org: string) => (org ? `from ${org}` : ""),
+    },
+    says: "Says",
+    replies: "Replies go to",
+    sent: (name: string) => `${name || "You"}, we'll reply by email soon.`,
+  },
   flow: {
     label: "Contact questions",
     step: (n: number, total: number) => `Question ${n} of ${total}`,
@@ -29,7 +66,19 @@ export const CONTACT = {
       title: "What's your email address?",
       hint: "We'll only use it to reply.",
     },
-    message: { title: "What would you like to tell us?", hint: "A few lines is plenty." },
+    message: {
+      title: "What would you like to tell us?",
+      hint: "A few lines is plenty.",
+      /** The hint, fitted to who's writing. */
+      hints: {
+        investor: "What would help you decide: a demo, the deck, or where we are on the roadmap?",
+        incubator: "Tell us about your programme and what you look for in a team.",
+        university: "What are you working on, and where might I.R.I.S. fit in?",
+        press: "What's the story, and when's your deadline?",
+        caregiver: "Tell us about the person you care for, as much or as little as you like.",
+        other: "A few lines is plenty.",
+      },
+    },
     review: {
       title: "Check your message",
       change: "Change",

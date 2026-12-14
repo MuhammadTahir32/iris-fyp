@@ -208,19 +208,29 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
   section, its `#android-app` anchor and its nav item went. The hero's "Join the waitlist" now lands on
   `#waitlist` in the footer.
 
-### Get in touch (was "Android app + Get in touch (merged)")
-- **Since 2026-12-14:** the lead on the left, the question flow on the right; the waitlist option is gone from
-  the flow (it lives in the footer). A 1 px rule marks the start, as both sections share `surface-100`.
-  Lead rewritten without the colon reveal: "Want to back us, run a pilot, or share what caring for someone with
-  dementia taught you? We're all ears. A few quick questions, then we reply by email." Messages that pointed to
-  the team's LinkedIn in the footer now point to the Linktree.
-- Left: heading, "The Android app arrives with the Phase 1 release", Planned label, disabled download button.
-- Right: a step-by-step question card (one question at a time, A/B/C options, Previous/Next):
-  **Q1 "What brings you here?"**: Join the app waitlist / Investor or incubator / University or research /
-  Press / Family or caregiver / Other. Waitlist path → email only. Other paths → name → organisation (optional)
-  → email → message → summary → Send. Same Supabase function, Turnstile and spam checks as today.
-- **Copy revised 2026-12-13:** titled "Let's build this together" (the nav and hero buttons stay "Get in
-  touch"), a shorter lead and app note, and "Message sent!" / "You're on the list!" replies.
+### Get in touch (redesigned 2026-12-14 around Muizz's two-panel screenshot)
+- **One card, two panels** (`src/sections/Contact.tsx`): a `surface-200` card with 4 px corners, a 1 px border
+  and the screenshot's crosshair marks on its four corners. Stacked on phones and tablets, side by side from
+  1024 px (left 3 parts, right 2). A 1 px rule still marks where the section begins.
+- **Left:** "Let's build this together", the lead "Back us, run a pilot, or tell us what caring for someone
+  taught you. A few questions, then we reply by email.", then **the viewfinder**
+  (`src/components/ui/contact-viewfinder.tsx`): a dark scene in both themes (the glasses' view) captioned "What
+  the glasses would whisper". Four corner marks close in as answers arrive; a round "face" fills with the
+  writer's initials; the line I.R.I.S. would whisper builds from the answers ("This is Sara Ahmed, an investor at
+  Alpha Capital."), with where replies go and the start of the message under it. Status reads Looking, then
+  Getting to know you, then on send Recognised, with the marks in teal and "Sara, we'll reply by email soon."
+  It only mirrors the form, so it is hidden from screen readers; its motion is CSS transitions, cut under
+  reduced motion. Under it, two ways to reach us: Email (manageprojectiris@gmail.com, given by Muizz) and
+  "Everywhere else" (the Linktree). No phone or street address.
+- **Right:** the question flow as before, one question at a time (kept by choice: one thing to think about at a
+  time): **"What brings you here?"** (Investor / Incubator or accelerator / University or research / Press /
+  Family member or caregiver / Something else) → name → organisation (optional, Skip) → email → message →
+  summary with Change links → Send. The message prompt now fits who's writing (e.g. investors: "What would help
+  you decide: a demo, the deck, or where we are on the roadmap?"; families: "Tell us about the person you care
+  for, as much or as little as you like."). Same Supabase function, Turnstile and spam checks; replies "Message
+  sent!" with "Start again".
+- History: merged with the Android app section until 2026-12-14 (the waitlist is now in the footer); titled
+  "Let's build this together" since 2026-12-13 (the nav and hero buttons stay "Get in touch").
 
 ### Footer
 - **Redesigned 2026-12-14 around the brief's 21st.dev "ember footer CTA" (Muizz):** a dark scene in both
