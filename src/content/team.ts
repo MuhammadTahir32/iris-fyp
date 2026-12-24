@@ -41,7 +41,7 @@ export const SUPERVISORS = [
   {
     name: "Maryum Faqir Hussain",
     role: "Co-supervisor",
-    linkedin: "https://www.linkedin.com/in/maryum-faqir-hussain/",
+    linkedin: "https://www.linkedin.com/in/maryum-hussain-975557456/",
   },
 ] as const;
 
