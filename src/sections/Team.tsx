@@ -1,31 +1,58 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Section } from "../components/Section";
 import type { LanyardMember } from "../components/ui/team-lanyard";
 import { SECTION_IDS } from "../content/site";
 import { LANYARD, SUPERVISORS, TEAM, TEAM_INTRO, slugify } from "../content/team";
 
-// The lanyard rail (spring physics) is its own chunk; the prerendered HTML and no-JS visitors get the grid.
-const TeamLanyard = lazy(() => import("../components/ui/team-lanyard"));
+type Rail = typeof import("../components/ui/team-lanyard").default;
 
-/** True once the team section is within about a screen of the viewport, so the rail never competes with page load. */
-function useNear<T extends Element>() {
+/**
+ * The lanyard rail (spring physics) is its own chunk. It is fetched once the page has loaded and gone quiet, or at
+ * once if the section comes within a screen of the viewport first, and replaces the plain grid when it is ready.
+ * Until then .team-wait in index.css keeps the grid out of sight and holds the rail's exact space, so nobody sees
+ * one team section turn into another. No Suspense: React keeps a fallback up for ~300 ms even when the chunk is fast.
+ * "failed" (the chunk didn't load) shows the grid for good.
+ */
+function useRail<T extends Element>() {
   const ref = useRef<T>(null);
-  const [near, setNear] = useState(false);
+  const [rail, setRail] = useState<Rail | "failed" | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    let started = false;
+    let gone = false;
+    const start = () => {
+      if (started || gone) return;
+      started = true;
+      import("../components/ui/team-lanyard").then(
+        (mod) => !gone && setRail(() => mod.default),
+        () => !gone && setRail("failed"),
+      );
+    };
+
     const io = new IntersectionObserver(
       ([e]) => {
-        if (!e?.isIntersecting) return;
-        setNear(true);
-        io.disconnect();
+        if (e?.isIntersecting) start();
       },
       { rootMargin: "100% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    // Safari has no requestIdleCallback: a short wait after load does the same job.
+    const whenQuiet = () => {
+      if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 2000 });
+      else setTimeout(start, 500);
+    };
+    if (document.readyState === "complete") whenQuiet();
+    else window.addEventListener("load", whenQuiet, { once: true });
+
+    return () => {
+      gone = true;
+      io.disconnect();
+      window.removeEventListener("load", whenQuiet);
+    };
   }, []);
-  return [ref, near] as const;
+  return [ref, rail] as const;
 }
 
 // All optimised photos, keyed by file name (e.g. "muizz-usman-320.avif") -> hashed URL.
@@ -94,7 +121,7 @@ function Portrait({ name }: { name: string }) {
   );
 }
 
-/** The plain grid: prerendered HTML, no JavaScript, and the moment before the rail arrives. */
+/** The plain grid: for visitors without JavaScript, or when the rail can't load. */
 function TeamGrid() {
   return (
     <>
@@ -142,20 +169,35 @@ function TeamGrid() {
 }
 
 export function Team() {
-  const [ref, near] = useNear<HTMLParagraphElement>();
+  const [ref, Rail] = useRail<HTMLDivElement>();
+  const lead = <p className="body-lg mt-24 max-w-3xl">{TEAM_INTRO.lead}</p>;
+  const caption = "body-lg mt-24 max-w-3xl";
   return (
     <Section id={SECTION_IDS.team} title={TEAM_INTRO.title} className="bg-surface-200">
-      {/* The lanyard instruction once the rail is on its way; the plain grid (no JavaScript) gets a line that fits it. */}
-      <p ref={ref} className="body-lg mt-24 max-w-3xl">
-        {near ? LANYARD.labels.caption : TEAM_INTRO.lead}
-      </p>
-      {near ? (
-        <Suspense fallback={<TeamGrid />}>
-          <TeamLanyard items={BADGES} labels={LANYARD.labels} />
-        </Suspense>
-      ) : (
-        <TeamGrid />
-      )}
+      <div ref={ref}>
+        {Rail === "failed" ? (
+          <>
+            {lead}
+            <TeamGrid />
+          </>
+        ) : Rail ? (
+          <>
+            <p className={caption}>{LANYARD.labels.caption}</p>
+            <Rail items={BADGES} labels={LANYARD.labels} />
+          </>
+        ) : (
+          // Prerendered. With JavaScript: the instruction and the rail's empty space. Without: the lead and the grid.
+          <>
+            <p className={`team-wait-caption ${caption}`}>{LANYARD.labels.caption}</p>
+            <div className="team-wait">
+              <div className="team-wait-space">
+                {lead}
+                <TeamGrid />
+              </div>
+            </div>
+          </>
+        )}
+      </div>
     </Section>
   );
 }

@@ -204,6 +204,9 @@ The team's voice from the design file (§3: bold, techy, a little playful), shar
 - **Copy revised 2026-12-13:** titled "Meet the team!", with the lanyard instruction as the line under it. The
   line under the badges and the programme line are gone; screen readers still hear who is in focus and how to
   flip the badge. Without JavaScript the line reads "The four founders and their two supervisors."
+- **Loading (2026-12-25):** the lanyards load quietly once the page has loaded. Someone who gets there first sees
+  the title, the instruction and an empty space of the lanyards' exact height, never the plain grid. The grid shows
+  only without JavaScript or when the lanyards can't load. `npm run test:a11y` checks all of this.
 
 ### Android app (folded into the footer, 2026-12-14)
 - Had its own section for a day (first around the brief's integration hero with drifting emoji rows, then a

@@ -1,6 +1,7 @@
 // Accessibility test: serves the built site (dist/), opens it in Chromium, and runs axe-core
 // (WCAG 2.0/2.1/2.2 A and AA rules) in light and dark themes at desktop and phone widths.
 // Also checks the page has one <h1> and no skipped heading levels (design file §7.1, §11).
+// And that the team's plain grid never flashes before the lanyards (src/sections/Team.tsx).
 // Run after `npm run build`:  npm run test:a11y      (CI runs it too). Exits 1 on any violation.
 import { spawn } from "node:child_process";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -105,7 +106,7 @@ try {
         }
       } else console.log(`✓ ${name}: no axe violations`);
 
-      // The team lanyard rail loads as the section comes near: scroll to it, flip the first badge, check it.
+      // The team lanyard rail: scroll to it, flip the first badge, check it.
       await page.locator("#team").evaluate((el) => el.scrollIntoView());
       const badge = page.locator("#team [data-badge]").first();
       await badge.waitFor({ timeout: 10_000 });
@@ -163,6 +164,65 @@ try {
         }
       } else console.log(`✓ ${flowName}: no axe violations`);
       await context.close();
+    }
+  }
+
+  // The team section's handover to the lanyard rail. While the rail's chunk is held back, the plain grid must stay
+  // out of sight, and the section must not change height when the rail arrives. Without JavaScript, or when the
+  // chunk can't load, the grid must show.
+  const RAIL_CHUNK = /team-lanyard[^/]*\.js/;
+  const teamState = (page) =>
+    page.locator("#team").evaluate((el) => {
+      const portrait = el.querySelector("img[alt^='Portrait']");
+      return { height: el.offsetHeight, grid: !!portrait && getComputedStyle(portrait).visibility === "visible" };
+    });
+  const handover = async (width) => {
+    const context = await browser.newContext({ viewport: { width, height: 800 } });
+    const page = await context.newPage();
+    let release;
+    const held = new Promise((r) => (release = r));
+    await page.route(RAIL_CHUNK, async (route) => {
+      await held;
+      await route.continue();
+    });
+    const asked = page.waitForRequest(RAIL_CHUNK);
+    await page.goto(URL);
+    await page.locator("#team").evaluate((el) => el.scrollIntoView());
+    await asked;
+    const before = await teamState(page);
+    release();
+    await page.locator("#team [data-badge]").first().waitFor({ timeout: 10_000 });
+    const after = await teamState(page);
+    await context.close();
+    const ok = !before.grid && Math.abs(before.height - after.height) <= 2;
+    return [`team handover at ${width}px`, ok, `grid visible: ${before.grid}, ${before.height} -> ${after.height}px`];
+  };
+  const gridShows = async (name, options, blockChunk) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, ...options });
+    const page = await context.newPage();
+    if (blockChunk) await page.route(RAIL_CHUNK, (route) => route.abort());
+    await page.goto(URL);
+    const ok = await page
+      .locator("#team img[alt^='Portrait']")
+      .first()
+      .waitFor({ timeout: 6_000 })
+      .then(
+        () => true,
+        () => false,
+      );
+    await context.close();
+    return [name, ok, "the plain grid did not show"];
+  };
+  const results = await Promise.all([
+    ...[375, 768, 1100, 1280, 1920].map(handover),
+    gridShows("team grid without JavaScript", { javaScriptEnabled: false }, false),
+    gridShows("team grid when the lanyards can't load", {}, true),
+  ]);
+  for (const [name, ok, detail] of results) {
+    if (ok) console.log(`✓ ${name}`);
+    else {
+      failures++;
+      console.error(`\n✗ ${name}: ${detail}`);
     }
   }
 } finally {

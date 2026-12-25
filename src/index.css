@@ -144,6 +144,61 @@
   }
 }
 
+/* The Team section before its lanyard rail arrives (src/sections/Team.tsx). Without JavaScript the plain grid shows.
+   With it, the grid stays out of sight and the box is exactly as tall as the rail will be, so nothing flashes or
+   jumps when the rail takes over. The heights repeat geometry() and measure() in team-lanyard.tsx for six badges:
+   a badge is W wide and the rail 2.7281 W + 22px tall, plus 32px of dots when it is a carousel. If those numbers or
+   the number of badges change, change these too: `npm run test:a11y` fails when the two heights differ.
+   If the page's script never runs, the grid appears after 10 s. */
+.team-wait-caption {
+  display: none;
+}
+@media (scripting: enabled) {
+  .team-wait-caption {
+    display: block;
+    animation: team-wait-hide 1ms 10s forwards;
+  }
+  .team-wait {
+    container-type: inline-size;
+    margin-top: var(--space-48);
+  }
+  .team-wait-space {
+    --badge: min(196px, (100cqw - 40px) / 7.36);
+    height: calc(var(--badge) * 2.7281 + 22px);
+    overflow: hidden;
+    visibility: hidden;
+    animation: team-wait-show 1ms 10s forwards;
+  }
+  @container (width < 1070.4px) {
+    .team-wait-space {
+      --badge: clamp(150px, 46cqw, 200px);
+      height: calc(var(--badge) * 2.7281 + 54px);
+    }
+  }
+}
+@media (scripting: enabled) and (min-width: 768px) {
+  .team-wait {
+    margin-top: var(--space-64);
+  }
+}
+@keyframes team-wait-show {
+  from,
+  to {
+    height: auto;
+    overflow: visible;
+    visibility: visible;
+  }
+}
+@keyframes team-wait-hide {
+  from,
+  to {
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
 /* Hero text (docs/REDESIGN_PLAN.md §5): headline, line and buttons rise in once on load, one after another. Plain
    CSS, so it also runs on the prerendered page without JavaScript; under reduced motion the rule above shortens it
    to nothing and the text is simply there. */
